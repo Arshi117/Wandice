@@ -27,8 +27,14 @@ Wandice is a mobile app: roll a dice, get one random nearby place as a photo car
 - Requirement items use stable IDs `R-01`, `R-02`, … Never renumber or reuse an ID; mark a dropped item as dropped instead of deleting it.
 - An R item becomes confirmed only when the owner says "确认 R-xx 到 R-yy" (or names the IDs). "OK", "看起来不错" or silence do not confirm. Until then mark it as draft and build nothing on it.
 
+## Working method
+
+- Persist toward the outcome, not a failing method. Retry only with changed evidence, state or hypothesis. Never reset data/devices, clear caches or reinstall as generic recovery. Monitoring uses explicit waits; stop at the condition, deadline or blocker.
+
 ## Permissions
 
+- Answer/review/research requests authorize inspection and artifacts, not implementation. Authorized changes continue through local edits, proportionate validation and the normal checkpoint without repeated permission for routine non-destructive work.
+- Preserve unrelated changes and user data. External effects, destructive actions, private owner state and physical/operator actions need applicable user authority; persistence instructions do not expand scope. A local commit authorizes no push, PR, merge, release, deployment or device operation.
 - Read-only requests (questions, reviews, "看看", "分析一下") do not authorize edits. Answer, then propose the change.
 - Ask for explicit owner approval, each time, before: git push, adding or changing a remote, deploying or publishing, deleting files, rewriting git history (rebase, reset --hard, force push), global installs, CI setup, and signing up for or calling paid APIs (Google Places bills per request).
 - Never overwrite a file you did not create in the current task without reading it first; never create a git repo inside this one.
