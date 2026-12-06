@@ -11,6 +11,11 @@ Wandice is a mobile app: roll a dice, get one random nearby place as a photo car
 - Put each artifact in its folder (`intent`, `product`, `architecture`, `plans`, `evidence`, `progress`, `research` under `docs/`); each folder's `README.md` says what belongs there. A decision outside these folders will not be found by the next session.
 - Current status, todos and logs go in `docs/progress/`, never in this file.
 
+## Language
+
+- Owner-facing docs (intent, product, plans, progress, research, reports) are written in Simplified Chinese. This overrides the global English-docs default.
+- Code, identifiers, commit messages, this file, the project profile and agent prompts are in English.
+
 ## Tasks and progress
 
 - Task IDs are `WD-NN`, two digits, sequential. Take the next number after the highest one in `docs/progress/`. WD-00 is market research, WD-01 is project init.

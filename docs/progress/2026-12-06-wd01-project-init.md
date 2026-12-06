@@ -1,32 +1,32 @@
-# WD-01 · Project home (project-init)
+# WD-01 · 建项目的"家"（project-init）
 
-- Date: 2026-12-06
-- Status: done, committed locally; no remote, nothing pushed
+- 日期：2026-12-06
+- 状态：完成，已本地提交；没有远端，没有推送
 
-## Done
+## 做了什么
 
-- `git init` in `A:\Frank\AI\travel-app`, branch `main`.
-- Created `docs/` folders `intent`, `product`, `architecture`, `plans`, `evidence`, `progress`, `research`, each with a one-line `README.md`.
-- Moved step-0 material from `research/` to `docs/research/` (file names and the `weekly-report/` and `promo/` subfolders unchanged); removed the empty `research/`.
-  - Check: neither HTML file references any external or relative resource (no src, href, url(), link, script or img), so the move cannot break rendering.
-- Wrote root `AGENTS.md` (durable rules and pointers) and `CLAUDE.md` (one line, `@AGENTS.md`).
-- Wrote `docs/agents/project-profile.md`: every fact has a source; unknowns listed.
-- Wrote `.gitignore`: OS junk, caches, `.env`, large local generated files.
-- Added the WD-00 progress record.
-- Follow-up (owner's call, 2026-12-06): docs are written in English per the global rules; dropped the project rule that made owner-facing docs Chinese, and rewrote both progress records in English.
-- Follow-up (owner's call, 2026-12-06): renamed the repo folder `A:\Frank\AI\travel-app` to `A:\Frank\AI\Wandice`; the owner did the rename by hand because the WD-01 session held the folder open.
+- 在 `A:\Frank\AI\travel-app` 执行 `git init`，分支 `main`。
+- 建好 `docs/` 下的 `intent`、`product`、`architecture`、`plans`、`evidence`、`progress`、`research`，每个文件夹有一句话的 `README.md`。
+- 把第 0 步材料从 `research/` 搬到 `docs/research/`（文件名、`weekly-report/`、`promo/` 子文件夹都不变），删掉空的 `research/`。
+  - 检查：两个 HTML 文件不引用任何外部或相对路径的资源（没有 src、href、url()、link、script、img），搬动不会影响显示。
+- 写了根目录 `AGENTS.md`（长期规则和指针）和 `CLAUDE.md`（只有一行 `@AGENTS.md`）。
+- 写了项目画像 `docs/agents/project-profile.md`：每条事实带来源，不知道的写在 Unknowns。
+- 写了 `.gitignore`：系统垃圾文件、缓存、`.env`、本地生成的大文件。
+- 补了 WD-00 的进度记录。
+- 后续调整（所有者决定，2026-12-06）：
+  - 文件夹 `A:\Frank\AI\travel-app` 改名为 `A:\Frank\AI\Wandice`。因为 WD-01 的对话占着文件夹，由所有者手动改名。
+  - 文档语言：曾一度改成英文，随后所有者决定恢复——给所有者看的文档（intent、product、plans、progress、research、报告）用简体中文；代码、提交信息、AGENTS.md、项目画像、给 agent 的 prompt 用英文。
 
-## Deliberately not done
+## 刻意没做
 
-- No tech stack or architecture chosen (architecture step).
-- No remote, no push.
-- Step-0 research files in `docs/research/` stay in Chinese, as written.
+- 没选技术栈和架构（留给架构那一步）。
+- 没有加远端、没有推送。
 
-## Open
+## 还没解决的
 
-- No validation command yet, because there is no code.
-- Step-0 open items: see the [WD-00 record](2026-12-06-wd00-market-research.md).
+- 还没有验证命令，因为还没有代码。
+- 第 0 步的待核实项见 [WD-00 进度记录](2026-12-06-wd00-market-research.md)。
 
-## Next
+## 下一步
 
-WD-02: write the v1 intent doc in `docs/intent/` via Clarify Intent, ideally in a fresh session that starts from AGENTS.md and this folder. Requirement items get IDs R-01…; they are confirmed only when the owner says "确认 R-xx 到 R-yy".
+WD-02：用 Clarify Intent 写第一版理解文档，放进 `docs/intent/`，建议新开一个对话，从 AGENTS.md 和本文件夹接上进度。需求条目用 R-01… 编号，等所有者说"确认 R-xx 到 R-yy"才算确认。
