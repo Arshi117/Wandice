@@ -17,6 +17,8 @@
   - 文件夹 `A:\Frank\AI\travel-app` 改名为 `A:\Frank\AI\Wandice`。因为 WD-01 的对话占着文件夹，由所有者手动改名。
   - 文档语言：曾一度改成英文，随后所有者决定恢复——给所有者看的文档（intent、product、plans、progress、research、报告）用简体中文；代码、提交信息、AGENTS.md、项目画像、给 agent 的 prompt 用英文。
 
+  - AGENTS.md 参考另一个项目的规则文件调整（2026-12-07 起）：3 条通用规则原样复制；其余提议为 P-01…P-13，逐条确认后再改。已完成 P-01（加"Authority and scope"一节），并按所有者要求新建根目录 `DESIGN.md` 和 `docs/progress/current-status.md`。
+
 ## 刻意没做
 
 - 没选技术栈和架构（留给架构那一步）。

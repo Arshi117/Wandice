@@ -2,6 +2,10 @@
 
 Wandice is a mobile app: roll a dice, get one random nearby place as a photo card, swipe for the next. Project facts (structure, commands, unknowns) live in `docs/agents/project-profile.md`; read it at session start.
 
+## Authority and scope
+
+This is the canonical repository contract. The references below are delegated rules: read the applicable sections before acting, not every document on every task. Intent and product docs own behavior; DESIGN.md owns visual/interaction gates; accepted decision records in `docs/architecture/` own architecture; progress/current-status.md and the active plan own current state. Historical receipts remain evidence within their dated scope, not new authorization.
+
 ## Where things live
 
 - Before any task, read the newest records in `docs/progress/`; they hold current state and the next step. Chat history from other sessions is not a handoff source and may carry wrong conclusions.
