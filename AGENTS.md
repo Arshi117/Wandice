@@ -39,6 +39,7 @@ This is the canonical repository contract. The references below are delegated ru
 
 - Answer/review/research requests authorize inspection and artifacts, not implementation. Authorized changes continue through local edits, proportionate validation and the normal checkpoint without repeated permission for routine non-destructive work.
 - Preserve unrelated changes and user data. External effects, destructive actions, private owner state and physical/operator actions need applicable user authority; persistence instructions do not expand scope. A local commit authorizes no push, PR, merge, release, deployment or device operation.
+- Preserve the privacy of the user's location and visited places, existing semantics, stored user data and rollback contracts unless an approved decision changes them.
 - Read-only requests (questions, reviews, "看看", "分析一下") do not authorize edits. Answer, then propose the change.
 - Ask for explicit owner approval, each time, before: git push, adding or changing a remote, deploying or publishing, deleting files, rewriting git history (rebase, reset --hard, force push), global installs, CI setup, and signing up for or calling paid APIs (Google Places bills per request).
 - Never overwrite a file you did not create in the current task without reading it first; never create a git repo inside this one.
