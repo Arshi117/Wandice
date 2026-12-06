@@ -14,7 +14,7 @@
 - Wrote `.gitignore`: OS junk, caches, `.env`, large local generated files.
 - Added the WD-00 progress record.
 - Follow-up (owner's call, 2026-12-06): docs are written in English per the global rules; dropped the project rule that made owner-facing docs Chinese, and rewrote both progress records in English.
-- Follow-up (owner's call, 2026-12-06): renamed the repo folder `A:\Frank\AI\travel-app` to `A:\Frank\AI\wandice`.
+- Follow-up (owner's call, 2026-12-06): renamed the repo folder `A:\Frank\AI\travel-app` to `A:\Frank\AI\Wandice`; the owner did the rename by hand because the WD-01 session held the folder open.
 
 ## Deliberately not done
 
