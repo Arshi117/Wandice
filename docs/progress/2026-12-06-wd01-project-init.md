@@ -14,12 +14,12 @@
 - Wrote `.gitignore`: OS junk, caches, `.env`, large local generated files.
 - Added the WD-00 progress record.
 - Follow-up (owner's call, 2026-12-06): docs are written in English per the global rules; dropped the project rule that made owner-facing docs Chinese, and rewrote both progress records in English.
+- Follow-up (owner's call, 2026-12-06): renamed the repo folder `A:\Frank\AI\travel-app` to `A:\Frank\AI\wandice`.
 
 ## Deliberately not done
 
 - No tech stack or architecture chosen (architecture step).
 - No remote, no push.
-- Folder `travel-app` not renamed to `wandice` (owner to decide).
 - Step-0 research files in `docs/research/` stay in Chinese, as written.
 
 ## Open

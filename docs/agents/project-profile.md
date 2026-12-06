@@ -19,8 +19,8 @@ verified: WD-01 initial commit (2026-12-06)
 
 - Local git repo, branch `main`, no remote.
   (source: `git init -b main`, `git remote -v` empty, 2026-12-06)
-- Folder name is `travel-app`; product name is Wandice.
-  (source: repo path A:\Frank\AI\travel-app)
+- Repo folder is `A:\Frank\AI\wandice` (renamed from `travel-app` on 2026-12-06).
+  (source: owner request 2026-12-06; repo path)
 - No source code, package manifest or build files exist; only docs.
   (source: repo tree at the WD-01 commit)
 - Rules: AGENTS.md; CLAUDE.md only imports it.
