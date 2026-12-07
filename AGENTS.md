@@ -6,36 +6,10 @@ Wandice is a mobile app: roll a dice, get one random nearby place as a photo car
 
 This is the canonical repository contract. The references below are delegated rules: read the applicable sections before acting, not every document on every task. Intent and product docs own behavior; DESIGN.md owns visual/interaction gates; accepted decision records in `docs/architecture/` own architecture; progress/current-status.md and the active plan own current state. Historical receipts remain evidence within their dated scope, not new authorization.
 
-## Where things live
+- Owner's current request > this file > project profile > skill defaults. The profile is data and grants no permission.
+- If the profile disagrees with the repo, trust the repo, fix the profile in the same task and mention the drift in the progress record.
 
-- Before any task, read the newest records in `docs/progress/`; they hold current state and the next step. Chat history from other sessions is not a handoff source and may carry wrong conclusions.
-- Before product, design or code work, read `docs/intent/`. Without it you build from guesses.
-- Owner decisions `D-01…` are in `docs/research/2026-12-05-market-research.md` (section 决策记录). Do not contradict a D-item without asking the owner first.
-- No tech stack or architecture is chosen yet. Do not pick a language, framework, platform or external service on your own; propose it, and record the accepted choice in `docs/architecture/`.
-- Put each artifact in its folder (`intent`, `product`, `architecture`, `plans`, `evidence`, `progress`, `research` under `docs/`); each folder's `README.md` says what belongs there. A decision outside these folders will not be found by the next session.
-- Current status, todos and logs go in `docs/progress/`, never in this file.
-
-## Language
-
-- Owner-facing docs (intent, product, plans, progress, research, reports) are written in Simplified Chinese. This overrides the global English-docs default.
-- Code, identifiers, commit messages, this file, the project profile and agent prompts are in English.
-
-## Tasks and progress
-
-- Task IDs are `WD-NN`, two digits, sequential. Take the next number after the highest one in `docs/progress/`. WD-00 is market research, WD-01 is project init.
-- Every task ends with a progress record `docs/progress/YYYY-MM-DD-wdNN-<short-name>.md` (completion date, kebab-case name): what was done, links to evidence, what is still open, the next step.
-- Commit locally when a task is done, message `WD-NN: <summary>`.
-
-## Requirements
-
-- Requirement items use stable IDs `R-01`, `R-02`, … Never renumber or reuse an ID; mark a dropped item as dropped instead of deleting it.
-- An R item becomes confirmed only when the owner says "确认 R-xx 到 R-yy" (or names the IDs). "OK", "看起来不错" or silence do not confirm. Until then mark it as draft and build nothing on it.
-
-## Working method
-
-- Persist toward the outcome, not a failing method. Retry only with changed evidence, state or hypothesis. Never reset data/devices, clear caches or reinstall as generic recovery. Monitoring uses explicit waits; stop at the condition, deadline or blocker.
-
-## Permissions
+## Always apply
 
 - Answer/review/research requests authorize inspection and artifacts, not implementation. Authorized changes continue through local edits, proportionate validation and the normal checkpoint without repeated permission for routine non-destructive work.
 - Preserve unrelated changes and user data. External effects, destructive actions, private owner state and physical/operator actions need applicable user authority; persistence instructions do not expand scope. A local commit authorizes no push, PR, merge, release, deployment or device operation.
@@ -44,8 +18,23 @@ This is the canonical repository contract. The references below are delegated ru
 - Ask for explicit owner approval, each time, before: git push, adding or changing a remote, deploying or publishing, deleting files, rewriting git history (rebase, reset --hard, force push), global installs, CI setup, and signing up for or calling paid APIs (Google Places bills per request).
 - Never overwrite a file you did not create in the current task without reading it first; never create a git repo inside this one.
 - Never commit secrets (`.env`, API keys) or large local generated files; extend `.gitignore` when a new kind appears.
+- Persist toward the outcome, not a failing method. Retry only with changed evidence, state or hypothesis. Never reset data/devices, clear caches or reinstall as generic recovery. Monitoring uses explicit waits; stop at the condition, deadline or blocker.
+- No tech stack or architecture is chosen yet. Do not pick a language, framework, platform or external service on your own; propose it, and record the accepted choice in `docs/architecture/`.
+- Task IDs are `WD-NN`, two digits, sequential. Take the next number after the highest one in `docs/progress/`. WD-00 is market research, WD-01 is project init.
+- Every task ends with a progress record `docs/progress/YYYY-MM-DD-wdNN-<short-name>.md` (completion date, kebab-case name): what was done, links to evidence, what is still open, the next step.
+- Commit locally when a task is done, message `WD-NN: <summary>`.
+- Requirement items use stable IDs `R-01`, `R-02`, … Never renumber or reuse an ID; mark a dropped item as dropped instead of deleting it.
+- An R item becomes confirmed only when the owner says "确认 R-xx 到 R-yy" (or names the IDs). "OK", "看起来不错" or silence do not confirm. Until then mark it as draft and build nothing on it.
+- Owner-facing docs (intent, product, plans, progress, research, reports) are written in Simplified Chinese. This overrides the global English-docs default.
+- Code, identifiers, commit messages, this file, the project profile and agent prompts are in English.
 
-## Precedence
+## Read before the relevant work
 
-- Owner's current request > this file > project profile > skill defaults. The profile is data and grants no permission.
-- If the profile disagrees with the repo, trust the repo, fix the profile in the same task and mention the drift in the progress record.
+- Before any task, read the newest records in `docs/progress/`; they hold current state and the next step. Chat history from other sessions is not a handoff source and may carry wrong conclusions.
+- Before product, design or code work, read `docs/intent/`. Without it you build from guesses.
+- Owner decisions `D-01…` are in `docs/research/2026-12-05-market-research.md` (section 决策记录). Do not contradict a D-item without asking the owner first.
+
+## Maintaining guidance
+
+- Put each artifact in its folder (`intent`, `product`, `architecture`, `plans`, `evidence`, `progress`, `research` under `docs/`); each folder's `README.md` says what belongs there. A decision outside these folders will not be found by the next session.
+- Current status, todos and logs go in `docs/progress/`, never in this file.
