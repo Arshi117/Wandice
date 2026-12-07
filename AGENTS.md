@@ -20,6 +20,7 @@ This is the canonical repository contract. The references below are delegated ru
 - Never commit secrets (`.env`, API keys) or large local generated files; extend `.gitignore` when a new kind appears.
 - Persist toward the outcome, not a failing method. Retry only with changed evidence, state or hypothesis. Never reset data/devices, clear caches or reinstall as generic recovery. Monitoring uses explicit waits; stop at the condition, deadline or blocker.
 - Routine debugging uses structured state; model-visible screenshots require a named visual question or demonstrated structured-access gap. User review is a separate purpose.
+- A check your change breaks is repaired in the same branch and PR. Separate repair work is only for failures that already occur on `origin/main` ([validation](docs/agents/validation.md)).
 - No tech stack or architecture is chosen yet. Do not pick a language, framework, platform or external service on your own; propose it, and record the accepted choice in `docs/architecture/`.
 - Task IDs are `WD-NN`, two digits, sequential. Take the next number after the highest one in `docs/progress/`. WD-00 is market research, WD-01 is project init.
 - Every task ends with a progress record `docs/progress/YYYY-MM-DD-wdNN-<short-name>.md` (completion date, kebab-case name): what was done, links to evidence, what is still open, the next step.
