@@ -14,3 +14,9 @@ How task IDs and branches work. AGENTS.md links here from the task-ID rule.
 
 - One branch per task, named by the claim command.
 - Merge `origin/main` into an in-flight branch to pick up new work; do not rebase it.
+
+## Recoveries
+
+A recovery found during a task (a workaround, a fix for a broken tool or environment) goes into the doc that owns that area, not only into the task's progress record. Record which doc it went to in the progress record.
+
+None recorded yet.

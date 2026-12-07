@@ -59,5 +59,9 @@ Chat history from other sessions is not a handoff source and may carry wrong con
 
 ## Maintaining guidance
 
+Keep only cross-cutting safeguards and conditional routes here. Detailed rules have one owner in the references above; product/architecture decisions stay in their domain docs, and live status/backlogs/receipts stay in progress. Index history instead of deleting it. Recoveries found during a task go into the owning runbook, not only a progress receipt (see planning.md). Do not add session notes, build versions or long starting-point lists. When moving a rule, update its callers and document-authority checks together. Validate with `python3 scripts/verify_ai_document_authority.py` and the affected contract checks; this is static discovery evidence, not a promise of host auto-loading.
+
+Active agent-facing guidance under `docs/agents/` uses English prose (language rules: document-governance.md, Language). Keep subordinate rules out of the root; root project README, design, license and notices retain their separate audiences.
+
 - Put each artifact in its folder (`intent`, `product`, `architecture`, `plans`, `evidence`, `progress`, `research` under `docs/`); each folder's `README.md` says what belongs there. A decision outside these folders will not be found by the next session.
 - Current status, todos and logs go in `docs/progress/`, never in this file.

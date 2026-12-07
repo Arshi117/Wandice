@@ -4,7 +4,13 @@ Which checks exist, how to run them, and what each one proves. AGENTS.md links h
 
 ## Checks
 
-None yet. There is no code, so there is no build, test or lint command.
-(source: repo tree; `docs/agents/project-profile.md` Commands)
+Each check is listed as: name, command, what it proves, when to run it.
 
-When the first check is added, list it here as: name, command, what it proves, when to run it.
+### document-authority
+
+- Command: `python3 scripts/verify_ai_document_authority.py` (exit 0 = pass)
+- Proves: every file path that AGENTS.md and `docs/agents/*.md` point to exists; `CLAUDE.md` only imports AGENTS.md; every `docs/agents/*.md` file is referenced from AGENTS.md. Static discovery evidence only: it does not prove that a host loads these files.
+- Run: after creating, moving, renaming or deleting a doc, and after editing AGENTS.md or `docs/agents/`.
+
+There is no app code, so there is no build, test or lint check yet.
+(source: repo tree, 2026-12-07)
