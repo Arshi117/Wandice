@@ -6,4 +6,4 @@
 |---|---|---|---|---|
 | WD-00 | 市场调研（第 0 步） | `main` | 2026-12-01 | 完成 |
 | WD-01 | 建项目的"家"（project-init） | `main` | 2026-12-06 | 完成 |
-| WD-02 | 访谈问题：对 App 的态度 | `claude/wd-02-interview-questions` | 2026-12-07 | 进行中 |
+| WD-02 | 访谈问题：对 App 的态度 | `claude/wd-02-interview-questions` | 2026-12-07 | 完成 |
