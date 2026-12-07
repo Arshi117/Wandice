@@ -12,6 +12,7 @@
   4. 希望加什么功能、哪里改进。
   → [docs/research/2026-12-07-interview-attitude-questions.md](../research/2026-12-07-interview-attitude-questions.md)
 - 附了访谈记录模板。
+- 按所有者要求，访谈问题文档改为英文（覆盖项目"面向所有者的文档用中文"的默认规则，只针对这份文档）。
 - 依据：[市场调研](../research/2026-12-05-market-research.md) 附录 B、附录 C。
 
 ## 还没解决的

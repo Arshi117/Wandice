@@ -1,59 +1,59 @@
-# 访谈问题：受访者对 Wandice 的态度
+# Interview questions: interviewees' attitude toward Wandice
 
-- 日期：2026-12-07
-- 任务：WD-02
-- 状态：第二版草稿（按所有者 2026-12-07 的要求改写），还没在访谈中用过
-- 依据：[市场调研](2026-12-05-market-research.md) 附录 B（假设）、附录 C（验证计划）
+- Date: 2026-12-07
+- Task: WD-02
+- Status: draft v2 (rewritten to the owner's flow on 2026-12-07; in English at the owner's request), not yet used in an interview
+- Based on: [market research](2026-12-05-market-research.md) appendix B (hypotheses) and appendix C (validation plan)
 
-## 访谈流程
+## Interview flow
 
-先问痛点 → 介绍 App（两个功能）→ 问会不会用 → 问想加什么功能。
+Ask about the problem → introduce the app (both features) → ask whether they would use it → ask what they would add.
 
-### Q1. 有没有这个问题
+### Q1. Do they have the problem?
 
-> "你平时旅行的时候，或者日常生活里，会遇到不知道去哪玩、不知道吃什么的情况吗？"
+> "When you travel, or in everyday life, do you ever find yourself not knowing where to go or what to eat?"
 
-- 追问："最近一次是什么时候？最后是怎么决定的？"
-- 记录：有 / 没有；旅行还是日常；当时怎么决定的（原话）。
+- Follow-up: "When was the last time? How did you end up deciding?"
+- Record: yes / no; travel or everyday; how they decided (their words).
 
-### 介绍 App
+### Introducing the app
 
-按下面这段说，两个功能都要讲到：
+Say this, and cover both features:
 
-> "我们在做一个 App，叫 Wandice，有两个功能。
+> "We're building an app called Wandice. It has two features.
 >
-> 第一个是**摇骰子找地方**：不知道去哪的时候摇一下，它给你附近**一个**地方，是一张卡片，有照片、介绍、距离和评分。不想去就滑一下，换下一张。可以按早餐、午餐、晚餐、景点来摇。
+> The first is **roll the dice to find a place**: when you don't know where to go, you roll, and it gives you **one** place nearby as a card, with a photo, a short intro, the distance and the rating. If you don't want to go there, swipe to get the next card. You can roll by category: breakfast, lunch, dinner or attractions.
 >
-> 第二个是**旅行足迹（Travel Tracker）**：你去过一个地方，地图上那个地方就会被**点亮**；你还可以把在那里拍的照片上传到云端，以后随时回看自己去过哪些地方。"
+> The second is **Travel Tracker**: every place you visit **lights up** on your map, and you can upload the photos you took there to the cloud, so you can look back at everywhere you've been."
 
-### Q2. 会不会用
+### Q2. Would they use it?
 
-> "如果这个 App 存在，你会用吗？"
+> "If this app existed, would you use it?"
 
-- 追问："两个功能里，你更可能用哪一个？为什么？"
-- 追问（如果说不会用）："什么原因让你不会用？"
-- 记录：会 / 不会 / 看情况；更想用哪个功能；不用的原因（原话）。
+- Follow-up: "Which of the two features would you be more likely to use? Why?"
+- Follow-up (if they say no): "What would stop you from using it?"
+- Record: yes / no / it depends; which feature they prefer; reasons for not using it (their words).
 
-### Q3. 想加什么
+### Q3. What would they add?
 
-> "你希望这个 App 还能加什么功能，或者哪里可以改进？"
+> "What other features would you like this app to have, or what could be improved?"
 
-- 记录：提到的功能和改进（原话），一条一条记。
+- Record: each feature or improvement they mention, one per line (their words).
 
-## 访谈记录模板
+## Interview notes template
 
 ```
-受访者：（代号）   地区：      场景：旅行 / 日常
-Q1 有没有不知道去哪玩、吃什么的情况：
-   最近一次怎么决定的（原话）：
-Q2 会不会用：会 / 不会 / 看情况
-   更想用哪个功能、为什么：
-   不会用的原因（原话）：
-Q3 想加的功能 / 改进（原话）：
-我的观察（听介绍时有没有眼睛一亮？）：
+Interviewee: (code name)   Region:      Context: travel / everyday
+Q1 Ever not know where to go or what to eat:
+   How they decided last time (their words):
+Q2 Would use it: yes / no / it depends
+   Preferred feature, and why:
+   Reasons for not using it (their words):
+Q3 Features / improvements wanted (their words):
+My observations (did their eyes light up during the intro?):
 ```
 
-## 注意
+## Notes
 
-- 当面问"你会用吗"，对方多半会客气地说会。所以要多记"为什么""更想用哪个"这类具体的话，判断时以附录 C 判断标准里的行为数据为准（人工抽签后真的去了 ≥ 50%、至少 3 人主动再来要）。
-- 访谈里介绍 Travel Tracker 只是为了收集反应；按决策 D-01，它目前不在 v1 范围内，访谈结果不会自动改变这个决定。
+- Asked face to face, "would you use it?" mostly gets a polite yes. Record the specifics ("why", "which feature") and judge by the behavioral data in appendix C's decision criteria (≥ 50% actually go after a manual dice pick; at least 3 people come back asking for more).
+- Travel Tracker is introduced only to gather reactions. Under decision D-01 it is currently out of v1 scope; interview results do not change that decision by themselves.
