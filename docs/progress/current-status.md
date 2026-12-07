@@ -1,25 +1,24 @@
 # 当前状态
 
-更新于：2026-12-07（WD-04 合并进 main）
+更新于：2026-12-07（WD-03 理解文档第一版草稿合并进 main）
 
 ## 做到哪了
 
 - 第 0 步市场调研（WD-00）完成；用户验证（访谈、人工抽签测试）还没做。
-- 访谈问题（WD-02，英文缩短版：痛点 → 介绍滑卡片和 Travel Tracker → 会不会用 → 想加什么）写好了，还没用过：[访谈问题](../research/2026-12-07-interview-attitude-questions.md)。
 - 项目的"家"（WD-01）完成：仓库、`docs/`、AGENTS.md（已按参考项目的规则文件逐条调整完，P-01…P-14 全部处理）、项目画像、领号脚本、文档校验脚本。
-- 所有改动已本地提交到 `main`，工作区干净；没有远端，没有推送。
+- 访谈问题（WD-02，英文缩短版：痛点 → 介绍滑卡片和 Travel Tracker → 会不会用 → 想加什么）写好了，还没用过：[访谈问题](../research/2026-12-07-interview-attitude-questions.md)。
+- 足迹和总览宣传图（WD-04）做好了：[进度记录](2026-12-07-wd04-promo-images.md)。
+- 理解文档第一版**草稿**（WD-03）写好了：[理解文档 v1](../intent/2026-12-07-intent-v1.md)。R-01…R-19 全是草稿，没有一条确认。
+- WD-02、WD-03、WD-04 都已合并进 `main`。所有改动只在本地，没有远端，没有推送。
 - 还没有代码，没有选技术栈。
-- 足迹和总览宣传图（WD-04）做好了，已合并进 `main`：[进度记录](2026-12-07-wd04-promo-images.md)。
-- WD-02 已合并进 `main`。WD-03（理解文档第一版）在分支 `claude/wd-03-intent` 进行中，还没合并。
 
 ## 下一步
 
-WD-03：用 Clarify Intent 写第一版理解文档，放进 `docs/intent/`；已领号，在分支 `claude/wd-03-intent` 进行中。
+所有者看 [理解文档 v1](../intent/2026-12-07-intent-v1.md)：
 
-- 新开一个对话（工作目录 `A:\Frank\AI\Wandice`），开场说：“开始新任务：用 Clarify Intent 写理解文档第一版。”
-- agent 开工前先领号：`python3 scripts/task_id.py claim --title "理解文档第一版" --slug intent`（已领到 WD-03，不要重复领号）。
-- 需求条目用 R-01… 编号，所有者说“确认 R-xx 到 R-yy”才算确认。
-- 依据材料：[市场调研](../research/2026-12-05-market-research.md)（尤其 决策记录 D-01…D-05 和 待核实项）、[项目画像](../agents/project-profile.md) 的 Unknowns。
+- 能确认的条目说"确认 R-xx 到 R-yy"；要改的直接说改哪条。
+- 回答文档末尾"需要所有者回答的问题"（共 10 个），回答后会补成新的 R 条目，出理解文档 v2。
+- 同时可以用 WD-02 的访谈问题开始做用户访谈和人工抽签，结果可能会改 R 条目（尤其 H2"一次只给一个"）。
 
 ## 进行中的计划
 
@@ -27,6 +26,7 @@ WD-03：用 Clarify Intent 写第一版理解文档，放进 `docs/intent/`；�
 
 ## 最近的进度记录
 
+- [WD-03 理解文档第一版](2026-12-07-wd03-intent.md)
 - [WD-04 宣传图：足迹和总览](2026-12-07-wd04-promo-images.md)
 - [WD-02 访谈问题：对 App 的态度](2026-12-07-wd02-interview-questions.md)
 - [WD-01 建项目的"家"](2026-12-06-wd01-project-init.md)
