@@ -2,7 +2,7 @@
 
 - Date: 2026-12-07
 - Task: WD-02
-- Status: draft v2 (rewritten to the owner's flow on 2026-12-07; in English at the owner's request), not yet used in an interview
+- Status: draft v2 (rewritten to the owner's flow on 2026-12-07; in English and shortened at the owner's request), not yet used in an interview
 - Based on: [market research](2026-12-05-market-research.md) appendix B (hypotheses) and appendix C (validation plan)
 
 ## Interview flow
@@ -11,32 +11,32 @@ Ask about the problem → introduce the app (both features) → ask whether they
 
 ### Q1. Do they have the problem?
 
-> "When you travel, or in everyday life, do you ever find yourself not knowing where to go or what to eat?"
+> "Do you ever not know where to go or what to eat?"
 
-- Follow-up: "When was the last time? How did you end up deciding?"
+- Follow-up: "How did you decide last time?"
 - Record: yes / no; travel or everyday; how they decided (their words).
 
 ### Introducing the app
 
 Say this, and cover both features:
 
-> "We're building an app called Wandice. It has two features.
+> "Wandice has two features.
 >
-> The first is **roll the dice to find a place**: when you don't know where to go, you roll, and it gives you **one** place nearby as a card, with a photo, a short intro, the distance and the rating. If you don't want to go there, swipe to get the next card. You can roll by category: breakfast, lunch, dinner or attractions.
+> **Roll the dice**: get **one** nearby place as a photo card; swipe for the next.
 >
-> The second is **Travel Tracker**: every place you visit **lights up** on your map, and you can upload the photos you took there to the cloud, so you can look back at everywhere you've been."
+> **Travel Tracker**: places you visit **light up** on a map, and your photos are saved to the cloud."
 
 ### Q2. Would they use it?
 
-> "If this app existed, would you use it?"
+> "Would you use this app?"
 
-- Follow-up: "Which of the two features would you be more likely to use? Why?"
-- Follow-up (if they say no): "What would stop you from using it?"
+- Follow-up: "Which feature, and why?"
+- Follow-up (if they say no): "What would stop you?"
 - Record: yes / no / it depends; which feature they prefer; reasons for not using it (their words).
 
 ### Q3. What would they add?
 
-> "What other features would you like this app to have, or what could be improved?"
+> "What would you add or improve?"
 
 - Record: each feature or improvement they mention, one per line (their words).
 
