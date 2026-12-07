@@ -35,9 +35,27 @@ This is the canonical repository contract. The references below are delegated ru
 
 ## Read before the relevant work
 
-- Before any task, read the newest records in `docs/progress/`; they hold current state and the next step. Chat history from other sessions is not a handoff source and may carry wrong conclusions.
-- Before product, design or code work, read `docs/intent/`. Without it you build from guesses.
-- Owner decisions `D-01…` are in `docs/research/2026-12-05-market-research.md` (section 决策记录). Do not contradict a D-item without asking the owner first.
+Each row gives the trigger, rule owner and risk of skipping it. Follow only the references needed for the current task; their links are not a bulk-reading checklist.
+
+| Task trigger | Required reference | Contract / omission risk |
+|---|---|---|
+| Product behavior, engine/UI boundaries, installation or data contracts | [product-architecture.md](docs/agents/product-architecture.md) | Native/offline invariants and app/extension ownership; prevents incompatible behavior or deployment |
+| Planning, implementation ownership, checkpoints or growing source files | [planning.md](docs/agents/planning.md) | Artifact choice, stable IDs, scoped commits and file-size rules; prevents mixed tasks or false completion |
+| Splitting functions/modules, adding interfaces/backends, state/callback ownership or refactoring | [software-design.md](docs/agents/software-design.md) | Task-to-section engineering guide; prevents cosmetic splits, hidden coupling and hot-path overhead |
+| Selecting, running or adding checks, cutting a release, or accepting an implementation claim | [validation.md](docs/agents/validation.md) | The check registry, a release is packaging and upload (checks belong to the task PR) and check repair; prevents under-testing, irrelevant full suites and unregistered checks |
+| Writing or changing a script under `scripts/` or `tools/` that compiles, runs other programs in bulk, loops over builds or keeps a cache; changing job counts or the check runner | [script-performance.md](docs/agents/script-performance.md) | Shared job count, content-keyed caches and when timing is allowed; prevents single-core scripts, oversubscribed or colliding parallel checks and full runs on a shared host |
+| Adding, replacing, moving, generating or retiring images, icons, symbols, colors, sounds, video, models, data packs, design sources, tracked evidence or published claude.ai Artifact pages | [asset-management.md](docs/agents/asset-management.md) | Asset registry, source-vs-derived routes, budgets and evidence retention; prevents unregistered, unlicensed, orphaned, oversized or hand-edited generated assets and pages that exist only on claude.ai |
+| Logging, telemetry, profiling or diagnostics | [logging.md](docs/agents/logging.md) | Typed data, privacy, bounded non-blocking work; prevents location disclosure or latency regressions |
+| Build/toolchain, Simulator/device work, screenshots, native UI or optical/physical evidence | [device-workflow.md](docs/agents/device-workflow.md) | Environment, leases, guarded installs and evidence boundaries; prevents data loss and invalid comparisons |
+| Any new or changed interaction, surface, gesture or feedback, even when the request never mentions haptics or sound | [feedback-design.md](docs/agents/feedback-design.md) | Proactive feedback spec from the hardware capability map and Wandice's feedback vocabulary; prevents silent designs, impossible hardware ideas and inconsistent haptics/sounds |
+| User-visible UI, interaction, animation, effects, rendered assets, sound or haptics: research, design, planning, implementation or review | [DESIGN.md](DESIGN.md), which routes new sensory direction to [design-research-workflow.md](docs/agents/design-research-workflow.md) and tool choice to [design-toolchain.md](docs/agents/design-toolchain.md); only the touched section of [docs/design/surface-contracts.md](docs/design/surface-contracts.md); [device-workflow.md](docs/agents/device-workflow.md) for evidence | Necessity, layout system, native controls/symbols/motion, the single skill-invocation contract and evidence-led design research; prevents polishing unnecessary UI, unresearched sensory choices and whole-catalog skill or screenshot loops |
+| Creating, moving, superseding or archiving a document, or two documents disagree | [document-governance.md](docs/agents/document-governance.md) | Types, locations, metadata, lifecycle and one rule per owner; prevents duplicate owners, unmarked supersession and stale current pointers |
+| Continuing existing work, finding domain contracts or historical evidence | [project-map.md](docs/agents/project-map.md), [current status](docs/progress/current-status.md) | Current navigation and dated provenance; prevents treating old release gates as current |
+| Product, design or code work | `docs/intent/` | Confirmed R-items; without it you build from guesses |
+| Anything an owner decision D-01… covers | `docs/research/2026-12-05-market-research.md` (section 决策记录) | Owner decisions; do not contradict a D-item without asking the owner first |
+| Choosing a language, framework, platform or external service | `docs/architecture/` | Accepted choices; prevents unapproved stack choices |
+
+Chat history from other sessions is not a handoff source and may carry wrong conclusions.
 
 ## Maintaining guidance
 
