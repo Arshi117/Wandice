@@ -23,7 +23,8 @@ This is the canonical repository contract. The references below are delegated ru
 - A check your change breaks is repaired in the same branch and PR. Separate repair work is only for failures that already occur on `origin/main` ([validation](docs/agents/validation.md)).
 - Select evidence for the actual claim. Report unrun checks and physical limits; do not turn emulator screenshots, mocked locations or sample place data into evidence of real-device, real-location behavior.
 - No tech stack or architecture is chosen yet. Do not pick a language, framework, platform or external service on your own; propose it, and record the accepted choice in `docs/architecture/`.
-- Task IDs are `WD-NN`, two digits, sequential. Take the next number after the highest one in `docs/progress/`. WD-00 is market research, WD-01 is project init.
+- Task IDs are `WD-NN`, two digits, sequential. WD-00 is market research, WD-01 is project init.
+- Claim every new `WD-NN` ID with `python3 scripts/task_id.py claim --title … --slug …` before first use; it also names the branch `<prefix>/wd-<ID>-<slug>`, so do not rename the branch by hand. Never infer the next number from branches or the index. Merge `origin/main` into in-flight branches rather than rebasing them ([planning](docs/agents/planning.md)).
 - Every task ends with a progress record `docs/progress/YYYY-MM-DD-wdNN-<short-name>.md` (completion date, kebab-case name): what was done, links to evidence, what is still open, the next step.
 - Commit locally when a task is done, message `WD-NN: <summary>`.
 - Requirement items use stable IDs `R-01`, `R-02`, … Never renumber or reuse an ID; mark a dropped item as dropped instead of deleting it.

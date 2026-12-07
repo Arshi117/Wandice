@@ -21,15 +21,19 @@ verified: WD-01 initial commit (2026-12-06)
   (source: `git init -b main`, `git remote -v` empty, 2026-12-06)
 - Repo folder is `A:\Frank\AI\Wandice` (renamed from `travel-app` on 2026-12-06).
   (source: owner request 2026-12-06; repo path)
-- No source code, package manifest or build files exist; only docs.
-  (source: repo tree at the WD-01 commit)
+- No app source code, package manifest or build files exist; only docs and one repo tool, `scripts/task_id.py` (Python).
+  (source: repo tree, 2026-12-07)
+- Task register: `docs/plans/task-index.md`, maintained by `scripts/task_id.py`.
+  (source: scripts/task_id.py INDEX_REL)
 - Rules: AGENTS.md; CLAUDE.md only imports it.
   (source: AGENTS.md, CLAUDE.md)
 
 ## Commands
 
-- None. There is no code, so there is no build, test or validation command yet.
-  (source: repo tree at the WD-01 commit)
+- claim task ID: `python3 scripts/task_id.py claim --title … --slug … [--prefix …]`
+  (source: scripts/task_id.py; `python3` resolves to C:\msys64\mingw64\bin\python3.exe, Python 3.12, on the owner's machine, checked 2026-12-07)
+- No build, test or validation command yet, because there is no app code.
+  (source: repo tree, 2026-12-07)
 
 ## Unknowns
 
