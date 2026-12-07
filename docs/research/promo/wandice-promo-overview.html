@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Wandice 宣传图 · 总览</title>
+<style>
+  :root { --c:#c2410c; --c2:#ea580c; --ink:#2b2118; --mute:#7a6a5c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1600px; height:900px; overflow:hidden; }
+  body {
+    font-family:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 88% 12%, #ffd8b0 0, transparent 38%),
+      radial-gradient(circle at 70% 95%, #ffc89a 0, transparent 35%),
+      linear-gradient(135deg, #fff8f0 0%, #ffeedd 100%);
+    position:relative;
+  }
+  .deco { position:absolute; border-radius:22px; border:3px solid #f6c9a4; opacity:.55; }
+  .deco.a { width:120px; height:120px; left:-30px; top:660px; transform:rotate(18deg); }
+  .deco i { position:absolute; width:14px; height:14px; border-radius:50%; background:#f6c9a4; }
+
+  /* ---------- left column ---------- */
+  .left { position:absolute; left:96px; top:118px; width:600px; }
+  .badge { display:inline-block; font-size:17px; color:var(--c); background:#fff; border:1.5px solid #f3c7a6;
+           padding:6px 16px; border-radius:999px; letter-spacing:1px; }
+  .logo { display:flex; align-items:center; gap:20px; margin-top:28px; }
+  .die { width:78px; height:78px; border-radius:19px; background:linear-gradient(145deg,var(--c2),var(--c));
+         box-shadow:0 10px 24px rgba(194,65,12,.35); position:relative; transform:rotate(-10deg); }
+  .die i { position:absolute; width:14px; height:14px; border-radius:50%; background:#fff; }
+  .logo h1 { font-family:"Segoe UI","Microsoft YaHei UI",sans-serif; font-size:88px; font-weight:800;
+             letter-spacing:-2px; line-height:1; }
+  .logo h1 span { color:var(--c); }
+  .tag { margin-top:30px; font-size:52px; font-weight:800; line-height:1.3; }
+  .tag em { font-style:normal; color:var(--c); }
+  .grp { margin-top:18px; background:rgba(255,255,255,.78); border:1.5px solid #f6d9c2; border-radius:20px; padding:16px 20px; }
+  .grp:first-of-type { margin-top:34px; }
+  .gh { display:flex; align-items:center; gap:10px; font-size:22px; font-weight:800; }
+  .gh .n { width:30px; height:30px; border-radius:50%; background:var(--c); color:#fff; font-size:17px;
+           display:flex; align-items:center; justify-content:center; }
+  .gh .soon { font-size:13px; font-weight:700; color:var(--c); border:1.5px solid #f3c7a6; border-radius:999px; padding:2px 9px; }
+  .items { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
+  .it { display:flex; align-items:center; gap:8px; font-size:16.5px; }
+  .it .ic { font-size:24px; line-height:1; }
+  .foot { margin-top:26px; font-size:19px; color:var(--mute); }
+  .foot b { color:var(--c); }
+
+  /* ---------- step labels above phones ---------- */
+  .step { position:absolute; top:44px; z-index:3; display:flex; align-items:center; gap:8px; background:#fff;
+          border-radius:999px; padding:9px 18px; font-size:19px; font-weight:800; box-shadow:0 10px 24px rgba(90,40,10,.16); }
+  .step .n { width:26px; height:26px; border-radius:50%; background:var(--c); color:#fff; font-size:15px;
+             display:flex; align-items:center; justify-content:center; }
+  .route { position:absolute; left:1020px; top:6px; width:220px; height:80px; }
+  .route .pl { position:absolute; left:92px; top:2px; font-size:30px; transform:rotate(8deg); }
+
+  /* ---------- phone shell (shared) ---------- */
+  .phone { position:absolute; top:112px; width:404px; height:812px; border-radius:58px; background:#1d1712; padding:14px;
+           box-shadow:0 30px 60px rgba(90,40,10,.28); z-index:2; transform:scale(.9); transform-origin:top left; }
+  .screen { width:100%; height:100%; border-radius:46px; background:#fffaf5; overflow:hidden; position:relative; }
+  .notch { position:absolute; left:50%; top:12px; transform:translateX(-50%); width:110px; height:30px;
+           border-radius:20px; background:#1d1712; z-index:5; }
+  .status { display:flex; justify-content:space-between; padding:16px 30px 0; font-size:15px; font-weight:700; }
+  .p1 { left:742px; }
+  .p2 { left:1170px; }
+
+  /* ---------- phone 1: dice card ---------- */
+  .p1 .top { padding:22px 20px 0; }
+  .p1 .row1 { display:flex; justify-content:space-between; align-items:center; }
+  .p1 .start { font-size:16px; font-weight:700; background:#fff; border:1.5px solid #f3d3b8; border-radius:999px; padding:6px 12px; }
+  .p1 .start span { color:var(--mute); font-weight:400; }
+  .p1 .switch { font-size:13px; color:var(--mute); display:flex; align-items:center; gap:6px; }
+  .p1 .tg { width:34px; height:20px; border-radius:999px; background:var(--c2); position:relative; }
+  .p1 .tg::after { content:""; position:absolute; right:2px; top:2px; width:16px; height:16px; border-radius:50%; background:#fff; }
+  .p1 .cats { display:flex; gap:7px; margin-top:14px; }
+  .p1 .cats span { font-size:14px; padding:6px 11px; border-radius:999px; background:#fff; border:1.5px solid #f3d3b8; white-space:nowrap; }
+  .p1 .cats span.on { background:var(--c); color:#fff; border-color:var(--c); }
+  .p1 .stack { position:absolute; left:20px; right:20px; top:162px; bottom:58px; }
+  .p1 .ghost { position:absolute; inset:0; border-radius:28px; background:#f3d7c0; }
+  .p1 .ghost.g1 { transform:translateY(16px) scale(.92); opacity:.6; }
+  .p1 .ghost.g2 { transform:translateY(8px) scale(.96); background:#efc6a6; opacity:.8; }
+  .p1 .card { position:absolute; inset:0; border-radius:28px; overflow:hidden; box-shadow:0 14px 30px rgba(60,25,5,.3); }
+  .p1 .sky { position:absolute; inset:0; background:linear-gradient(180deg,#4f5fc4 0%,#a679c6 26%,#f59a85 48%,#ffc98a 64%,#ffd9a0 72%); }
+  .p1 .sun { position:absolute; width:120px; height:120px; border-radius:50%; left:200px; top:70px;
+             background:radial-gradient(circle,#fff6d5 0,#ffe08a 55%,rgba(255,224,138,0) 72%); }
+  .p1 .mt1 { position:absolute; left:0; right:0; top:130px; height:200px; background:#8a5d9a;
+             clip-path:polygon(0 60%,18% 30%,34% 52%,52% 18%,70% 46%,86% 28%,100% 50%,100% 100%,0 100%); opacity:.75; }
+  .p1 .mt2 { position:absolute; left:0; right:0; top:190px; height:200px; background:#5b3d6e;
+             clip-path:polygon(0 42%,22% 22%,40% 46%,62% 30%,80% 48%,100% 34%,100% 100%,0 100%); }
+  .p1 .temple { position:absolute; left:84px; top:120px; width:196px; height:190px; }
+  .p1 .roof { position:absolute; left:50%; transform:translateX(-50%); background:#b3261e;
+              clip-path:polygon(0 100%,8% 70%,30% 40%,50% 0,70% 40%,92% 70%,100% 100%,82% 82%,18% 82%); }
+  .p1 .wall { position:absolute; left:50%; transform:translateX(-50%); background:#e8b25a; }
+  .p1 .wall::after { content:""; position:absolute; inset:6px 10%; background:repeating-linear-gradient(90deg,#c2410c 0 4px,transparent 4px 18px); opacity:.55; }
+  .p1 .r1 { width:96px; height:40px; top:0; } .p1 .w1 { width:62px; height:26px; top:38px; }
+  .p1 .r2 { width:150px; height:46px; top:60px; } .p1 .w2 { width:110px; height:32px; top:104px; }
+  .p1 .r3 { width:196px; height:50px; top:132px; } .p1 .w3 { width:150px; height:22px; top:180px; }
+  .p1 .lantern { position:absolute; width:14px; height:18px; border-radius:7px; background:#ff3b2f; box-shadow:0 0 12px 4px rgba(255,90,40,.7); }
+  .p1 .hill { position:absolute; left:0; right:0; top:308px; bottom:0; background:#2c1f2e; }
+  .p1 .shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0) 46%,rgba(20,10,5,.82) 78%,rgba(20,10,5,.92) 100%); }
+  .p1 .info { position:absolute; left:22px; right:22px; bottom:22px; color:#fff; }
+  .p1 .pill { display:inline-block; font-size:13px; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.35); }
+  .p1 .info h3 { font-size:28px; margin-top:10px; line-height:1.2; }
+  .p1 .info h3 small { display:block; font-size:16px; font-weight:500; opacity:.85; margin-top:2px; }
+  .p1 .meta { margin-top:10px; font-size:15px; display:flex; gap:12px; }
+  .p1 .meta b { color:#ffd36b; }
+  .p1 .info p { margin-top:10px; font-size:14.5px; line-height:1.55; opacity:.9; }
+  .p1 .hint { position:absolute; left:0; right:0; bottom:20px; text-align:center; font-size:14px; color:var(--mute); }
+
+  /* ---------- phone 2: travel tracker ---------- */
+  .p2 .hdr { display:flex; justify-content:space-between; align-items:center; padding:20px 22px 0; }
+  .p2 .hdr h2 { font-size:26px; font-weight:800; }
+  .p2 .chip { font-size:14px; font-weight:700; background:#fff; border:1.5px solid #f3d3b8; border-radius:999px; padding:5px 12px; }
+  .p2 .chip span { color:var(--mute); font-weight:400; }
+  .p2 .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 18px 0; }
+  .p2 .st { background:#fff; border:1.5px solid #f3d3b8; border-radius:16px; padding:9px 12px; }
+  .p2 .st b { display:block; font-size:26px; font-weight:800; color:var(--c); line-height:1.15; }
+  .p2 .st small { font-size:13px; color:var(--mute); }
+  .p2 .mapcard { position:relative; margin:14px 18px 0; height:250px; border-radius:22px; background:#fff1e4; border:1.5px solid #f3d3b8; overflow:hidden; }
+  .p2 .mapcard svg { position:absolute; left:0; top:0; }
+  .p2 .legend { position:absolute; left:10px; bottom:9px; font-size:11.5px; color:var(--mute); background:rgba(255,255,255,.85);
+                border-radius:999px; padding:3px 9px; display:flex; gap:8px; align-items:center; }
+  .p2 .legend i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:3px; }
+  .p2 .callout { position:absolute; display:flex; gap:7px; align-items:center; background:#fff; border-radius:12px;
+                 padding:5px 9px 5px 5px; box-shadow:0 6px 14px rgba(90,40,10,.2); font-size:12px; color:var(--mute); white-space:nowrap; }
+  .p2 .callout b { display:block; font-size:13.5px; color:var(--ink); }
+  .p2 .callout::after { content:""; position:absolute; right:14px; bottom:-6px; width:12px; height:12px; background:#fff; transform:rotate(45deg); }
+  .p2 .tn { position:relative; overflow:hidden; flex:none; }
+  .p2 .callout .tn { width:36px; height:36px; border-radius:8px; }
+  .p2 .sec { display:flex; justify-content:space-between; align-items:baseline; margin:16px 22px 8px; }
+  .p2 .sec b { font-size:17px; }
+  .p2 .sec span { font-size:13px; color:var(--mute); }
+  .p2 .entry { display:flex; gap:12px; margin:0 18px 10px; background:#fff; border:1.5px solid #f3d3b8; border-radius:18px; padding:9px; }
+  .p2 .entry .tn { width:78px; height:78px; border-radius:12px; }
+  .p2 .entry b { display:block; font-size:16px; margin-top:2px; }
+  .p2 .entry .where { font-size:12.5px; color:var(--c); margin-top:3px; }
+  .p2 .entry p { font-size:13px; color:var(--mute); line-height:1.45; margin-top:4px; }
+  .p2 .tabs { position:absolute; left:0; right:0; bottom:0; height:76px; background:#fff; border-top:1px solid #f3dfcf;
+              display:flex; justify-content:space-around; align-items:flex-start; padding-top:10px; }
+  .p2 .tab { text-align:center; font-size:11.5px; color:var(--mute); width:56px; }
+  .p2 .tab .e { display:block; font-size:21px; line-height:1.2; filter:grayscale(1); opacity:.6; }
+  .p2 .tab.on { color:var(--c); font-weight:700; }
+  .p2 .tab.on .e { filter:none; opacity:1; }
+  .p2 .add { width:54px; height:54px; border-radius:50%; margin-top:-24px; background:linear-gradient(145deg,var(--c2),var(--c));
+             color:#fff; font-size:34px; line-height:52px; text-align:center; box-shadow:0 8px 18px rgba(194,65,12,.4); }
+
+  /* thumbnail sceneries */
+  .sc { position:absolute; inset:0; overflow:hidden; }
+  .fuji { background:linear-gradient(180deg,#8ec2ee 0%,#c9d8f3 30%,#f8c8c6 52%,#fde3cf 60%); }
+  .fuji .m { position:absolute; left:6%; right:6%; top:20%; height:40%; background:#3e5a8c; clip-path:polygon(0 100%,40% 8%,60% 8%,100% 100%); }
+  .fuji .cap { position:absolute; left:6%; right:6%; top:20%; height:40%; background:#fff;
+               clip-path:polygon(31% 30%,40% 8%,60% 8%,69% 30%,62% 26%,56% 34%,50% 27%,44% 34%,38% 26%); }
+  .fuji .lake { position:absolute; left:0; right:0; top:60%; bottom:0; background:linear-gradient(180deg,#86aedb,#4a6fa5); }
+  .fuji .rf { position:absolute; left:6%; right:6%; top:60%; height:28%; background:#2f4a78; opacity:.45; clip-path:polygon(0 0,40% 92%,60% 92%,100% 0); }
+  .fuji .sak { position:absolute; left:-6%; top:-8%; width:42%; height:38%; border-radius:50%;
+               background:radial-gradient(circle at 30% 40%,#ffd3e0 0 22%,transparent 23%),
+                          radial-gradient(circle at 62% 62%,#ffb8cc 0 20%,transparent 21%),
+                          radial-gradient(circle at 70% 25%,#ffc6d6 0 17%,transparent 18%); }
+  .beach { background:linear-gradient(180deg,#7fd2ef 0%,#cdeffa 46%); }
+  .beach .sea { position:absolute; left:0; right:0; top:46%; height:32%; background:linear-gradient(180deg,#22b8c6,#0f8fa0); }
+  .beach .sand { position:absolute; left:-10%; right:-10%; top:74%; bottom:-20%; background:#f4dcaa; border-radius:50% 50% 0 0; }
+  .beach .k { position:absolute; bottom:52%; background:#2e6b4f; border-radius:45% 45% 8% 8%; }
+  .beach .k1 { left:12%; width:20%; height:30%; } .beach .k2 { left:28%; width:12%; height:20%; background:#3d8261; }
+  .beach .k3 { right:8%; width:24%; height:36%; }
+  .beach .bsun { position:absolute; right:30%; top:10%; width:16%; height:16%; border-radius:50%; background:#fff4c2; box-shadow:0 0 12px 6px rgba(255,244,194,.7); }
+
+  .bigdie { position:absolute; left:676px; top:742px; font-size:96px; transform:rotate(-18deg); z-index:3;
+            filter:drop-shadow(0 12px 16px rgba(90,40,10,.3)); }
+</style>
+</head>
+<body>
+  <div class="deco a"><i style="left:22px;top:22px"></i><i style="left:53px;top:53px"></i><i style="right:22px;bottom:22px"></i></div>
+
+  <div class="left">
+    <div class="badge">概念图 · App 开发中</div>
+    <div class="logo">
+      <div class="die">
+        <i style="left:13px;top:13px"></i><i style="right:13px;top:13px"></i>
+        <i style="left:32px;top:32px"></i>
+        <i style="left:13px;bottom:13px"></i><i style="right:13px;bottom:13px"></i>
+      </div>
+      <h1>Wan<span>dice</span></h1>
+    </div>
+    <div class="tag">掷个骰子去闲逛，<br><em>走到哪，亮到哪</em>。</div>
+
+    <div class="grp">
+      <div class="gh"><span class="n">1</span>出发 · 掷骰子</div>
+      <div class="items">
+        <div class="it"><span class="ic">🖼️</span>一张地点卡片</div>
+        <div class="it"><span class="ic">👆</span>滑一下，换一个</div>
+        <div class="it"><span class="ic">✨</span>避开去过的</div>
+      </div>
+    </div>
+    <div class="grp">
+      <div class="gh"><span class="n">2</span>一路 · 记足迹 <span class="soon">规划中</span></div>
+      <div class="items">
+        <div class="it"><span class="ic">🗺️</span>世界地图点亮</div>
+        <div class="it"><span class="ic">📸</span>照片钉在地点</div>
+        <div class="it"><span class="ic">📔</span>写旅行日记</div>
+      </div>
+    </div>
+    <div class="foot"><b>Wandice</b> = wander 闲逛 + dice 骰子 · 掷个骰子，随便走走</div>
+  </div>
+
+  <div class="step" style="left:832px"><span class="n">1</span>掷骰子，出发</div>
+  <div class="route">
+    <svg width="220" height="80"><path d="M6 66 Q 110 -14 214 66" fill="none" stroke="#e9a679" stroke-width="2.5" stroke-dasharray="7 7"/></svg>
+    <div class="pl">✈️</div>
+  </div>
+  <div class="step" style="left:1238px"><span class="n">2</span>边走边记，点亮足迹</div>
+
+  <!-- phone 1: dice card -->
+  <div class="phone p1">
+    <div class="screen">
+      <div class="notch"></div>
+      <div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+      <div class="top">
+        <div class="row1">
+          <div class="start">📍 当前位置 <span>▾</span></div>
+          <div class="switch">避开去过的 <span class="tg"></span></div>
+        </div>
+        <div class="cats"><span>早餐</span><span>午餐</span><span>晚餐</span><span class="on">景点</span><span>咖啡</span></div>
+      </div>
+      <div class="stack">
+        <div class="ghost g1"></div>
+        <div class="ghost g2"></div>
+        <div class="card">
+          <div class="sky"></div>
+          <div class="sun"></div>
+          <div class="mt1"></div>
+          <div class="mt2"></div>
+          <div class="temple">
+            <div class="roof r1"></div><div class="wall w1"></div>
+            <div class="roof r2"></div><div class="wall w2"></div>
+            <div class="roof r3"></div><div class="wall w3"></div>
+          </div>
+          <div class="lantern" style="left:60px;top:220px"></div>
+          <div class="lantern" style="left:300px;top:200px"></div>
+          <div class="lantern" style="left:318px;top:245px"></div>
+          <div class="hill"></div>
+          <div class="shade"></div>
+          <div class="info">
+            <span class="pill">景点</span>
+            <h3>天后宫<small>Thean Hou Temple</small></h3>
+            <div class="meta"><span>🚶 步行 12 分钟</span><span><b>★ 4.6</b></span></div>
+            <p>山坡上的中式庙宇，傍晚红灯笼亮起，可以俯瞰吉隆坡市景。</p>
+          </div>
+        </div>
+      </div>
+      <div class="hint">← 滑动换下一个 →</div>
+    </div>
+  </div>
+
+  <!-- phone 2: travel tracker -->
+  <div class="phone p2">
+    <div class="screen">
+      <div class="notch"></div>
+      <div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+      <div class="hdr"><h2>我的足迹</h2><div class="chip">全部年份 <span>▾</span></div></div>
+      <div class="stats">
+        <div class="st"><b>12</b><small>个国家</small></div>
+        <div class="st"><b>37</b><small>座城市</small></div>
+        <div class="st"><b>46</b><small>篇日记</small></div>
+      </div>
+      <div class="mapcard">
+        <svg id="map" width="337" height="250"></svg>
+        <div class="legend"><span><i style="background:#ea580c"></i>去过</span><span><i style="background:#e5c9ae"></i>还没去</span></div>
+        <div class="callout" id="callout">
+          <div class="tn"><div class="sc fuji"><div class="m"></div><div class="cap"></div><div class="lake"></div><div class="rf"></div></div></div>
+          <div><b>日本</b>23 张照片 · 4 篇</div>
+        </div>
+      </div>
+      <div class="sec"><b>最近的日记</b><span>全部 ›</span></div>
+      <div class="entry">
+        <div class="tn"><div class="sc fuji"><div class="sak"></div><div class="m"></div><div class="cap"></div><div class="lake"></div><div class="rf"></div></div></div>
+        <div><b>河口湖等日出</b><div class="where">📍 日本 · 山梨 · 4月3日 · 📷 18</div><p>五点起床，云散开的那一刻，富士山就在湖对面。</p></div>
+      </div>
+      <div class="entry">
+        <div class="tn"><div class="sc beach"><div class="bsun"></div><div class="k k1"></div><div class="k k2"></div><div class="k k3"></div><div class="sea"></div><div class="sand"></div></div></div>
+        <div><b>甲米跳岛一日</b><div class="where">📍 泰国 · 甲米 · 1月12日 · 📷 32</div><p>四个岛，一条长尾船，晒到忘了时间。</p></div>
+      </div>
+      <div class="tabs">
+        <div class="tab"><span class="e">🎲</span>掷骰子</div>
+        <div class="tab on"><span class="e">🗺️</span>足迹</div>
+        <div class="add">＋</div>
+        <div class="tab"><span class="e">📔</span>日记</div>
+        <div class="tab"><span class="e">👤</span>我的</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bigdie">🎲</div>
+
+<script>
+// Dotted world map, same data as wandice-promo-travel-tracker.html.
+// Row r covers lat 80-5r .. 75-5r; column c covers lon -180+5c .. -175+5c; spans are inclusive land columns.
+const LAND = [
+  [[13,15],[17,31],[39,40],[46,47],[55,57]],
+  [[3,7],[9,22],[25,31],[39,41],[46,71]],
+  [[0,1],[3,23],[25,29],[38,71]],
+  [[3,16],[20,23],[26,27],[31,33],[37,38],[40,71]],
+  [[4,5],[9,16],[21,24],[34,35],[37,38],[40,63],[67,68]],
+  [[10,18],[20,25],[34,35],[37,64],[67,68]],
+  [[11,24],[35,63]],
+  [[11,23],[34,40],[44,45],[47,61],[64,64]],
+  [[11,21],[34,35],[38,38],[40,59],[61,61],[63,64]],
+  [[12,19],[34,60],[62,64]],
+  [[13,16],[19,19],[33,60]],
+  [[14,16],[18,20],[32,47],[49,59],[60,60]],
+  [[15,18],[20,21],[32,46],[50,52],[55,57],[60,60]],
+  [[17,19],[21,23],[32,46],[50,51],[55,57],[60,61]],
+  [[19,25],[33,45],[51,52],[55,57],[60,61]],
+  [[20,26],[38,44],[55,59],[61,61]],
+  [[19,29],[38,43],[56,56],[58,59],[61,61],[63,65]],
+  [[20,29],[38,43],[57,58],[60,60],[64,65]],
+  [[20,28],[38,43],[45,45],[61,64]],
+  [[21,28],[38,42],[44,45],[60,65]],
+  [[22,27],[38,42],[44,45],[58,66]],
+  [[21,26],[39,42],[58,66]],
+  [[21,25],[39,41],[59,66]],
+  [[21,24],[64,65],[70,71]],
+  [[21,23],[65,65],[69,70]],
+  [[21,22],[69,69]],
+  [[21,23]],
+];
+const VISITED = [
+  [129,146,30,46], [124,131,34,40], [97,106,6,21], [102,110,9,23], [99,120,0,7], [105,120,-10,-5],
+  [112,155,-45,-10], [165,180,-48,-33], [-11,2,49,60], [-5,8,44,51], [9,15,36,45], [-25,-12,62,68],
+];
+const C0 = 30, NC = 42, W = 337, P = W / NC, OY = 8;
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('map');
+const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
+const proj = (lon, lat) => [(lon + 180 - 5 * C0) / 5 * P, OY + (80 - lat) / 5 * P];
+LAND.forEach((spans, r) => spans.forEach(([a, b]) => {
+  for (let c = Math.max(a, C0); c <= Math.min(b, C0 + NC - 1); c++) {
+    const lon = -177.5 + 5 * c, lat = 77.5 - 5 * r;
+    const v = VISITED.some(([x0, x1, y0, y1]) => lon >= x0 && lon <= x1 && lat >= y0 && lat <= y1);
+    el('circle', { cx: (c - C0 + .5) * P, cy: OY + (r + .5) * P, r: v ? 3.1 : 2.5, fill: v ? '#ea580c' : '#e5c9ae' });
+  }
+}));
+const home = proj(101.7, 3.1);
+const pins = { tokyo: [139.7, 35.7], paris: [2.35, 48.86], sydney: [151.2, -33.9], reykjavik: [-21.9, 64.1], bangkok: [100.5, 13.75] };
+for (const k of ['tokyo', 'paris', 'sydney', 'reykjavik']) {
+  const [x, y] = proj(...pins[k]);
+  const mx = (home[0] + x) / 2, my = (home[1] + y) / 2 - Math.hypot(x - home[0], y - home[1]) * .28;
+  el('path', { d: `M${home[0]} ${home[1]} Q ${mx} ${my} ${x} ${y}`, fill: 'none', stroke: '#c2410c',
+               'stroke-width': 1.6, 'stroke-dasharray': '4 4', opacity: .65 });
+}
+for (const k in pins) {
+  const [x, y] = proj(...pins[k]);
+  el('circle', { cx: x, cy: y, r: 9, fill: '#ea580c', opacity: .18 });
+  el('circle', { cx: x, cy: y, r: 5, fill: '#c2410c', stroke: '#fff', 'stroke-width': 2 });
+}
+el('circle', { cx: home[0], cy: home[1], r: 6.5, fill: '#fff', stroke: '#c2410c', 'stroke-width': 3 });
+const [tx, ty] = proj(...pins.tokyo);
+const co = document.getElementById('callout');
+co.style.left = (tx - co.offsetWidth + 20) + 'px';
+co.style.top = (ty - co.offsetHeight - 14) + 'px';
+</script>
+</body>
+</html>
