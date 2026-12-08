@@ -1,6 +1,6 @@
 # 当前状态
 
-更新于：2026-12-08（WD-08、WD-09 合并进 main）
+更新于：2026-12-08（WD-11 推送到 GitHub）
 
 ## 做到哪了
 
@@ -11,7 +11,7 @@
 - 理解文档第二版（WD-07）**已确认**：[理解文档 v2](../intent/2026-12-08-intent-v2.md)。所有者 2026-12-08 确认 R-01…R-22，v2 取代 v1（WD-03）。Q-09 已回答（WD-08）：验收城市是吉隆坡和桂林，理解文档里的问题都已回答。
 - 周报流程（WD-05）建好了：新对话里提"周报"，AI 按 [周报说明](../agents/weekly-report.md) 在 Claude 在线文档里起草，所有者在浏览器里改，定稿后存成 md 并生成 PDF。第一份周报（12-07 至 12-11）草稿等所有者修改：[在线草稿](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L)。
 - 文档流程（WD-06）：给所有者看的中文文档先在 Claude Code 文件面板预览，所有者确认后才写入 `docs/`（进度记录和周报除外）：[进度记录](2026-12-08-wd06-doc-draft-review.md)。
-- WD-02 到 WD-09 都已合并进 `main`。所有改动只在本地，没有远端，没有推送。
+- WD-02 到 WD-09 都已合并进 `main`。仓库已推送到 GitHub 公开仓库 [Arshi117/Wandice](https://github.com/Arshi117/Wandice)，所有分支都在（WD-11）；推送前把提交邮箱改成了 GitHub 的 noreply 邮箱：[进度记录](2026-12-08-wd11-github-remote.md)。
 - Clarify Intent 技能（WD-09）按课程笔记和前三次手写理解文档的经验写好，装在用户级 `~/.claude/skills/clarify-intent/`（不在仓库里），新项目、新版本、大功能时自动触发：[进度记录](2026-12-08-wd09-clarify-intent-skill.md)。
 - 还没有代码，没有选技术栈。
 
@@ -29,6 +29,7 @@
 
 ## 最近的进度记录
 
+- [WD-11 发布到 GitHub](2026-12-08-wd11-github-remote.md)
 - [WD-09 clarify-intent 技能](2026-12-08-wd09-clarify-intent-skill.md)
 - [WD-08 补 Q-09 验收城市](2026-12-08-wd08-q09-validation-cities.md)
 - [WD-07 理解文档第二版](2026-12-08-wd07-intent-v2.md)
