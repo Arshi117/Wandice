@@ -15,6 +15,24 @@ How task IDs and branches work. AGENTS.md links here from the task-ID rule.
 - One branch per task, named by the claim command.
 - Merge `origin/main` into an in-flight branch to pick up new work; do not rebase it.
 
+## Progress records
+
+Owner-facing, Simplified Chinese. Sections, in this order:
+
+- 做了什么 — what was done, with links.
+- 遇到的问题 — every problem met during the task, even ones solved on the spot. One block each:
+  - 问题: what went wrong.
+  - 状态: 已解决 / 未解决.
+  - 怎么解决的: the method, or what was tried.
+  - 要请教: 是 / 否 — whether the owner may want to ask the course instructor.
+  Write 无 when there were none. The weekly report reads this section ([weekly-report.md](weekly-report.md)), so a problem missing here is missing from the report.
+- 证据 / 检查 — checks run and their result; checks not run.
+- 还没解决的 — open items.
+- 下一步 — the next step.
+
+Records written before 2026-12-08 have no 遇到的问题 section; do not backfill them from memory.
+(source: owner decision, 2026-12-08, WD-05)
+
 ## Recoveries
 
 A recovery found during a task (a workaround, a fix for a broken tool or environment) goes into the doc that owns that area, not only into the task's progress record. Record which doc it went to in the progress record.

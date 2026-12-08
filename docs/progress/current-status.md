@@ -1,6 +1,6 @@
 # 当前状态
 
-更新于：2026-12-07（WD-03 理解文档第一版草稿合并进 main）
+更新于：2026-12-08（WD-05 周报 workflow）
 
 ## 做到哪了
 
@@ -9,10 +9,13 @@
 - 访谈问题（WD-02，英文缩短版：痛点 → 介绍滑卡片和 Travel Tracker → 会不会用 → 想加什么）写好了，还没用过：[访谈问题](../research/2026-12-07-interview-attitude-questions.md)。
 - 足迹和总览宣传图（WD-04）做好了：[进度记录](2026-12-07-wd04-promo-images.md)。
 - 理解文档第一版**草稿**（WD-03）写好了：[理解文档 v1](../intent/2026-12-07-intent-v1.md)。R-01…R-19 全是草稿，没有一条确认。
+- 周报流程（WD-05）建好了：新对话里提"周报"，AI 按 [周报说明](../agents/weekly-report.md) 起草，定稿后生成 PDF。第一份周报（12-07 至 12-11）草稿等所有者修改：[周报草稿](../research/weekly-report/2026-12-11-weekly-report.md)。WD-05 在分支 `claude/wd-05-weekly-report-workflow`，还没合并进 `main`。
 - WD-02、WD-03、WD-04 都已合并进 `main`。所有改动只在本地，没有远端，没有推送。
 - 还没有代码，没有选技术栈。
 
 ## 下一步
+
+- 周五前：改好本周周报草稿，说"定稿"后生成 PDF 交给讲师。
 
 所有者看 [理解文档 v1](../intent/2026-12-07-intent-v1.md)：
 
@@ -26,6 +29,7 @@
 
 ## 最近的进度记录
 
+- [WD-05 周报 workflow](2026-12-08-wd05-weekly-report-workflow.md)
 - [WD-03 理解文档第一版](2026-12-07-wd03-intent.md)
 - [WD-04 宣传图：足迹和总览](2026-12-07-wd04-promo-images.md)
 - [WD-02 访谈问题：对 App 的态度](2026-12-07-wd02-interview-questions.md)

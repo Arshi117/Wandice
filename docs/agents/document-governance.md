@@ -16,6 +16,7 @@ Document types, locations, metadata, lifecycle, and one owner per rule. AGENTS.m
 | Evidence | `docs/evidence/` | not set yet |
 | Progress records and current status | `docs/progress/` | `YYYY-MM-DD-wdNN-<short-name>.md`; `current-status.md` |
 | Research | `docs/research/` | `YYYY-MM-DD-<name>.md` |
+| Weekly reports to the instructor | `docs/research/weekly-report/` | `YYYY-MM-DD-weekly-report.md` (last day covered) plus its rendered `.pdf`; process in [weekly-report.md](weekly-report.md) |
 
 (source: folder README.md files; AGENTS.md)
 
