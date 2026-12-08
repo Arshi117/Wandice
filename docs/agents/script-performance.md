@@ -4,8 +4,8 @@ Rules for scripts under `scripts/` or `tools/` that compile, run other programs 
 
 ## Current state
 
-- The only script is `scripts/task_id.py`, which runs a few git commands once per call; no build, bulk or cached script exists.
-  (source: repo tree, 2026-12-07)
+- Scripts: `scripts/task_id.py` (a few git commands per call), `scripts/verify_ai_document_authority.py` (reads docs once) and `scripts/weekly_report_pdf.py` (one headless browser run per call). No build, bulk or cached script exists.
+  (source: repo tree, 2026-12-08)
 - No check runner exists.
   (source: docs/agents/validation.md)
 

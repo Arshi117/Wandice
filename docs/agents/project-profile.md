@@ -21,8 +21,8 @@ verified: WD-01 initial commit (2026-12-06)
   (source: `git init -b main`, `git remote -v` empty, 2026-12-06)
 - Repo folder is `A:\Frank\AI\Wandice` (renamed from `travel-app` on 2026-12-06).
   (source: owner request 2026-12-06; repo path)
-- No app source code, package manifest or build files exist; only docs and two repo tools in Python, `scripts/task_id.py` and `scripts/verify_ai_document_authority.py`.
-  (source: repo tree, 2026-12-07)
+- No app source code, package manifest or build files exist; only docs and three repo tools in Python, `scripts/task_id.py`, `scripts/verify_ai_document_authority.py` and `scripts/weekly_report_pdf.py`.
+  (source: repo tree, 2026-12-08)
 - Task register: `docs/plans/task-index.md`, maintained by `scripts/task_id.py`.
   (source: scripts/task_id.py INDEX_REL)
 - Rules: AGENTS.md; CLAUDE.md only imports it.
@@ -34,6 +34,8 @@ verified: WD-01 initial commit (2026-12-06)
   (source: scripts/task_id.py; `python3` resolves to C:\msys64\mingw64\bin\python3.exe, Python 3.12, on the owner's machine, checked 2026-12-07)
 - check docs: `python3 scripts/verify_ai_document_authority.py`
   (source: scripts/verify_ai_document_authority.py; docs/agents/validation.md)
+- render weekly report PDF: `python3 scripts/weekly_report_pdf.py docs/research/weekly-report/<date>-weekly-report.md`
+  (source: scripts/weekly_report_pdf.py; uses Microsoft Edge at `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`, checked 2026-12-08)
 - No build or test command yet, because there is no app code.
   (source: repo tree, 2026-12-07)
 

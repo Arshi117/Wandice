@@ -11,10 +11,12 @@ Where things are: navigation for continuing existing work and finding domain con
 - `docs/plans/task-index.md`: task register.
 - `docs/progress/`: one record per task, plus `current-status.md`.
 - `docs/evidence/`: proof for claims.
-- `docs/research/`: step-0 market research (decisions D-01…D-05), weekly report, promo.
+- `docs/research/`: step-0 market research (decisions D-01…D-05), promo, and weekly reports in `docs/research/weekly-report/` (how to write one: `docs/agents/weekly-report.md`).
 - `scripts/task_id.py`: claims task IDs.
+- `scripts/verify_ai_document_authority.py`: checks that agent docs and their links exist.
+- `scripts/weekly_report_pdf.py`: renders a weekly report's Markdown to PDF.
 
-(source: repo tree, 2026-12-07)
+(source: repo tree, 2026-12-08)
 
 ## Domain contracts
 
