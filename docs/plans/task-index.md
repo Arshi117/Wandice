@@ -7,8 +7,8 @@
 | WD-00 | 市场调研（第 0 步） | `main` | 2026-12-01 | 完成 |
 | WD-01 | 建项目的"家"（project-init） | `main` | 2026-12-06 | 完成 |
 | WD-02 | 访谈问题：对 App 的态度 | `claude/wd-02-interview-questions` | 2026-12-07 | 完成 |
-| WD-03 | 理解文档第一版 | `claude/wd-03-intent` | 2026-12-07 | 草稿完成，待所有者确认 R 条目 |
+| WD-03 | 理解文档第一版 | `claude/wd-03-intent` | 2026-12-07 | 完成（已被 WD-07 的 v2 取代） |
 | WD-04 | 宣传图：足迹和总览 | `claude/wd-04-promo-images` | 2026-12-07 | 完成 |
 | WD-05 | 周报 workflow | `claude/wd-05-weekly-report-workflow` | 2026-12-08 | 完成（第一份周报草稿待所有者修改） |
 | WD-06 | 文档草稿先预览后入库 | `claude/wd-06-doc-draft-review` | 2026-12-08 | 完成 |
-| WD-07 | 理解文档第二版（已确认） | `claude/wd-07-intent-v2` | 2026-12-08 | 进行中 |
+| WD-07 | 理解文档第二版（已确认） | `claude/wd-07-intent-v2` | 2026-12-08 | 完成 |
