@@ -30,6 +30,7 @@ This is the canonical repository contract. The references below are delegated ru
 - Requirement items use stable IDs `R-01`, `R-02`, … Never renumber or reuse an ID; mark a dropped item as dropped instead of deleting it.
 - An R item becomes confirmed only when the owner says "确认 R-xx 到 R-yy" (or names the IDs). "OK", "看起来不错" or silence do not confirm. Until then mark it as draft and build nothing on it.
 - Owner-facing docs (intent, product, plans, progress, research, reports) are written in Simplified Chinese. This overrides the global English-docs default.
+- Show a new or changed owner-facing Chinese doc to the owner as a draft in the Claude Code file pane, and write it into `docs/` only after the owner approves; progress records, `current-status.md` and weekly reports are exempt ([draft review](docs/agents/document-governance.md)).
 - Code, identifiers, commit messages, this file, the project profile and agent prompts are in English.
 
 ## Read before the relevant work
