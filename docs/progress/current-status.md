@@ -9,8 +9,8 @@
 - 访谈问题（WD-02，英文缩短版：痛点 → 介绍滑卡片和 Travel Tracker → 会不会用 → 想加什么）写好了，还没用过：[访谈问题](../research/2026-12-07-interview-attitude-questions.md)。
 - 足迹和总览宣传图（WD-04）做好了：[进度记录](2026-12-07-wd04-promo-images.md)。
 - 理解文档第一版**草稿**（WD-03）写好了：[理解文档 v1](../intent/2026-12-07-intent-v1.md)。R-01…R-19 全是草稿，没有一条确认。
-- 周报流程（WD-05）建好了：新对话里提"周报"，AI 按 [周报说明](../agents/weekly-report.md) 在 Claude 在线文档里起草，所有者在浏览器里改，定稿后存成 md 并生成 PDF。第一份周报（12-07 至 12-11）草稿等所有者修改：[在线草稿](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L)。WD-05 在分支 `claude/wd-05-weekly-report-workflow`，还没合并进 `main`。
-- WD-02、WD-03、WD-04 都已合并进 `main`。所有改动只在本地，没有远端，没有推送。
+- 周报流程（WD-05）建好了：新对话里提"周报"，AI 按 [周报说明](../agents/weekly-report.md) 在 Claude 在线文档里起草，所有者在浏览器里改，定稿后存成 md 并生成 PDF。第一份周报（12-07 至 12-11）草稿等所有者修改：[在线草稿](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L)。
+- WD-02、WD-03、WD-04、WD-05 都已合并进 `main`。所有改动只在本地，没有远端，没有推送。
 - 还没有代码，没有选技术栈。
 
 ## 下一步
