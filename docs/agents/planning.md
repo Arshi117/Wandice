@@ -14,7 +14,7 @@ How task IDs and branches work. AGENTS.md links here from the task-ID rule.
 
 - One branch per task, named by the claim command.
 - Merge `origin/main` into an in-flight branch to pick up new work; do not rebase it.
-
+- Several sessions may share this folder, and switching branches changes the files every one of them sees. Before switching (including for `claim`), check `git status` and whether another session is working here; if one is, ask the owner or use a separate worktree.
 ## Progress records
 
 Owner-facing, Simplified Chinese. Sections, in this order:
@@ -37,4 +37,4 @@ Records written before 2026-12-08 have no 遇到的问题 section; do not backfi
 
 A recovery found during a task (a workaround, a fix for a broken tool or environment) goes into the doc that owns that area, not only into the task's progress record. Record which doc it went to in the progress record.
 
-None recorded yet.
+- Shared-folder branch switching (WD-07): recorded under Branches above.
