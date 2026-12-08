@@ -13,7 +13,7 @@
 - 新脚本 [scripts/weekly_report_pdf.py](../../scripts/weekly_report_pdf.py)：把周报 Markdown 转成 A4 PDF，用本机 Edge 无界面打印，不用装任何东西。
 - 周报放在已有的 `docs/research/weekly-report/`（上一份 12-06 的周报就在这里），命名 `YYYY-MM-DD-weekly-report.md`，日期是周报覆盖的最后一天。原先提议的 `docs/reports/weekly/2026-W50/` 没用，以仓库里已有的位置为准。
 - 同步更新：[document-governance.md](../agents/document-governance.md) 文档类型表、[project-map.md](../agents/project-map.md)、[project-profile.md](../agents/project-profile.md)、[script-performance.md](../agents/script-performance.md)（之前漏记了校验脚本，这次一起改了）。
-- 起草了第一份周报：[2026-12-11-weekly-report.md](../research/weekly-report/2026-12-11-weekly-report.md)，以及预览用的 PDF。两份都**没有提交**，等所有者改完、说"定稿"后按周报说明单独提交。
+- 起草了第一份周报。所有者后来要求：草稿不给 md 文件（md 不能在浏览器里改），而是先在浏览器里改，定稿后才存成 md、生成 PDF。所有者选了 Claude 在线文档（Claude Docs）做草稿：[在线草稿](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L)，周报说明已按这个流程改。之前写在仓库里的 md 草稿和预览 PDF 没有提交。
 
 ## 遇到的问题
 
@@ -45,4 +45,4 @@
 
 ## 下一步
 
-所有者修改 [第一份周报草稿](../research/weekly-report/2026-12-11-weekly-report.md)，说"定稿"后生成 PDF 并提交。
+所有者在浏览器里修改 [在线草稿](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L)，说"定稿"后 AI 存成 md、生成 PDF 并提交。

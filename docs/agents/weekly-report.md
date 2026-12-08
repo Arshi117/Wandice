@@ -10,9 +10,11 @@ How an agent drafts, revises and renders the owner's weekly report (周报) to t
 
 ## Where it lives
 
-- Folder: `docs/research/weekly-report/` (the earlier report lives there too).
-- Source: `YYYY-MM-DD-weekly-report.md`, where the date is the last day the report covers. Owner-facing, Simplified Chinese.
-- Derived: `YYYY-MM-DD-weekly-report.pdf`, rendered from the source by `python3 scripts/weekly_report_pdf.py <source.md>`. Never hand-edit the PDF; change the source and render again.
+- Draft: a Claude Doc (claude.ai docs connector), private to the owner, titled `Wandice 周报 · <start> 至 <end>`. The owner edits it in the browser; a Markdown file cannot be edited there, so no `.md` is written while the report is a draft.
+  (source: owner decision, 2026-12-08, WD-05)
+- While a draft is open, its link is recorded in `docs/progress/current-status.md` (做到哪了), so a new session can find it.
+- Final source: `YYYY-MM-DD-weekly-report.md` in `docs/research/weekly-report/`, written from the doc at 定稿, where the date is the last day the report covers. Owner-facing, Simplified Chinese. The earlier report lives in the same folder.
+- Final PDF: `YYYY-MM-DD-weekly-report.pdf`, rendered from the source by `python3 scripts/weekly_report_pdf.py <source.md>`. Never hand-edit the PDF; change the source and render again.
 
 ## Date range
 
@@ -33,7 +35,7 @@ Chat history is not a source. A problem that no record holds is the owner's to a
 
 ## Sections
 
-The draft starts with a title line `Wandice 周报 · <start> 至 <end>`, then `状态：草稿` (changed to `状态：定稿` when the owner approves), then:
+The doc starts with its title and byline, then the one-line pitch, then the sections below. The final `.md` starts with `# Wandice 周报 · <start> 至 <end>`, then `状态：定稿`, then the same content (the byline is dropped). Sections:
 
 1. **本周完成了什么** — one short line per task, led by its WD ID. The owner asked for brief descriptions here; no file links (the instructor reads a PDF, not the repo).
 2. **遇到的问题** — one block per problem:
@@ -47,12 +49,14 @@ The draft starts with a title line `Wandice 周报 · <start> 至 <end>`, then `
 ## Steps
 
 1. Work out the range and read the sources.
-2. Write the draft, tell the owner its path and open it for them, and list every placeholder they must fill.
-3. Revise on the owner's edits or chat comments until they say 定稿.
-4. Set `状态：定稿`, drop any remaining `（AI 建议）` prefixes the owner kept, render the PDF, read the PDF to check the layout, and give the owner its path.
-5. Register the new source and PDF in [asset-management.md](asset-management.md), then commit locally as above. No push.
+2. Create the draft as a Claude Doc (load the docs skill or connector guide first), give the owner its link, and list every 【待你补充】 placeholder they must fill. Record the link in `current-status.md`.
+3. The owner edits in the browser. When they ask for changes in chat or in doc comments, read the doc first (their edits win) and change only what they asked.
+4. When they say 定稿: read the whole doc with the docs tools, write the final `.md` from it (above), drop any `（AI 建议）` prefixes the owner kept, render the PDF, read the PDF to check the layout, and give the owner its path. Unfilled 【待你补充】 placeholders block 定稿: ask about them.
+5. Register the new source and PDF in [asset-management.md](asset-management.md), remove the draft link from `current-status.md`, then commit locally as above. No push. Leave the doc on claude.ai; deleting it needs the owner's request.
+
+If the docs tools are not available in the session, say so and ask the owner whether to draft in the `.md` file instead.
 
 ## Privacy
 
-The report leaves the repo, so it must not contain API keys, passwords, the owner's real location, places they visited, or screenshots that show either. Use sample data or describe the result in words.
+The report leaves the repo (the draft is stored on claude.ai, the PDF goes to the instructor), so it must not contain API keys, passwords, the owner's real location, places they visited, or screenshots that show either. Use sample data or describe the result in words.
 (source: AGENTS.md privacy rules; course rule ③ "不发密钥、密码等隐私信息")
