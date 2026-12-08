@@ -1,15 +1,22 @@
 # Project profile
 
-verified: WD-01 initial commit (2026-12-06)
+verified: WD-01 initial commit (2026-12-06); product facts updated in WD-07 (2026-12-08)
 
 ## Product
 
+- Confirmed requirements: R-01…R-22 in `docs/intent/2026-12-08-intent-v2.md`, confirmed by the owner on 2026-12-08; it supersedes intent v1.
+  (source: docs/intent/2026-12-08-intent-v2.md section 9)
+
 - Name: Wandice (wander + dice), read "WAN-dice".
   (source: docs/research/2026-12-05-market-research.md D-05)
-- v1 core: roll a dice, get one random nearby place on a photo card (photo background, intro, distance, rating); no buttons on the card, swipe for the next place; start point defaults to current location, can be any chosen place; roll by category (breakfast, lunch, dinner, attractions).
-  (source: research D-01)
-- v1 also: mark a place "去过了", plus a toggle that excludes visited places.
-  (source: research D-02)
+- v1 core: roll a dice, get one random nearby place on a photo card (photo background, name, intro, distance, rating, cost); no buttons on the card, swipe for the next place; start point defaults to current location, can be any chosen place; user picks the "nearby" range; roll by category (breakfast, lunch, dinner, attractions, any); prefer places rated 3.0+ and open now, fall back to lower-rated and unrated.
+  (source: research D-01; intent v2 R-01…R-07, R-20)
+- v1 also: mark a place "去过了" by swiping the card in a fixed direction, plus a toggle that excludes visited places.
+  (source: research D-02; intent v2 R-08, R-09)
+- Place names show the local original name with the user-language name in brackets; other text in the user's language.
+  (source: intent v2 R-21)
+- Login is optional: without login data stays on the device; with login it is stored in the cloud and synced across devices.
+  (source: intent v2 R-22)
 - Users: global, any region or language; v1 ships in Chinese only; no monetization for now.
   (source: research D-03)
 - Out of v1: Travel Tracker (map, photos), day itineraries, guides/reviews/community, AI chat, non-Chinese languages, payments and booking.
@@ -45,9 +52,13 @@ verified: WD-01 initial commit (2026-12-06)
 - Single validation command: none until code exists.
 - Place data and photo source, and its cost (Google Places bills per photo load); whether Google is usable for users abroad on Chinese SIMs.
   (open item: research 待核实)
-- How "去过了" is marked on a button-less card; whether the exclude toggle defaults on or off.
-  (open item: research D-02)
-- Trademark, App Store / Google Play name and domain availability for "Wandice".
-  (open item: research D-05)
+- Which swipe direction marks "去过了" and which means next; whether the exclude toggle defaults on or off; range control and default; other interaction details.
+  (open item: intent v2 Q-10…Q-15, Q-18, Q-19, Q-23, for the product doc)
+- Validation city list for R-10.
+  (open item: intent v2 Q-09)
+- Translation service, account and cloud storage service, and their cost.
+  (open item: intent v2 Q-20, Q-22, for the architecture step)
+- Name "Wandice": no same-name trademark or app found in a first check on 2026-12-08; wandice.com is registered by someone else, wandice.app and getwandice.com were unregistered; a trademark agent search is still needed before filing.
+  (source: intent v2 section 6)
 - User validation (interviews, manual dice test, experiments A–D) has not run; hypothesis H2 ("one place at a time" is accepted) has no evidence.
   (source: research 附录 B, 附录 C)
