@@ -26,8 +26,10 @@ verified: WD-01 initial commit (2026-12-06); product facts updated in WD-07 (202
 
 ## Repository
 
-- Local git repo, branch `main`, no remote.
-  (source: `git init -b main`, `git remote -v` empty, 2026-12-06)
+- Git repo, branch `main`; remote `origin` is the public GitHub repo https://github.com/Arshi117/Wandice, all local branches pushed (WD-11).
+  (source: `gh repo create`, `git push -u origin --all`, 2026-12-08)
+- Commit identity is the GitHub noreply address of `Arshi117` (global git config); history was rewritten on 2026-12-08 to drop the earlier school address, so commit IDs before that date no longer match.
+  (source: owner request 2026-12-08, WD-11)
 - Repo folder is `A:\Frank\AI\Wandice` (renamed from `travel-app` on 2026-12-06).
   (source: owner request 2026-12-06; repo path)
 - No app source code, package manifest or build files exist; only docs and three repo tools in Python, `scripts/task_id.py`, `scripts/verify_ai_document_authority.py` and `scripts/weekly_report_pdf.py`.
