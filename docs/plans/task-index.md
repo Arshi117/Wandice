@@ -15,3 +15,4 @@
 | WD-08 | 补 Q-09 验收城市 | `claude/wd-08-q09-validation-cities` | 2026-12-08 | 完成 |
 | WD-09 | clarify-intent skill（澄清意图） | `claude/wd-09-clarify-intent-skill` | 2026-12-08 | 完成 |
 | WD-10 | R-10 退回提议中并再确认 | `claude/wd-10-r10-reconfirm` | 2026-12-08 | 进行中 |
+| WD-11 | 发布到 GitHub 公开仓库 | `claude/wd-11-github-remote` | 2026-12-08 | 进行中 |
