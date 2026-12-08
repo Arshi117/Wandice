@@ -11,3 +11,4 @@
 | WD-04 | 宣传图：足迹和总览 | `claude/wd-04-promo-images` | 2026-12-07 | 完成 |
 | WD-05 | 周报 workflow | `claude/wd-05-weekly-report-workflow` | 2026-12-08 | 完成（第一份周报草稿待所有者修改） |
 | WD-06 | 文档草稿先预览后入库 | `claude/wd-06-doc-draft-review` | 2026-12-08 | 完成 |
+| WD-07 | 理解文档第二版（已确认） | `claude/wd-07-intent-v2` | 2026-12-08 | 进行中 |
