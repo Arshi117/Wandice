@@ -14,6 +14,7 @@
   - [project-profile.md](../agents/project-profile.md), asset-management.md, design-research-workflow.md: Chinese section references replaced with the English ones.
   - Deleted `docs/agents/project-map.md`.
 - Scripts: `scripts/verify_ai_document_authority.py` checks the English current-status section names; `scripts/task_id.py` writes `in progress` as the new-row status.
+- [project-profile.md](../agents/project-profile.md) rewritten after the instructor's [ftop profile](https://github.com/Nongfsq/ftop/blob/main/docs/agents/project-profile.md), owner-approved draft ("照草稿改", go with the draft): one fact per line with its source; sections Identity, Stack, Commands, Conventions, Delivery, Skill applicability, Boundaries, Unknowns. Dropped the product summary (a pointer to intent v2 instead), the task-register and rules location lines (document-governance owns locations) and the validation cities (in R-10). No Locations section, unlike ftop, so document-governance stays the one owner. AGENTS.md line 3 now describes the profile as environment, commands, conventions and unknowns.
 - Translated: market research, intent v1 and v2, DESIGN.md, surface-contracts.md, the folder READMEs, the task index, current status, and all 14 earlier progress records. Each translated intent doc says so in its header and change log; meaning unchanged.
 
 ## Problems met

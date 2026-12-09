@@ -1,6 +1,6 @@
 # Wandice — Project Rules
 
-Wandice is a mobile app: roll a dice, get one random nearby place as a photo card, swipe for the next. Project facts (structure, commands, unknowns) live in `docs/agents/project-profile.md`; read it at session start.
+Wandice is a mobile app: roll a dice, get one random nearby place as a photo card, swipe for the next. Project facts (environment, commands, conventions, unknowns) live in `docs/agents/project-profile.md`; read it at session start.
 
 ## Authority and scope
 
