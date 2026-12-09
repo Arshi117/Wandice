@@ -14,7 +14,9 @@ How an agent drafts, revises and renders the owner's weekly report (周报) to t
   (source: owner decision, 2026-12-08, WD-05)
 - While a draft is open, its link is recorded in `docs/progress/current-status.md` (Waiting on you), so a new session can find it.
 - Final source: `YYYY-MM-DD-weekly-report.md` in `docs/reports/weekly/`, written from the doc at 定稿, where the date is the last day the report covers. Written in Chinese for the instructor (the language exception is owned by [document-governance.md](document-governance.md)). The earlier report lives in the same folder.
-- Final PDF: `YYYY-MM-DD-weekly-report.pdf`, rendered from the source by `python3 scripts/weekly_report_pdf.py <source.md>`. Never hand-edit the PDF; change the source and render again.
+- Final PDF and PNGs: `YYYY-MM-DD-weekly-report.pdf` and `YYYY-MM-DD-weekly-report-p1.png`, `-p2.png`, …, rendered together from the source by `python3 scripts/weekly_report_pdf.py <source.md> --png`. The PNGs are A4-shaped pages with the PDF's layout, one per page, so no single image is too long to read; a one-page report gives one PNG. Never hand-edit either; change the source and render again.
+  (source: owner request, 2026-12-09, WD-18)
+- Pictures in the report (diagrams, flowcharts) are saved next to the source as `YYYY-MM-DD-<name>.png` and linked by relative path.
 
 ## Date range
 
@@ -51,8 +53,8 @@ The doc starts with its title and byline, then the one-line pitch, then the sect
 1. Work out the range and read the sources.
 2. Create the draft as a Claude Doc (load the docs skill or connector guide first), give the owner its link, and list every 【待你补充】 placeholder they must fill. Record the link in `current-status.md`.
 3. The owner edits in the browser. When they ask for changes in chat or in doc comments, read the doc first (their edits win) and change only what they asked.
-4. When they say 定稿: read the whole doc with the docs tools, write the final `.md` from it (above), drop any `（AI 建议）` prefixes the owner kept, render the PDF, read the PDF to check the layout, and give the owner its path. Unfilled 【待你补充】 placeholders block 定稿: ask about them.
-5. Register the new source and PDF in [asset-management.md](asset-management.md), remove the draft link from `current-status.md`, then commit locally as above. No push. Leave the doc on claude.ai; deleting it needs the owner's request.
+4. When they say 定稿: read the whole doc with the docs tools, write the final `.md` from it (above), drop any `（AI 建议）` prefixes the owner kept, render the PDF and PNG pages (`--png`), read them to check the layout (nothing cut off at a page edge), and give the owner their paths. When the owner edits the doc after 定稿, update the source and render both again. Unfilled 【待你补充】 placeholders block 定稿: ask about them.
+5. Register the new source, PDF, PNG pages and pictures in [asset-management.md](asset-management.md), remove the draft link from `current-status.md`, then commit locally as above. No push. Leave the doc on claude.ai; deleting it needs the owner's request.
 
 If the docs tools are not available in the session, say so and ask the owner whether to draft in the `.md` file instead.
 

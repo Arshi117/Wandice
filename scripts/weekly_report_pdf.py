@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Render a weekly report Markdown file to PDF with a headless Chromium browser.
 
-Usage: python3 scripts/weekly_report_pdf.py <report.md> [--out <report.pdf>] [--browser <path>]
+Usage: python3 scripts/weekly_report_pdf.py <report.md> [--out <report.pdf>] [--browser <path>] [--png]
+
+With --png it also writes A4-shaped PNG pages next to the PDF
+(<stem>-p1.png, <stem>-p2.png, ...): the same layout, split into pages
+in the browser so no single image gets too long to read.
 
 Supports the Markdown the weekly report uses: headings, paragraphs, bold,
 inline code, links, images, nested bullet and numbered lists, tables and
@@ -53,6 +57,65 @@ blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3px solid #f2b98c;
 hr { border: 0; border-top: 1px dashed #e5d5c5; margin: 12pt 0; }
 h2, h3 { break-after: avoid; }
 li, tr { break-inside: avoid; }
+"""
+
+# PNG pages: A4 at 96 dpi is 794 x 1123 CSS px; the PDF margins 18mm x 16mm are 68 x 60 px.
+PAGE_W, PAGE_H, PAD_Y, PAD_X = 794, 1123, 68, 60
+PNG_CSS = f"""
+html, body {{ margin: 0; background: #fff; }}
+#src {{ width: {PAGE_W - 2 * PAD_X}px; }}
+.page {{ width: {PAGE_W}px; height: {PAGE_H}px; padding: {PAD_Y}px {PAD_X}px;
+         overflow: hidden; background: #fff; }}
+"""
+
+# Packs the rendered blocks into fixed-size pages, the way print does: a heading
+# stays with the block after it, and a list too tall for one page is split by item.
+# "#p=N" in the URL shows only page N; body[data-pages] holds the page count.
+PAGINATE_JS = f"""
+window.addEventListener("load", () => {{
+  const src = document.getElementById("src");
+  const avail = {PAGE_H - 2 * PAD_Y};
+  const outer = el => {{
+    const cs = getComputedStyle(el);
+    return el.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+  }};
+  for (const list of [...src.children].filter(el => /^(UL|OL)$/.test(el.tagName))) {{
+    if (outer(list) <= avail) continue;
+    const start = parseInt(list.getAttribute("start") || "1", 10);
+    [...list.children].forEach((li, i) => {{
+      const part = document.createElement(list.tagName);
+      if (list.tagName === "OL") part.setAttribute("start", start + i);
+      part.appendChild(li);
+      src.insertBefore(part, list);
+    }});
+    list.remove();
+  }}
+  // A block's share of the page is the distance to the next block's top, so
+  // collapsed margins count once; the last block uses its own outer height.
+  const blocks = [...src.children], pages = [];
+  const heights = blocks.map((el, i) => i + 1 < blocks.length
+    ? blocks[i + 1].getBoundingClientRect().top - el.getBoundingClientRect().top + parseFloat(getComputedStyle(el).marginTop)
+      - parseFloat(getComputedStyle(blocks[i + 1]).marginTop)
+    : outer(el));
+  let cur = [], used = 0;
+  blocks.forEach((el, i) => {{
+    let need = heights[i];
+    if (/^H[1-6]$/.test(el.tagName) && i + 1 < blocks.length) need += heights[i + 1];
+    if (cur.length && used + need > avail) {{ pages.push(cur); cur = []; used = 0; }}
+    cur.push(el); used += heights[i];
+  }});
+  if (cur.length) pages.push(cur);
+  const want = parseInt((location.hash.match(/p=(\\d+)/) || [])[1] || "0", 10);
+  pages.forEach((els, n) => {{
+    const div = document.createElement("div");
+    div.className = "page";
+    els.forEach(el => div.appendChild(el));
+    if (want && want !== n + 1) div.style.display = "none";
+    document.body.appendChild(div);
+  }});
+  src.remove();
+  document.body.dataset.pages = pages.length;
+}});
 """
 
 
@@ -175,11 +238,50 @@ def find_browser(explicit: str | None) -> str:
     sys.exit("no Edge or Chrome found; pass --browser <path>")
 
 
+def render_png_pages(browser: str, src: Path, title: str, body: str, out: Path) -> list[Path]:
+    """Write <out stem>-pN.png, one A4-shaped page each, and return their paths."""
+    page = (
+        '<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="utf-8">'
+        f"<title>{html.escape(title)}</title><style>{CSS}{PNG_CSS}</style>"
+        f"<script>{PAGINATE_JS}</script></head>"
+        f'<body>\n<div id="src">\n{body}\n</div>\n</body></html>\n'
+    )
+    html_path = src.with_name(f".{src.stem}.png.html")
+    html_path.write_text(page, encoding="utf-8")
+    written: list[Path] = []
+    try:
+        with tempfile.TemporaryDirectory(prefix="weekly-report-png-") as tmp:
+            base = [browser, "--headless", "--disable-gpu", "--no-first-run", "--hide-scrollbars",
+                    "--virtual-time-budget=5000", f"--user-data-dir={tmp}"]
+            dom = subprocess.run(base + ["--dump-dom", html_path.as_uri()], capture_output=True,
+                                 text=True, encoding="utf-8", errors="replace", timeout=120).stdout
+            m = re.search(r'data-pages="(\d+)"', dom)
+            if not m:
+                sys.exit("PNG pages: the page did not report a page count")
+            for n in range(1, int(m.group(1)) + 1):
+                png = out.with_name(f"{out.stem}-p{n}.png")
+                if png.exists():
+                    png.unlink()
+                subprocess.run(base + ["--force-device-scale-factor=2", f"--window-size={PAGE_W},{PAGE_H}",
+                                       f"--screenshot={png}", f"{html_path.as_uri()}#p={n}"],
+                               check=False, timeout=120, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                if not png.is_file() or png.stat().st_size == 0:
+                    sys.exit(f"PNG was not written: {png}")
+                written.append(png)
+    finally:
+        html_path.unlink(missing_ok=True)
+    stale = out.with_name(f"{out.stem}-p{len(written) + 1}.png")
+    if stale.exists():
+        print(f"note: {stale.name} is left from an earlier, longer render; it is not part of this one")
+    return written
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("source", type=Path)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--browser")
+    ap.add_argument("--png", action="store_true", help="also write A4-shaped PNG pages next to the PDF")
     args = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # paths may hold Chinese on a cp1252 console
@@ -219,6 +321,9 @@ def main() -> int:
     if not out.is_file() or out.stat().st_size == 0:
         sys.exit(f"PDF was not written: {out}")
     print(f"wrote {out} ({out.stat().st_size} bytes)")
+    if args.png:
+        for png in render_png_pages(browser, src, title, body, out):
+            print(f"wrote {png} ({png.stat().st_size} bytes)")
     return 0
 
 
