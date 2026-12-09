@@ -14,7 +14,7 @@ How an agent drafts, revises and renders the owner's weekly report (周报) to t
   (source: owner decision, 2026-12-08, WD-05)
 - While a draft is open, its link is recorded in `docs/progress/current-status.md` (Waiting on you), so a new session can find it.
 - Final source: `YYYY-MM-DD-weekly-report.md` in `docs/reports/weekly/`, written from the doc at 定稿, where the date is the last day the report covers. Written in Chinese for the instructor (the language exception is owned by [document-governance.md](document-governance.md)). The earlier report lives in the same folder.
-- Final images: `YYYY-MM-DD-weekly-report-p1.png`, `-p2.png`, …, rendered from the source by `python3 scripts/weekly_report_pdf.py <source.md>`. Each PNG is one A4-shaped page, so no single image is too long to read; a one-page report gives one PNG. No PDF is made (the script's `--pdf` exists only to re-render older reports). Never hand-edit the PNGs; change the source and render again.
+- Final images: `YYYY-MM-DD-weekly-report-p1.png`, `-p2.png`, …, rendered from the source by `python3 scripts/weekly_report_png.py <source.md>`. Each PNG is one A4-shaped page, so no single image is too long to read; a one-page report gives one PNG. No PDF is made (the script's `--pdf` exists only to re-render older reports). Never hand-edit the PNGs; change the source and render again.
   (source: owner request, 2026-12-09, WD-18)
 - Pictures in the report (diagrams, flowcharts) are saved next to the source as `YYYY-MM-DD-<name>.png` and linked by relative path.
 

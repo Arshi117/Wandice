@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-09 (WD-18 done: weekly reports as PNG pages)
+Updated: 2026-12-09 (WD-19: weekly report script renamed, awaiting sign-off)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -14,7 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 ## Waiting on you
 
 - From WD-16: proposal 4 (decision log as its own file) awaits your decision ([record](2026-12-09-wd16-agent-docs-layering.md)).
-- From WD-18: whether to rename `weekly_report_pdf.py` ([record](2026-12-09-wd18-weekly-report-png.md)).
+- WD-19 (rename the weekly report script) is on branch `claude/wd-19-rename-weekly-report-script`, not merged; awaits your sign-off ([record](2026-12-09-wd19-rename-weekly-report-script.md)).
 
 ## Next steps
 
@@ -26,8 +26,8 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 At most 5, newest first; the full list is in the task index.
 
+- [WD-19 Rename the weekly report script](2026-12-09-wd19-rename-weekly-report-script.md)
 - [WD-18 Weekly report PNG pages](2026-12-09-wd18-weekly-report-png.md)
 - [WD-17 Clear stale items from current status](2026-12-09-wd17-clear-stale-status.md)
 - [WD-16 Layered agent docs](2026-12-09-wd16-agent-docs-layering.md)
 - [WD-15 Slim intent v2](2026-12-09-wd15-intent-slim.md)
-- [WD-14 All docs in English; drop project-map](2026-12-09-wd14-english-docs.md)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render a weekly report Markdown file to PNG pages with a headless Chromium browser.
 
-Usage: python3 scripts/weekly_report_pdf.py <report.md> [--browser <path>] [--pdf [--out <report.pdf>]]
+Usage: python3 scripts/weekly_report_png.py <report.md> [--browser <path>] [--pdf [--out <report.pdf>]]
 
 Writes A4-shaped PNG pages next to the source (<stem>-p1.png, <stem>-p2.png, ...),
 split into pages in the browser so no single image gets too long to read.
