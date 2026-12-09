@@ -23,3 +23,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-16 | Layered agent docs: slim AGENTS.md, one owner per rule | `claude/wd-16-agent-docs-layering` | 2026-12-09 | done |
 | WD-17 | Clear stale items from current status | `claude/wd-17-clear-stale-status` | 2026-12-09 | done |
 | WD-18 | Weekly report PNG pages after finalising | `claude/wd-18-weekly-report-png` | 2026-12-09 | done |
+| WD-19 | Rename the weekly report script to weekly_report_png.py | `claude/wd-19-rename-weekly-report-script` | 2026-12-09 | in progress |
