@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-09 (WD-15 intent v2 slimmed; R-12 reconfirmed)
+Updated: 2026-12-09 (WD-15 back to in progress)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -13,6 +13,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
+- WD-15 is in progress, waiting on you: R-08's UI hint, the clarify-intent template, the remote branch `claude/sharp-lamport-fe328e`, and whether the task is done ([record](2026-12-09-wd15-intent-slim.md)).
 - This week's weekly report draft awaits your edits: [online draft](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L).
 
 ## Next steps

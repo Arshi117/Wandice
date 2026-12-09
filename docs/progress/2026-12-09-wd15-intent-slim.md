@@ -1,7 +1,7 @@
 # WD-15 · Slim intent v2
 
 - Date: 2026-12-09
-- Status: done; R-12 reconfirmed (merged into `main` locally after the owner said "Merge into main"; not pushed)
+- Status: in progress; the owner has not signed it off as done. R-12 reconfirmed; work so far merged into `main` locally after the owner said "Merge into main"; not pushed.
 
 ## What was done
 
@@ -23,7 +23,11 @@
   - Ask the instructor: no
 - Problem: while WD-15 was open, another session claimed WD-16 on `main` (worktree `A:/Frank/AI/Wandice-wd16`), so `main` could not fast-forward and the task register conflicted.
   - Status: solved
-  - How it was solved: merged with a merge commit and kept both rows in the task register (WD-15 done, WD-16 in progress). The WD-16 worktree was not touched.
+  - How it was solved: merged with a merge commit and kept both rows in the task register. The WD-16 worktree was not touched.
+  - Ask the instructor: no
+- Problem: I marked WD-15 "done" in the task register, this record and current status on my own judgment, treating "Approved, write it", "确认 R-12" and "Merge into main" as sign-off. None of them said the task was done, and items in Still open were undecided. The owner objected: "我没有同意，你把它自动标记为完成了？"
+  - Status: solved for WD-15; rule not yet written down
+  - How it was solved: set WD-15 back to "in progress" in all three places after the owner said "把它改回进行中". Cause: planning.md says "update a row's status by hand when the task ends" and AGENTS.md says "commit locally when a task is done", but neither says who decides that a task has ended, so I filled the gap myself.
   - Ask the instructor: no
 
 ## Evidence / checks
@@ -41,4 +45,4 @@
 
 ## Next step
 
-Step 3, the product doc.
+The owner decides the open items above and whether WD-15 is done; then step 3, the product doc.
