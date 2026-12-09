@@ -1,6 +1,6 @@
 # 当前状态
 
-更新于：2026-12-09（WD-12 完成）
+更新于：2026-12-09（WD-12 合并进 main）
 
 这里只记现在，不记历史：任务结束时改写受影响的行，不往下追加。做完的任务见[任务登记表](../plans/task-index.md)和各自的进度记录。
 
@@ -14,7 +14,7 @@
 ## 等你处理的
 
 - 本周周报草稿等你修改：[在线草稿](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L)。
-- 没合并的分支：WD-12（已完成）在 `claude/wd-12-current-status-snapshot`。合并后的 `main` 还没推送到 GitHub。
+- WD-00…WD-12 都已合并进本地 `main`；`main` 上 WD-10 之后的提交还没推送到 GitHub，推送要你同意。
 
 ## 下一步
 
