@@ -1,7 +1,7 @@
 # WD-15 · Slim intent v2
 
 - Date: 2026-12-09
-- Status: done; R-12 awaits the owner's reconfirmation (on branch `claude/wd-15-intent-slim`, not merged into `main`, not pushed)
+- Status: done; R-12 reconfirmed (on branch `claude/wd-15-intent-slim`, not merged into `main`, not pushed)
 
 ## What was done
 
@@ -24,13 +24,12 @@
 
 ## Evidence / checks
 
-- Owner's words: "Approved, write it" (write the draft).
+- Owner's words: "Approved, write it" (write the draft); "确认 R-12" (confirm R-12, 2026-12-09), after which the intent header was set back to all confirmed in a second commit.
 - The written file is byte-identical to the reviewed draft (copied from the scratchpad).
 - `python3 scripts/verify_ai_document_authority.py`: passed (80 references in 10 files).
 
 ## Still open
 
-- R-12 needs "确认 R-12" (confirm R-12); then set the intent header back to all confirmed.
 - R-08's acceptance includes a UI detail ("a 'mark as visited' hint appears on the image") that Q-11 already covers; the owner has not decided whether to move it.
 - The clarify-intent skill's template (`references/intent-doc.md`, sections 11 and 12) still asks for a change log and confirmation record in the intent doc; either add a repo rule in `docs/agents/document-governance.md` that overrides it, or change the user-level skill. Not decided.
 - The remote branch `origin/claude/sharp-lamport-fe328e` still exists; deleting it is a push and needs the owner's approval.
@@ -38,4 +37,4 @@
 
 ## Next step
 
-Owner confirms R-12; then merge WD-15 into `main` after the owner approves, and go on to step 3, the product doc.
+Merge WD-15 into `main` after the owner approves, and go on to step 3, the product doc.

@@ -19,4 +19,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-12 | Current status as a short snapshot | `claude/wd-12-current-status-snapshot` | 2026-12-09 | done |
 | WD-13 | Remove unused placeholder docs | `claude/wd-13-remove-unused-placeholders` | 2026-12-09 | done |
 | WD-14 | All docs in English; drop project-map | `claude/wd-14-english-docs` | 2026-12-09 | done |
-| WD-15 | Slim intent v2: process info out, R-12 detail to product doc | `claude/wd-15-intent-slim` | 2026-12-09 | done (R-12 awaits reconfirmation) |
+| WD-15 | Slim intent v2: process info out, R-12 detail to product doc | `claude/wd-15-intent-slim` | 2026-12-09 | done |

@@ -1,19 +1,18 @@
 # Current status
 
-Updated: 2026-12-09 (WD-15 intent v2 slimmed; R-12 awaits reconfirmation)
+Updated: 2026-12-09 (WD-15 intent v2 slimmed; R-12 reconfirmed)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
 ## Where we are
 
-- Research ✓ → intent doc ✓ ([v2](../intent/2026-12-08-intent-v2.md), R-01…R-22 confirmed except R-12) → **product doc or architecture step (next)**.
+- Research ✓ → intent doc ✓ ([v2](../intent/2026-12-08-intent-v2.md), R-01…R-22 confirmed) → **product doc or architecture step (next)**.
 - No code yet and no tech stack chosen; user validation (interviews, manual draws) not done.
 - The repo is the public GitHub repo [Arshi117/Wandice](https://github.com/Arshi117/Wandice); every push needs the owner's approval.
 - Requirements are clarified with the user-level skill clarify-intent (WD-09). Active plan: none.
 
 ## Waiting on you
 
-- Say "确认 R-12" (confirm R-12): WD-15 moved its post-launch statistics detail to Q-24, which sent it back to proposed.
 - WD-15 branch `claude/wd-15-intent-slim` is not merged into `main`.
 - This week's weekly report draft awaits your edits: [online draft](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L).
 
