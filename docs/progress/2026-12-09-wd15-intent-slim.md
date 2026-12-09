@@ -1,7 +1,8 @@
 # WD-15 · Slim intent v2
 
 - Date: 2026-12-09
-- Status: in progress; the owner has not signed it off as done. R-12 reconfirmed; work so far merged into `main` locally after the owner said "Merge into main"; not pushed.
+- Status: done; merged into `main` and `main` pushed to `origin` on sign-off (planning.md, Task lifecycle).
+- Owner sign-off: "完成" (done), 2026-12-09.
 
 ## What was done
 
@@ -43,7 +44,7 @@
 
 ## Still open
 
-- WD-15 is not pushed. WD-16 is reworking AGENTS.md in its own worktree at the same time; its merge will likely conflict with the two AGENTS.md lines changed here.
+- WD-16 is reworking AGENTS.md in its own worktree at the same time; its merge will likely conflict with the two AGENTS.md lines changed here.
 
 ## Next step
 
