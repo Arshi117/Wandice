@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-09 (WD-16 done: agent docs layered, one worktree per task)
+Updated: 2026-12-09 (WD-17 in progress: stale waiting items cleared)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -13,7 +13,8 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- From WD-16: proposals 1 (rename planning.md) and 4 (decision log as its own file) await your decision, and removing the old worktree `A:\Frank\AI\Wandice-wd16` needs your approval ([record](2026-12-09-wd16-agent-docs-layering.md)).
+- WD-17 (clear stale items from this file) awaits your sign-off: keep changing, or done ([record](2026-12-09-wd17-clear-stale-status.md)).
+- From WD-16: proposal 4 (decision log as its own file) awaits your decision ([record](2026-12-09-wd16-agent-docs-layering.md)).
 - This week's weekly report draft awaits your edits: [online draft](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L).
 
 ## Next steps
@@ -26,8 +27,8 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 At most 5, newest first; the full list is in the task index.
 
+- [WD-17 Clear stale items from current status](2026-12-09-wd17-clear-stale-status.md)
 - [WD-16 Layered agent docs](2026-12-09-wd16-agent-docs-layering.md)
 - [WD-15 Slim intent v2](2026-12-09-wd15-intent-slim.md)
 - [WD-14 All docs in English; drop project-map](2026-12-09-wd14-english-docs.md)
 - [WD-13 Remove unused placeholder docs](2026-12-09-wd13-remove-unused-placeholders.md)
-- [WD-12 Current status as a short snapshot](2026-12-09-wd12-current-status-snapshot.md)
