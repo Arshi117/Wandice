@@ -13,7 +13,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- WD-15 is in progress, waiting on you: R-08's UI hint, the clarify-intent template, the remote branch `claude/sharp-lamport-fe328e`, and whether the task is done ([record](2026-12-09-wd15-intent-slim.md)); branch not merged into `main`.
+- WD-15 is in progress, waiting on you: approve the R-08 draft (hint moved to Q-11), then "确认 R-08", and whether the task is done ([record](2026-12-09-wd15-intent-slim.md)); branch not merged into `main`.
 - This week's weekly report draft awaits your edits: [online draft](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L).
 
 ## Next steps

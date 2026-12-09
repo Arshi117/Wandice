@@ -14,6 +14,10 @@
 - Draft flow: the draft was put in the session scratchpad and written only after the owner said "Approved, write it". Approving the file does not confirm R-12.
 - Updated [project profile](../agents/project-profile.md) (R-12 status; Q-24; it cited the removed section 9) and [current status](current-status.md).
 - Task lifecycle rule (owner decision, 2026-12-09): after the mis-marking below, the owner set the flow "when the work is finished, ask whether to keep changing or the task is done; on done, push automatically and tell me". Owner's answers: push only `main`; write it in WD-15 now. Written as the Task lifecycle section of [planning.md](../agents/planning.md) (statuses, the end-of-work question, the 5 steps on done, when to stop, other pushes still need approval), with two lines in [AGENTS.md](../../AGENTS.md) changed to point to it, and the push line in [current status](current-status.md).
+- Open items decided by the owner (2026-12-09, answers chosen in a Chinese multiple-choice question):
+  - Remote branch: "删除" (delete). Ran `git push origin --delete claude/sharp-lamport-fe328e`; GitHub confirmed `[deleted]`.
+  - clarify-intent template: "改 skill" (edit the skill). Edited the user-level skill in `~/.claude/skills/clarify-intent` (not in git): `references/intent-doc.md` now keeps change history and confirmation words out of the intent doc and in the task's progress record, with a fallback for repos without such records; `SKILL.md` Outputs, step 9 and Done when match; `MAINTAINING.md` Provenance records the change.
+  - R-08: "挪到 Q-11" (move to Q-11). Draft in the session scratchpad awaits the owner's approval; R-08 will go back to proposed.
 - Before the task, with the owner's approval ("旧的 worktree 还有 branch 都删除", delete the old worktree and branch): removed the leftover worktree `.claude/worktrees/sharp-lamport-fe328e` and local branch `claude/sharp-lamport-fe328e`. Both were clean and their commits already had equivalents on `main` (`git cherry` showed all `-`; the IDs differed only because of the 2026-12-08 history rewrite).
 
 ## Problems met
@@ -39,9 +43,7 @@
 
 ## Still open
 
-- R-08's acceptance includes a UI detail ("a 'mark as visited' hint appears on the image") that Q-11 already covers; the owner has not decided whether to move it.
-- The clarify-intent skill's template (`references/intent-doc.md`, sections 11 and 12) still asks for a change log and confirmation record in the intent doc; either add a repo rule in `docs/agents/document-governance.md` that overrides it, or change the user-level skill. Not decided.
-- The remote branch `origin/claude/sharp-lamport-fe328e` still exists; deleting it is a push and needs the owner's approval.
+- R-08 draft (hint moved to Q-11) awaits the owner's approval to write, then "确认 R-08" (confirm R-08). Not yet written into `docs/`.
 - WD-15 is not pushed. WD-16 is reworking AGENTS.md in its own worktree at the same time; its merge will likely conflict with the two AGENTS.md lines changed here.
 
 ## Next step
