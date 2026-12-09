@@ -13,13 +13,11 @@ verified: 2026-12-09 (WD-15) · owner rules: AGENTS.md
 ## Commands
 - check (the gate): `python3 scripts/verify_ai_document_authority.py` (source: docs/agents/validation.md)
 - claim a task ID: `python3 scripts/task_id.py claim --title … --slug … [--prefix …]` (source: scripts/task_id.py)
-- weekly report PDF: `python3 scripts/weekly_report_pdf.py docs/research/weekly-report/<date>-weekly-report.md`; uses Edge at C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe (source: scripts/weekly_report_pdf.py, checked 2026-12-08)
+- weekly report PDF: `python3 scripts/weekly_report_pdf.py docs/reports/weekly/<date>-weekly-report.md`; uses Edge at C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe (source: scripts/weekly_report_pdf.py, checked 2026-12-08)
 - build and test: none until app code exists (source: repo tree 2026-12-09)
 
 ## Conventions
-- language: follows the owner's global CLAUDE.md; weekly reports stay Chinese (source: owner decision 2026-12-09, WD-14)
-- commits: `WD-NN: <summary>`; weekly reports `Weekly: YYYY-MM-DD report` (source: AGENTS.md, docs/agents/weekly-report.md)
-- branches: one per task, `claude/wd-NN-<slug>`, named by the claim script; base branch `main` (source: scripts/task_id.py)
+- language, commits, branches: owned by [document-governance.md](document-governance.md) (language) and [planning.md](planning.md) (commits, branches); base branch `main`
 - commit identity: Arshi117 with the GitHub noreply email; history was rewritten on 2026-12-08, so commit IDs older than that no longer match old notes (source: WD-11)
 
 ## Delivery

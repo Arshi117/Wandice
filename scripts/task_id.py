@@ -5,8 +5,11 @@ Usage:
     python3 scripts/task_id.py claim --title "Intent doc v1" --slug intent [--prefix claude]
 
 Run it from the main checkout while on branch `main`. It appends one row to
-docs/plans/task-index.md, commits only that file on `main`, then creates and
-switches to the branch `<prefix>/wd-<NN>-<slug>`.
+docs/plans/task-index.md, commits only that file on `main`, then creates the
+branch `<prefix>/wd-<NN>-<slug>` in a new worktree at
+.claude/worktrees/wd-<NN>-<slug>. The main checkout stays on `main`, so
+sessions working in parallel never switch each other's files; the task's
+session works inside its worktree.
 """
 
 import argparse
@@ -17,6 +20,7 @@ import sys
 from pathlib import Path
 
 INDEX_REL = "docs/plans/task-index.md"
+WORKTREES_REL = ".claude/worktrees"
 ROW_ID = re.compile(r"^\|\s*WD-(\d{2,})\s*\|")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 PREFIX = re.compile(r"^[A-Za-z0-9._-]+$")
@@ -72,6 +76,9 @@ def claim(args):
 
     if git("branch", "--list", new_branch, cwd=root):
         fail(f"branch {new_branch} already exists")
+    worktree = root / WORKTREES_REL / f"wd-{number:02d}-{args.slug}"
+    if worktree.exists():
+        fail(f"{worktree.relative_to(root).as_posix()} already exists")
 
     newline = "\r\n" if "\r\n" in text else "\n"
     if not text.endswith(newline):
@@ -82,9 +89,10 @@ def claim(args):
         f.write(text)
 
     git("commit", "--quiet", "-m", f"{task_id}: Claim task ID ({args.slug})", "--", INDEX_REL, cwd=root)
-    git("switch", "--quiet", "-c", new_branch, cwd=root)
-    print(f"claimed {task_id}")
-    print(f"branch  {new_branch}")
+    git("worktree", "add", "--quiet", "-b", new_branch, str(worktree), "main", cwd=root)
+    print(f"claimed  {task_id}")
+    print(f"branch   {new_branch}")
+    print(f"worktree {worktree}")
 
 
 def main():

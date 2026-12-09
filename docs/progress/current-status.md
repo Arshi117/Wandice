@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-09 (WD-15 done: intent slimmed, task lifecycle rule)
+Updated: 2026-12-09 (WD-16 done: agent docs layered, one worktree per task)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -13,6 +13,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
+- From WD-16: proposals 1 (rename planning.md) and 4 (decision log as its own file) await your decision, and removing the old worktree `A:\Frank\AI\Wandice-wd16` needs your approval ([record](2026-12-09-wd16-agent-docs-layering.md)).
 - This week's weekly report draft awaits your edits: [online draft](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L).
 
 ## Next steps
@@ -25,8 +26,8 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 At most 5, newest first; the full list is in the task index.
 
+- [WD-16 Layered agent docs](2026-12-09-wd16-agent-docs-layering.md)
 - [WD-15 Slim intent v2](2026-12-09-wd15-intent-slim.md)
 - [WD-14 All docs in English; drop project-map](2026-12-09-wd14-english-docs.md)
 - [WD-13 Remove unused placeholder docs](2026-12-09-wd13-remove-unused-placeholders.md)
 - [WD-12 Current status as a short snapshot](2026-12-09-wd12-current-status-snapshot.md)
-- [WD-11 Publish to GitHub](2026-12-08-wd11-github-remote.md)

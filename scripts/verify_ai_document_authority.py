@@ -6,12 +6,17 @@ Usage:
 
 Checks:
 1. Every relative Markdown link and every backticked repo path (one that
-   contains '/' and ends with '/' or a file extension) in AGENTS.md and
-   docs/agents/*.md exists. Links resolve from the file's folder; backticked
-   paths resolve from the repo root.
+   contains '/' and ends with '/' or a file extension) in AGENTS.md, DESIGN.md,
+   docs/agents/*.md and docs/design/*.md exists. Links resolve from the file's
+   folder; backticked paths resolve from the repo root.
 2. CLAUDE.md contains only the line `@AGENTS.md`.
-3. Every docs/agents/*.md file is referenced from AGENTS.md.
-4. docs/progress/current-status.md stays a short snapshot (rules in
+3. Every docs/agents/*.md and docs/design/*.md file (folder READMEs aside) is
+   reachable from AGENTS.md by following references through the files in 1;
+   it need not be referenced from AGENTS.md directly.
+4. AGENTS.md is at most AGENTS_MAX_BYTES bytes, so detailed rules move down
+   to their owner docs (docs/agents/document-governance.md, Maintaining
+   agent docs).
+5. docs/progress/current-status.md stays a short snapshot (rules in
    docs/agents/planning.md, Current status): its sections appear in order,
    it has at most 30 non-blank lines, Next steps has at most 3 items,
    Recent progress records lists at most 5 records, and its relative links exist.
@@ -27,7 +32,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 AGENTS = ROOT / "AGENTS.md"
 CLAUDE = ROOT / "CLAUDE.md"
+DESIGN = ROOT / "DESIGN.md"
 AGENT_DOCS = ROOT / "docs" / "agents"
+DESIGN_DOCS = ROOT / "docs" / "design"
+AGENTS_MAX_BYTES = 4500
 STATUS = ROOT / "docs" / "progress" / "current-status.md"
 STATUS_SECTIONS = ["Where we are", "Waiting on you", "Next steps", "Recent progress records"]
 STATUS_MAX_LINES = 30
@@ -98,27 +106,41 @@ def status_failures():
 def main():
     failures = []
     checked = 0
-    sources = [AGENTS] + sorted(AGENT_DOCS.glob("*.md"))
-    referenced_from_agents = set()
+    routed = sorted(AGENT_DOCS.glob("*.md")) + sorted(DESIGN_DOCS.glob("*.md"))
+    sources = [AGENTS, DESIGN] + routed
+    edges = {}
 
     for source in sources:
         if not source.is_file():
             failures.append(f"missing file: {source.relative_to(ROOT).as_posix()}")
             continue
+        edges[source.resolve()] = set()
         for shown, resolved in references(source):
             checked += 1
-            if source == AGENTS:
-                referenced_from_agents.add(resolved)
+            edges[source.resolve()].add(resolved)
             if not resolved.exists():
                 rel = source.relative_to(ROOT).as_posix()
                 failures.append(f"{rel}: broken reference {shown}")
 
+    reachable, queue = set(), [AGENTS.resolve()]
+    while queue:
+        node = queue.pop()
+        if node in reachable:
+            continue
+        reachable.add(node)
+        queue.extend(edges.get(node, ()))
+
     if not CLAUDE.is_file() or read(CLAUDE).strip() != "@AGENTS.md":
         failures.append("CLAUDE.md must contain only the line @AGENTS.md")
 
-    for doc in sorted(AGENT_DOCS.glob("*.md")):
-        if doc.resolve() not in referenced_from_agents:
-            failures.append(f"not referenced from AGENTS.md: {doc.relative_to(ROOT).as_posix()}")
+    for doc in routed:
+        if doc.name != "README.md" and doc.resolve() not in reachable:
+            failures.append(f"not reachable from AGENTS.md: {doc.relative_to(ROOT).as_posix()}")
+
+    if AGENTS.is_file():
+        size = len(AGENTS.read_bytes())
+        if size > AGENTS_MAX_BYTES:
+            failures.append(f"AGENTS.md is {size} bytes, limit {AGENTS_MAX_BYTES}: move detailed rules to their owner docs")
 
     failures.extend(status_failures())
 

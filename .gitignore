@@ -43,3 +43,6 @@ tmp/
 *.apk
 *.aab
 *.ipa
+
+# Task worktrees made by scripts/task_id.py and the Claude app
+.claude/worktrees/
