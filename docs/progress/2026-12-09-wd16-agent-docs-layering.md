@@ -1,7 +1,7 @@
 # WD-16 · Layered agent docs
 
 - Date: 2026-12-09
-- Status: in progress; the owner has not signed it off as done. All approved work is committed on `claude/wd-16-agent-docs-layering` (worktree `A:\Frank\AI\Wandice-wd16`); not merged, not pushed.
+- Status: in progress; the owner has not signed it off as done. All approved work is committed on `claude/wd-16-agent-docs-layering` (worktree `.claude/worktrees/wd-16-agent-docs-layering`, moved there from `A:\Frank\AI\Wandice-wd16`); not merged, not pushed.
 
 ## What was done
 
@@ -14,33 +14,33 @@
   - check repair, evidence, working on failures, and the template rules about devices and screenshots (under "When app code exists", not deleted) → [validation.md](../agents/validation.md).
 - One owner per rule: [project-profile.md](../agents/project-profile.md) and [weekly-report.md](../agents/weekly-report.md) now link to the owners of language, commit and branch rules instead of repeating them. DESIGN.md keeps only global rules; the place card and per-surface open questions live only in [surface-contracts.md](../design/surface-contracts.md).
 - The document-authority check ([script](../../scripts/verify_ai_document_authority.py), described in validation.md) now also checks DESIGN.md and `docs/design/`, requires agent and design docs to be reachable from AGENTS.md through links instead of linked from it directly, and caps AGENTS.md at 4,500 bytes.
-- Recorded the worktree claim route in planning.md, Branches.
+- One worktree per task (owner: "在 WD-16 里改", after asking whether the sibling-folder worktree was the best engineering fix): [task_id.py](../../scripts/task_id.py) `claim` now creates the task branch in a new worktree at `.claude/worktrees/wd-NN-<slug>` instead of switching the main checkout, which stays on `main`. `.claude/worktrees/` is now in `.gitignore` (it was only in this machine's `.git/info/exclude`). planning.md, Claiming and Branches, describe it and replace the old "check before switching" rule; removing a done task's worktree needs the owner's approval. The WD-16 worktree was moved into `.claude/worktrees/` with `git worktree move`.
 
 ## Problems met
 
 - Problem: the main checkout was on WD-15's branch with two live sessions in the folder, so switching to `main` to claim an ID would have changed their files.
   - Status: solved
-  - How it was solved: created a separate worktree `A:\Frank\AI\Wandice-wd16` on `main` and ran the claim there. Recorded in planning.md, Branches.
+  - How it was solved: first a one-off worktree `A:\Frank\AI\Wandice-wd16` beside the repo folder. The owner could not open its files in the file pane (it was outside the session's folders) and asked whether that was the best engineering fix; it was not. Replaced by one in-repo worktree per task, made by `claim` (What was done).
   - Ask the instructor: no
 - Problem: the document-authority check read the old folder paths in a backticked provenance note as broken links.
   - Status: solved
   - How it was solved: reworded the note without paths.
   - Ask the instructor: no
 - Problem: while WD-16 was open, WD-15 (not yet in `main`) added a "Task lifecycle" rule to AGENTS.md and planning.md, the same files WD-16 restructures.
-  - Status: open until both merge
-  - How it was solved: WD-16 leaves that rule to WD-15 and does not touch the planning.md lines WD-15 changed; its AGENTS.md keeps a matching red line ("only the owner declares a task done"). Merging the second branch will conflict in AGENTS.md: keep WD-16's version and add WD-15's push clause ("the owner declaring a task done is that approval for pushing `main`") to the push red line.
+  - Status: solved
+  - How it was solved: WD-16 left that rule to WD-15. After WD-15 was merged into `main`, merging `main` into WD-16 conflicted in AGENTS.md and current status as expected: kept WD-16's slim AGENTS.md with WD-15's push clause added to the sign-off red line, and took both tasks' status lines.
   - Ask the instructor: no
 
 ## Evidence / checks
 
 - `python3 scripts/verify_ai_document_authority.py`: passed (86 references in 10 files).
+- Claim test on a scratch clone: `claim` created `.claude/worktrees/wd-17-test-claim` on a new branch; the main checkout stayed on `main` with a clean `git status`, and the index row and claim commit were written on `main`.
 - Negative test on a scratch copy: an unlinked `docs/design/orphan.md` and an 8,812-byte AGENTS.md each failed the check as intended.
 - `rg` for the deleted file names and old folder paths outside older progress records: only provenance notes remain.
 
 ## Still open
 
 - Item 1 (rename planning.md to task-lifecycle.md) and item 4 (move the D-01… decision log into its own file): not approved.
-- The AGENTS.md conflict with WD-15 described above, at merge time.
 - This week's weekly report draft is open in another session. If it is finalised before WD-16 merges, it lands in the old `docs/research/weekly-report/` folder and must be moved.
 - document-governance.md still has no metadata or lifecycle rules (To fill in).
 

@@ -13,7 +13,7 @@ How a task runs: its ID, branch, commits, progress record and the current-status
 
 - Command: `python3 scripts/task_id.py claim --title "<short title>" --slug <short-name> [--prefix <prefix>]`
 - Run it from the main checkout while on branch `main`; it refuses to run on any other branch, so every session sees the claim.
-- What it does: appends a row to `docs/plans/task-index.md` (ID, title, branch, date, status `in progress`), commits only that file on `main` with message `WD-NN: Claim task ID (<slug>)`, then creates and switches to `<prefix>/wd-NN-<slug>`.
+- What it does: appends a row to `docs/plans/task-index.md` (ID, title, branch, date, status `in progress`), commits only that file on `main` with message `WD-NN: Claim task ID (<slug>)`, then creates the branch `<prefix>/wd-NN-<slug>` in a new worktree at `.claude/worktrees/wd-NN-<slug>` (ignored by git). The main checkout stays on `main`.
 - `--prefix` defaults to `claude`. Slugs are lowercase words joined by hyphens.
 - The index is the only source of task numbers. A row's status changes only as Task lifecycle below says; never edit its ID or branch.
 
@@ -38,8 +38,10 @@ A task is done only when the owner says so; saying so also approves merging it i
 
 - One branch per task, named by the claim command.
 - Merge `origin/main` into an in-flight branch to pick up new work; do not rebase it.
-- Several sessions may share this folder, and switching branches changes the files every one of them sees. Before switching (including for `claim`), check `git status` and whether another session is working here; if one is, ask the owner or use a separate worktree.
-- Claiming from a separate worktree (WD-16): when the main checkout is on another task's branch, `git worktree add ../Wandice-wdNN main` (outside this repo folder), then run `claim` inside it; the script finds the repo from the worktree, commits on `main` and switches only that worktree to the new branch.
+- One worktree per task, made by the claim command; the task's work, checks and commits happen inside it. It sits inside the repo folder, so the Claude app's file pane can open its files.
+- The main checkout (`A:\Frank\AI\Wandice`) stays on `main`: several sessions share it, and switching its branch changes the files every one of them sees. Use it only to claim IDs and to merge a done task (Task lifecycle). If it is not on `main` or has uncommitted changes, ask the owner instead of switching it.
+- After a task is pushed, ask the owner before removing its worktree (`git worktree remove`); removing it deletes the folder.
+(source: owner decision, 2026-12-09, WD-16; replaces switching branches in the shared folder)
 
 ## Current status
 
@@ -72,4 +74,4 @@ Records written before 2026-12-08 have no Problems met section; do not backfill 
 
 A recovery found during a task (a workaround, a fix for a broken tool or environment) goes into the doc that owns that area, not only into the task's progress record. Record which doc it went to in the progress record.
 
-- Shared-folder branch switching (WD-07): recorded under Branches above.
+- Shared-folder branch switching (WD-07, replaced in WD-16 by one worktree per task): recorded under Branches above.
