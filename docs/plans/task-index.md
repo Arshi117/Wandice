@@ -18,3 +18,4 @@
 | WD-11 | 发布到 GitHub 公开仓库 | `claude/wd-11-github-remote` | 2026-12-08 | 完成 |
 | WD-12 | 当前状态改成短快照 | `claude/wd-12-current-status-snapshot` | 2026-12-09 | 完成 |
 | WD-13 | 删除未用的占位文件 | `claude/wd-13-remove-unused-placeholders` | 2026-12-09 | 进行中 |
+| WD-14 | All docs in English; drop project-map | `claude/wd-14-english-docs` | 2026-12-09 | 进行中 |
