@@ -1,29 +1,29 @@
-# WD-00 · 市场调研（第 0 步）
+# WD-00 · Market research (step 0)
 
-- 日期：2026-12-01 至 2026-12-06
-- 状态：桌面调研已完成；用户验证（访谈、人工抽签测试）还没做
+- Date: 2026-12-01 to 2026-12-06
+- Status: desk research done; user validation (interviews, manual draw test) not done
 
-## 做了什么
+## What was done
 
-- 写完市场调研：决策 D-01…D-05、六个问题、竞品分析、假设、两周验证计划。
+- Wrote the market research: decisions D-01…D-05, six questions, competitor analysis, hypotheses, two-week validation plan.
   → [docs/research/2026-12-05-market-research.md](../research/2026-12-05-market-research.md)
-- 第 0 步周报 → [docs/research/weekly-report/](../research/weekly-report/)
-- 宣传图草稿 → [docs/research/promo/](../research/promo/)
-- 以上材料原本在 `research/`，WD-01 时搬进 `docs/research/`，文件名没变。
+- Step 0 weekly report → [docs/research/weekly-report/](../research/weekly-report/)
+- Promo image drafts → [docs/research/promo/](../research/promo/)
+- These materials were originally in `research/` and moved to `docs/research/` in WD-01 with unchanged file names.
 
-## 还没解决的
+## Still open
 
-见调研文档"附录 D"末尾的**待核实**：
+See **To verify** at the end of Appendix D in the research doc:
 
-- 地点照片和介绍文字的来源和成本（Google Places 按次计费）
-- 卡片没有按钮，"去过了"在哪里标记（D-02）
-- 出国时 Google 能不能用，决定地点数据来源
-- Ask Maps 何时进入东南亚、是否支持中文
-- 足迹时光机的"随机旅行"具体是什么
-- Wandice 的商标、应用商店同名、域名（D-05）
+- Source and cost of place photos and introductions (Google Places bills per request)
+- The card has no buttons, so where "visited" is marked (D-02)
+- Whether Google works abroad, which decides the place data source
+- When Ask Maps reaches Southeast Asia, and whether it supports Chinese
+- What Zuji Shiguangji's "random trips" actually does
+- Wandice trademark, same-name app-store listings, domains (D-05)
 
-另外，验证计划（附录 C）里的用户访谈和实验 D（人工抽签）还没做；风险最大的假设 H2 还没有证据。
+Also, the user interviews and experiment D (manual draws) in the validation plan (Appendix C) have not been done; the riskiest hypothesis, H2, has no evidence.
 
-## 下一步
+## Next step
 
-WD-01：建项目的"家"（仓库、docs、AGENTS.md）。
+WD-01: set up the project's home (repo, docs, AGENTS.md).

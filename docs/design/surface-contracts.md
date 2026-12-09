@@ -1,14 +1,14 @@
-# 界面约定（surface contracts）
+# Surface contracts
 
-每个界面（surface）一节：长什么样、有哪些状态、支持哪些手势。总规则见根目录 `DESIGN.md`；改动时只动相关的那一节。
+One section per surface: what it looks like, which states it has, which gestures it supports. The overall rules are in the root `DESIGN.md`; when changing, touch only the relevant section.
 
-- 状态：**草稿**。还没有任何界面设计。
+- Status: **draft**. No surface has been designed yet.
 
-## 地点卡片
+## Place card
 
-- 已定：一次一张；地点照片做背景，配介绍文字、距离、评分；卡片上没有按钮；滑动切到下一个随机地点。（来源：D-01）
-- 待定：标记"去过了"的方式（D-02）、加载中和没有结果时的样子、照片加载失败时的样子。
+- Settled: one at a time; a photo of the place as background with an introduction, distance and rating; no buttons on the card; swiping moves to the next random place. (source: D-01)
+- Open: how a place is marked "visited" (D-02), what loading and no-result states look like, what a failed photo load looks like.
 
-## 其他界面
+## Other surfaces
 
-待定：掷骰子、选择起点、选择类别、"不再掷到去过的地方"开关。（来源：D-01、D-02）
+Open: rolling the dice, choosing the start point, choosing the category, the "don't roll places I've visited" toggle. (source: D-01, D-02)

@@ -1,21 +1,21 @@
-# Wandice 设计规范（视觉与交互）
+# Wandice design rules (visual and interaction)
 
-本文件管视觉和交互的规定：界面长什么样、怎么操作、做到什么程度才算合格。产品做什么、不做什么以 `docs/intent/` 和 `docs/product/` 为准。
+This file owns the visual and interaction rules: what the UI looks like, how it is operated, and what counts as done. What the product does and does not do is owned by `docs/intent/` and `docs/product/`.
 
-- 状态：**草稿**。下面"已定"的条目都来自所有者的决定，其余还没定。
-- 更新方式：每条规定注明来源（决策编号 D-xx 或需求编号 R-xx）。没有来源的，写进"待定"。
+- Status: **draft**. The items under "Settled" all come from owner decisions; the rest are undecided.
+- How to update: every rule names its source (decision ID D-xx or requirement ID R-xx). A rule without a source goes under "Open".
 
-## 已定
+## Settled
 
-- 结果用卡片展示，一次只显示一张。（来源：D-01）
-- 卡片用地点照片做背景，配介绍文字、距离、评分。（来源：D-01）
-- 卡片上没有按钮；滑动卡片切到下一个随机地点。（来源：D-01）
-- 第一版界面只有中文。（来源：D-03）
+- The result is shown as a card, one at a time. (source: D-01)
+- The card uses a photo of the place as background, with an introduction, distance and rating. (source: D-01)
+- No buttons on the card; swiping the card moves to the next random place. (source: D-01)
+- The v1 UI is Chinese only. (source: D-03)
 
-## 待定
+## Open
 
-- 卡片上没有按钮，"去过了"用什么手势或方式标记。（来源：D-02 待定）
-- "不再掷到去过的地方"开关默认开还是关。（来源：D-02 待定，留到写产品文档时决定）
-- 掷骰子的动作和动画。
-- 起点和类别在哪里设置。
-- 配色、字体、图标、动效。
+- The card has no buttons, so which gesture or method marks a place "visited". (source: D-02, open)
+- Whether the "don't roll places I've visited" toggle defaults on or off. (source: D-02, open; decided in the product doc)
+- The dice-roll action and animation.
+- Where the start point and category are set.
+- Colors, type, icons, motion.

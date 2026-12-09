@@ -1,43 +1,43 @@
-# WD-12 · 当前状态改成短快照
+# WD-12 · Current status as a short snapshot
 
-- 日期：2026-12-09
-- 状态：完成
+- Date: 2026-12-09
+- Status: done
 
-## 做了什么
+## What was done
 
-- 所有者问：当前状态每个任务都往下加两行，做到 WD-111 会不会爆。所有者同意的改法：当前状态只记现在，不记历史。
-- [当前状态](current-status.md)从 42 行改成 22 行非空行，固定 4 节：现在在哪一步、等你处理的、下一步（最多 3 条）、最近的进度记录（最多 5 条，完整列表见任务登记表）。删掉的内容（WD-00…WD-06 的说明）都在各自的进度记录里，规则在 AGENTS.md 和 `docs/agents/` 里。
-- 规则写进 [planning.md](../agents/planning.md) 新的 "Current status" 一节：任务结束时改写受影响的行，不往下追加；做完、又不影响下一步的事项就删掉。
-- `scripts/verify_ai_document_authority.py` 加了检查：4 节的名字和顺序、非空行不超过 30、下一步不超过 3 条、最近的进度记录不超过 5 条、文件里的相对链接都存在。
-- 同步改了引用它的地方：[validation.md](../agents/validation.md)（检查说明和什么时候跑）、[project-map.md](../agents/project-map.md)、[weekly-report.md](../agents/weekly-report.md)（周报草稿链接改记在"等你处理的"）。
-- 任务登记表不改：一行一个任务，本来就是完整清单。
+- The owner asked: current status gains two lines per task, so won't it blow up by WD-111? The fix the owner approved: current status records only the present, not history.
+- [Current status](current-status.md) went from 42 to 22 non-blank lines, with 4 fixed sections: where we are, waiting on you, next steps (at most 3), recent progress records (at most 5; the full list is in the task register). The removed content (notes on WD-00…WD-06) is in each task's progress record, and the rules are in AGENTS.md and `docs/agents/`.
+- The rules went into a new "Current status" section of [planning.md](../agents/planning.md): at the end of a task, rewrite the affected lines instead of appending; remove items that are done and don't shape the next step.
+- `scripts/verify_ai_document_authority.py` gained checks: the names and order of the 4 sections, at most 30 non-blank lines, at most 3 next steps, at most 5 recent progress records, and that relative links in the file exist.
+- Updated what references it: [validation.md](../agents/validation.md) (the check description and when to run it), project-map.md (removed in WD-14), and [weekly-report.md](../agents/weekly-report.md) (the weekly report draft link now goes under "waiting on you").
+- The task register is unchanged: one row per task is already the complete list.
 
-## 遇到的问题
+## Problems met
 
-- 问题：检查脚本打印带中文的报错时，在本机 Windows 控制台（cp1252 编码）上会直接崩溃。
-  - 状态：已解决
-  - 怎么解决的：脚本打印前把输出改成 UTF-8；用一份故意改坏的当前状态试过，中文报错能正常打印。
-  - 要请教：否
-- 问题：共享文件夹里同时有别的会话（"当前进度"在等所有者解锁笔记网站；另一个会话做完了 WD-11 并合并进 `main`）。
-  - 状态：已解决
-  - 怎么解决的：切分支前看了 `git status` 和其他会话：工作区干净，那个会话只在读网页、不改文件，所以在 `main` 上领了 WD-12。
-  - 要请教：否
-- 问题：WD-10（R-10 再次确认）还没合并，`main` 上的当前状态还写着"要所有者再确认 R-10"。
-  - 状态：已解决
-  - 怎么解决的：新的当前状态不再写这条，改在"等你处理的"里写明 WD-10 已再次确认、等合并。WD-10 合并时当前状态会有冲突，以本版为准。
-  - 要请教：否
+- Problem: the check script crashed when printing errors containing Chinese on the local Windows console (cp1252 encoding).
+  - Status: solved
+  - How it was solved: the script switches its output to UTF-8 before printing; tested with a deliberately broken current status, and the Chinese errors printed correctly.
+  - Ask the instructor: no
+- Problem: other sessions were in the shared folder at the same time (one was waiting for the owner to unlock the notes site; another had finished WD-11 and merged it into `main`).
+  - Status: solved
+  - How it was solved: before switching branches, checked `git status` and the other sessions: the working tree was clean and that session was only reading web pages, not changing files, so WD-12 was claimed on `main`.
+  - Ask the instructor: no
+- Problem: WD-10 (R-10 reconfirmed) wasn't merged yet, and the current status on `main` still said "the owner must reconfirm R-10".
+  - Status: solved
+  - How it was solved: the new current status drops that line and instead says under "waiting on you" that WD-10 was reconfirmed and awaits merging. When WD-10 merges, current status will conflict; this version wins.
+  - Ask the instructor: no
 
-## 证据 / 检查
+## Evidence / checks
 
-- `python3 scripts/verify_ai_document_authority.py`：通过。
-- 反向检查：在临时目录放一份故意改坏的当前状态（54 行、下一步 5 条、最近的进度记录 8 条、节名改成"做到哪了"），脚本逐条报出来。
-- 没测：没有在 cp1252 以外的控制台上跑过。
+- `python3 scripts/verify_ai_document_authority.py`: passed.
+- Negative check: a deliberately broken current status in a temporary folder (54 lines, 5 next steps, 8 recent progress records, a renamed section) was reported item by item.
+- Not tested: consoles other than cp1252.
 
-## 还没解决的
+## Still open
 
-- WD-10 已按所有者"WD-10确认，合并进 main"合并进 `main`（本地，1384a99），再把 `main` 合并进本分支；当前状态以本分支的短快照为准。
-- WD-12 还没合并进 `main`；合并后的 `main` 还没推送。
+- WD-10 was merged into `main` (locally, 1384a99) after the owner said "WD-10确认，合并进 main" (WD-10 confirmed, merge into main), and `main` was then merged into this branch; this branch's short snapshot is authoritative for current status.
+- WD-12 is not yet merged into `main`; the merged `main` is not pushed.
 
-## 下一步
+## Next step
 
-所有者同意后把 WD-12 合并进 `main`；然后做第 3 步产品文档（第一次正式用 clarify-intent 技能）。
+With the owner's approval, merge WD-12 into `main`; then step 3, the product doc (the first real use of the clarify-intent skill).

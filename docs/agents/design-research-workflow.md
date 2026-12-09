@@ -4,7 +4,7 @@ How new sensory direction (look, motion, sound, haptics) is researched before it
 
 ## Current state
 
-- No design research has been done yet. The only settled visual decisions are in DESIGN.md (已定), from research D-01 and D-03.
+- No design research has been done yet. The only settled visual decisions are in DESIGN.md (Settled), from research D-01 and D-03.
   (source: DESIGN.md)
 
 ## To fill in

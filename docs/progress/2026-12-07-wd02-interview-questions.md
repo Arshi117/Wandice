@@ -1,27 +1,27 @@
-# WD-02 · 访谈问题：受访者对 App 的态度
+# WD-02 · Interview questions: interviewees' attitude to the app
 
-- 日期：2026-12-07
-- 状态：问题已写好（第二版）；还没在真实访谈中用过
+- Date: 2026-12-07
+- Status: questions written (v2); not yet used in a real interview
 
-## 做了什么
+## What was done
 
-- 第一版写了 3 个只围绕"摇骰子卡片"的态度问题；所有者觉得问得太广，按所有者给的结构改写成第二版：
-  1. 平时旅行或日常生活中会不会不知道去哪玩、吃什么；
-  2. 介绍 App 的两个功能：摇骰子滑卡片、Travel Tracker（去过的地方点亮、照片上传云端）；
-  3. 如果这个 App 存在会不会用；
-  4. 希望加什么功能、哪里改进。
+- v1 had 3 attitude questions about the dice card only; the owner found them too broad, so v2 was rewritten to the owner's structure:
+  1. Whether, when travelling or in daily life, they ever don't know where to go or what to eat;
+  2. Introduce the app's two features: roll the dice and swipe cards, and Travel Tracker (visited places light up, photos uploaded to the cloud);
+  3. Whether they would use the app if it existed;
+  4. What they would add or improve.
   → [docs/research/2026-12-07-interview-attitude-questions.md](../research/2026-12-07-interview-attitude-questions.md)
-- 附了访谈记录模板。
-- 按所有者要求，访谈问题文档改为英文（覆盖项目"面向所有者的文档用中文"的默认规则，只针对这份文档）。
-- 依据：[市场调研](../research/2026-12-05-market-research.md) 附录 B、附录 C。
+- Added an interview notes template.
+- At the owner's request the interview questions doc is in English (overriding the then project default of Chinese owner-facing docs for this doc only).
+- Basis: [market research](../research/2026-12-05-market-research.md) Appendix B and Appendix C.
 
-## 还没解决的
+## Still open
 
-- 问题没有经过真实访谈检验。
-- 调研文档附录 C 的旧提纲和记录模板没有改；这次访谈按新文档进行。
-- 访谈里介绍了 Travel Tracker，但按 D-01 它不在 v1；如果访谈结果显示大家更看重 Tracker，要由所有者决定是否调整 D-01。
-- 用户访谈和实验 D 都还没做，H2 仍没有证据。
+- The questions haven't been tested in a real interview.
+- The old outline and note template in Appendix C of the research doc were not changed; interviews follow the new doc.
+- The interview introduces Travel Tracker, which D-01 keeps out of v1; if results show people value the Tracker more, the owner decides whether to adjust D-01.
+- User interviews and experiment D haven't been done; H2 still has no evidence.
 
-## 下一步
+## Next step
 
-所有者用这份问题做 5–10 次访谈，结果记进文档里的访谈记录模板。
+The owner runs 5–10 interviews with these questions and records the results in the doc's notes template.

@@ -18,4 +18,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-11 | Publish to a public GitHub repo | `claude/wd-11-github-remote` | 2026-12-08 | done |
 | WD-12 | Current status as a short snapshot | `claude/wd-12-current-status-snapshot` | 2026-12-09 | done |
 | WD-13 | Remove unused placeholder docs | `claude/wd-13-remove-unused-placeholders` | 2026-12-09 | done |
-| WD-14 | All docs in English; drop project-map | `claude/wd-14-english-docs` | 2026-12-09 | in progress |
+| WD-14 | All docs in English; drop project-map | `claude/wd-14-english-docs` | 2026-12-09 | done |

@@ -1,61 +1,61 @@
-# WD-09 · clarify-intent 技能
+# WD-09 · clarify-intent skill
 
-- 日期：2026-12-08
-- 状态：完成
+- Date: 2026-12-08
+- Status: done
 
-## 做了什么
+## What was done
 
-- 在内置浏览器里读了课程笔记二年级第 1 课：§6、§19、§26、§28、§30–§46、§52 和附 C；对照了前三次手写理解文档的进度记录（[WD-03](2026-12-07-wd03-intent.md)、[WD-07](2026-12-08-wd07-intent-v2.md)、[WD-08](2026-12-08-wd08-q09-validation-cities.md)）。
-- 讲师的提示：技能要从自己做过、吃过亏的经验里提炼，不是照抄他的（§6、§32）；三个技巧各写成 prompt，合起来就是技能（§39、§41）；技能分三层，按需展开（§26）。
-- 所有者选了放在用户级，同意了触发描述（自动触发；小改动不触发）。草稿先放在会话临时目录给所有者看，所有者说"可以安装"后才装。
-- 装好的技能在 `~/.claude/skills/clarify-intent/`（用户级，不在仓库里）：
-  - `SKILL.md`：状态（提议中 → 已确认 → 已编译，不执行）、10 步流程、确认门、规则、完成标准，每条都注明来自笔记哪一节。
-  - `references/questions.md`：不确定点分四类、决策前沿、每个问题带推荐答案、其他选项、会改变什么、可逆默认值，以及暂缓怎么记。
-  - `references/intent-doc.md`：理解文档的章节、来源标注（明确 / 推断 / 未定）、选最小的那张图。
-  - `references/compile-prompt.md`：确认后编译 prompt 的固定顺序、最终 prompt 的内容、权限边界。
-- 写进技能的 Wandice 经验：仓库自己的规则优先；仓库把问题编成 Q-xx、要求编成 R-xx 的就沿用；"确定 R01 到 R22"这种带编号范围的说法算确认；确认后有实质修改要退回"提议中"（WD-08 的 R-10）；在共享文件夹切分支前先看 `git status` 和其他会话（WD-07）。
-- 更新了[当前状态](current-status.md)和任务登记表。
+- Read Year 2 lesson 1 of the course notes in the built-in browser: §6, §19, §26, §28, §30–§46, §52 and Appendix C; compared them with the progress records of the three hand-written intent passes ([WD-03](2026-12-07-wd03-intent.md), [WD-07](2026-12-08-wd07-intent-v2.md), [WD-08](2026-12-08-wd08-q09-validation-cities.md)).
+- The instructor's hints: a skill should be distilled from your own experience and mistakes, not copied from his (§6, §32); write each of the three techniques as a prompt, and together they make the skill (§39, §41); a skill has three layers, expanded on demand (§26).
+- The owner chose the user level and approved the trigger description (triggers automatically; not for small changes). The draft was first put in the session scratchpad for the owner, and installed only after the owner said "可以安装" (install it).
+- The installed skill is in `~/.claude/skills/clarify-intent/` (user level, not in the repo):
+  - `SKILL.md`: states (proposed → confirmed → compiled, never executed), a 10-step flow, the confirmation gate, rules and done criteria, each citing its section of the notes.
+  - `references/questions.md`: four kinds of uncertainty, the decision frontier, each question with a recommended answer, other options, what it changes and a reversible default, and how to record deferrals.
+  - `references/intent-doc.md`: intent doc sections, source labels (explicit / inferred / open), choosing the smallest diagram.
+  - `references/compile-prompt.md`: the fixed order for compiling a prompt after confirmation, what the final prompt contains, permission boundaries.
+- Wandice lessons written into the skill: the repo's own rules come first; if the repo numbers questions Q-xx and requirements R-xx, keep that; a statement with an ID range like "确定 R01 到 R22" (confirm R01 to R22) counts as confirmation; a substantive change after confirmation sends the item back to "proposed" (R-10 in WD-08); check `git status` and other sessions before switching branches in a shared folder (WD-07).
+- Updated [current status](current-status.md) and the task register.
 
-## 遇到的问题
+## Problems met
 
-- 问题：领编号要在 `main` 上，但共享文件夹当时在 WD-08 分支，另外还有两个会话在用这个文件夹。
-  - 状态：已解决
-  - 怎么解决的：先确认两个会话都空闲、WD-08 已提交且工作区干净，再问所有者；所有者同意后在共享文件夹切到 `main` 领了 WD-09。
-  - 要请教：否
-- 问题：笔记网站上按章节取文字时，第一次取到了整课内容，反复出现很多无关段落。
-  - 状态：已解决
-  - 怎么解决的：改为取整篇正文，再按章节标题切开，只读需要的章节。
-  - 要请教：否
-- 问题：讲师的模板把不确定点直接编成 R-xx，而本项目把问题编成 Q-xx、要求编成 R-xx。
-  - 状态：已解决
-  - 怎么解决的：技能里写明"仓库已有编号方式就沿用，没有才按讲师的模板"。
-  - 要请教：是（分开编号是否符合讲师的意思）
-- 问题：R-10 在 2026-12-08 确认后，WD-08 又改了它的验收（补上验收城市），理解文档仍写全部已确认。按讲师的规则（§32、§38），实质修改要退回"提议中"再确认。
-  - 状态：未解决
-  - 怎么解决的：这次没有改理解文档，只记进当前状态的下一步，等所有者决定。
-  - 要请教：是（补上原来空着的验收参数算不算实质修改）
-- 问题：讲师建议在 "Not for" 里点名最相近的技能（如 fix-prompts），但本机还没有 fix-prompts。
-  - 状态：已解决
-  - 怎么解决的：描述里写"小改动直接做"，不指向不存在的技能。
-  - 要请教：否
-- 问题：这个会话不在任何窗口里，文件面板打不开草稿；本机 Python 也没有 yaml 模块，没法直接校验技能文件头。
-  - 状态：已解决
-  - 怎么解决的：在聊天里给出草稿路径；装好后 Claude Code 已在可用技能列表里列出 clarify-intent 和它的描述，说明文件头能被读取。
-  - 要请教：否
+- Problem: claiming an ID must happen on `main`, but the shared folder was on the WD-08 branch, and two other sessions were using the folder.
+  - Status: solved
+  - How it was solved: first confirmed both sessions were idle and WD-08 was committed with a clean working tree, then asked the owner; with the owner's approval, switched the shared folder to `main` and claimed WD-09.
+  - Ask the instructor: no
+- Problem: fetching text by section on the notes site first returned the whole lesson, with many irrelevant repeated paragraphs.
+  - Status: solved
+  - How it was solved: fetched the whole body instead, split it by section headings, and read only the sections needed.
+  - Ask the instructor: no
+- Problem: the instructor's template numbers uncertainties directly as R-xx, while this project numbers questions Q-xx and requirements R-xx.
+  - Status: solved
+  - How it was solved: the skill says "keep the repo's numbering if it has one; otherwise follow the instructor's template".
+  - Ask the instructor: yes (whether separate numbering matches the instructor's intent)
+- Problem: after R-10 was confirmed on 2026-12-08, WD-08 changed its acceptance (added validation cities), while the intent doc still said everything was confirmed. Under the instructor's rules (§32, §38), a substantive change goes back to "proposed" for reconfirmation.
+  - Status: open
+  - How it was solved: the intent doc was not changed this time; it was only noted in the current status's next steps for the owner to decide.
+  - Ask the instructor: yes (whether filling in a previously empty acceptance parameter counts as a substantive change)
+- Problem: the instructor suggests naming the closest skill (such as fix-prompts) under "Not for", but fix-prompts doesn't exist on this machine yet.
+  - Status: solved
+  - How it was solved: the description says "do small changes directly" without pointing to a skill that doesn't exist.
+  - Ask the instructor: no
+- Problem: this session wasn't in any window, so the file pane couldn't open the draft; the local Python also lacks the yaml module, so the skill's front matter couldn't be validated directly.
+  - Status: solved
+  - How it was solved: gave the draft's path in chat; after installation Claude Code listed clarify-intent and its description among available skills, showing the front matter is readable.
+  - Ask the instructor: no
 
-## 证据 / 检查
+## Evidence / checks
 
-- 安装后逐个比对，`~/.claude/skills/clarify-intent/` 和所有者看过的草稿完全一致。
-- Claude Code 在本会话的可用技能列表里列出了 clarify-intent，描述和所有者同意的一致。
-- `python3 scripts/verify_ai_document_authority.py`：通过（111 个引用，16 个文件）。
-- 没测：还没在一次真实的澄清里用过这个技能，自动触发是否准确、流程是否顺手都没验证。
+- After installation, compared file by file: `~/.claude/skills/clarify-intent/` is identical to the draft the owner reviewed.
+- Claude Code listed clarify-intent in this session's available skills, with the description the owner approved.
+- `python3 scripts/verify_ai_document_authority.py`: passed (111 references, 16 files).
+- Not tested: the skill hasn't been used in a real clarification yet, so neither the accuracy of auto-triggering nor how well the flow works has been verified.
 
-## 还没解决的
+## Still open
 
-- 技能在用户级，不进 git：仓库里没有它的历史，改动也不会被提交记录下来。
-- R-10 要不要再确认（见上面的问题）。
-- WD-08 和 WD-09 都还没合并进 `main`。
+- The skill is at user level and not in git: the repo has no history of it, and changes to it are not recorded in commits.
+- Whether R-10 needs reconfirmation (see the problem above).
+- WD-08 and WD-09 are not yet merged into `main`.
 
-## 下一步
+## Next step
 
-第 3 步产品文档（Q-10…Q-15、Q-18、Q-19、Q-23）是第一次正式使用这个技能；用完按讲师的作业（§52）记下确认前后改了哪些编号，再据此修改技能。
+Step 3, the product doc (Q-10…Q-15, Q-18, Q-19, Q-23), is the first real use of this skill; afterwards, per the instructor's assignment (§52), note which IDs changed between before and after confirmation, and revise the skill from that.

@@ -13,7 +13,7 @@ verified: WD-01 initial commit (2026-12-06); product facts updated in WD-07 (202
   (source: research D-01; intent v2 R-01…R-07, R-20)
 - Validation cities for R-10: Kuala Lumpur and Guilin.
   (source: intent v2 Q-09, owner answer 2026-12-08, WD-08)
-- v1 also: mark a place "去过了" by swiping the card in a fixed direction, plus a toggle that excludes visited places.
+- v1 also: mark a place "visited" by swiping the card in a fixed direction, plus a toggle that excludes visited places.
   (source: research D-02; intent v2 R-08, R-09)
 - Place names show the local original name with the user-language name in brackets; other text in the user's language.
   (source: intent v2 R-21)
@@ -22,7 +22,7 @@ verified: WD-01 initial commit (2026-12-06); product facts updated in WD-07 (202
 - Users: global, any region or language; v1 ships in Chinese only; no monetization for now.
   (source: research D-03)
 - Out of v1: Travel Tracker (map, photos), day itineraries, guides/reviews/community, AI chat, non-Chinese languages, payments and booking.
-  (source: research 六个问题 §5, D-01)
+  (source: research Six questions §5, D-01)
 
 ## Repository
 
@@ -55,12 +55,12 @@ verified: WD-01 initial commit (2026-12-06); product facts updated in WD-07 (202
 - Tech stack, target platforms (iOS / Android / both) and architecture: not chosen; decided in the architecture step.
 - Single validation command: none until code exists.
 - Place data and photo source, and its cost (Google Places bills per photo load); whether Google is usable for users abroad on Chinese SIMs.
-  (open item: research 待核实)
-- Which swipe direction marks "去过了" and which means next; whether the exclude toggle defaults on or off; range control and default; other interaction details.
+  (open item: research Appendix D, To verify)
+- Which swipe direction marks "visited" and which means next; whether the exclude toggle defaults on or off; range control and default; other interaction details.
   (open item: intent v2 Q-10…Q-15, Q-18, Q-19, Q-23, for the product doc)
 - Translation service, account and cloud storage service, and their cost.
   (open item: intent v2 Q-20, Q-22, for the architecture step)
 - Name "Wandice": no same-name trademark or app found in a first check on 2026-12-08; wandice.com is registered by someone else, wandice.app and getwandice.com were unregistered; a trademark agent search is still needed before filing.
   (source: intent v2 section 6)
 - User validation (interviews, manual dice test, experiments A–D) has not run; hypothesis H2 ("one place at a time" is accepted) has no evidence.
-  (source: research 附录 B, 附录 C)
+  (source: research Appendix B, Appendix C)

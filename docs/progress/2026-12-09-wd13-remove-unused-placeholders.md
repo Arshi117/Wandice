@@ -1,33 +1,33 @@
-# WD-13 · 删除没用到的占位文件
+# WD-13 · Remove unused placeholder docs
 
-- 日期：2026-12-09
-- 状态：完成（在分支 `claude/wd-13-remove-unused-placeholders` 上，未合并、未推送）
+- Date: 2026-12-09
+- Status: done (on branch `claude/wd-13-remove-unused-placeholders`, merged into the WD-14 branch; not merged into `main`, not pushed)
 
-## 做了什么
+## What was done
 
-- 所有者要求：已有内容的文件留着，没有内容的先删；下一步要写产品文档，产品和设计相关的文件留着。删除清单经所有者确认（"照清单删"）。
-- 查了流程顺序：仓库里写的是第 0 步调研 → 第 1 步理解文档 → 第 3 步产品文档，另有一个没编号的"架构步骤"（来源：[intent v2](../intent/2026-12-08-intent-v2.md) 第 7 节、[当前状态](current-status.md)）。设计不是单独一步：滑动方向、震动、卡片空状态这些设计问题（Q-11、Q-13、Q-14）都写在产品文档里。仓库里没有"第 2 步"的定义。
-- 删掉 6 个只写着"以后再填"的文件：`docs/agents/` 下的 product-architecture、software-design、device-workflow、logging、script-performance，以及 `tools/README.md`（`tools/` 文件夹随之消失）。
-- 只删掉 [AGENTS.md](../../AGENTS.md) 里指向这些文件的 6 处（5 行路由表，加两处句中链接）；AGENTS.md 其余内容没动。[project-map.md](../agents/project-map.md) 里提到 device workflow 的一处同步改掉。
-- 留下：设计相关的 feedback-design、design-research-workflow、design-toolchain；`docs/product/`、`docs/design/`；`docs/architecture/`（核心规则引用它）；`docs/evidence/`（访谈记录要放，设计手册也引用它）。
+- Owner's request: keep files that have content, delete the empty ones for now; the next step is the product doc, so keep the product and design files. The deletion list was approved by the owner ("照清单删", delete per the list).
+- Checked the step order: the repo documents step 0 research → step 1 intent doc → step 3 product doc, plus an unnumbered "architecture step" (sources: [intent v2](../intent/2026-12-08-intent-v2.md) section 7, [current status](current-status.md)). Design is not a separate step: design questions such as swipe direction, haptics and empty card states (Q-11, Q-13, Q-14) belong in the product doc. The repo has no definition of a "step 2".
+- Deleted 6 files that only said "to fill in later": product-architecture, software-design, device-workflow, logging and script-performance under `docs/agents/`, and `tools/README.md` (the `tools/` folder went with it).
+- Removed only the 6 places in [AGENTS.md](../../AGENTS.md) that pointed to these files (5 routing-table rows plus two in-sentence links); the rest of AGENTS.md was untouched. One mention of the device workflow in project-map.md was changed to match.
+- Kept: the design-related feedback-design, design-research-workflow and design-toolchain; `docs/product/` and `docs/design/`; `docs/architecture/` (referenced by core rules); `docs/evidence/` (for interview notes, and referenced by the design guide).
 
-## 遇到的问题
+## Problems met
 
-- 问题：本任务前，同一编号 WD-13 曾用于"AGENTS.md 瘦身"，所有者要求整体回滚并删掉了那个分支，所以这次领号又拿到了 WD-13。
-  - 状态：已解决
-  - 怎么解决的：回滚时撤销了那次领号（提交 `12209e8`），任务登记表里没有旧的 WD-13；这次正常领号。
-  - 要请教：否
+- Problem: before this task, the same ID WD-13 had been used for "slim down AGENTS.md"; the owner asked for a full rollback and deleted that branch, so this claim got WD-13 again.
+  - Status: solved
+  - How it was solved: the rollback undid that claim (commit `12209e8`), so the task register had no old WD-13; this claim went through normally.
+  - Ask the instructor: no
 
-## 证据 / 检查
+## Evidence / checks
 
-- `python3 scripts/verify_ai_document_authority.py`：通过（11 个文件里的 102 处引用）。
-- 搜索过 AGENTS.md、DESIGN.md、`docs/agents/`、各文件夹 README 和 `scripts/`，没有残留指向被删文件的链接。旧进度记录里提到这些文件的地方没改，它们是历史记录。
+- `python3 scripts/verify_ai_document_authority.py`: passed (102 references in 11 files).
+- Searched AGENTS.md, DESIGN.md, `docs/agents/`, the folder READMEs and `scripts/`: no links to the deleted files remain. Mentions of these files in older progress records were left alone as history.
 
-## 还没解决的
+## Still open
 
-- 被删的话题（架构组件、代码拆分、设备、日志、脚本性能）以后真用到时，再按需要新建文件。
-- 分支还没合并进 `main`。
+- The removed topics (architecture components, code splitting, devices, logging, script performance) get new files when they are actually needed.
+- The branch is not merged into `main`.
 
-## 下一步
+## Next step
 
-- 所有者同意后合并进 `main`；然后做第 3 步产品文档。
+Merge into `main` once the owner approves; then step 3, the product doc.

@@ -22,7 +22,7 @@ Registry and rules for images, icons, symbols, colors, sounds, video, models, da
 
 - Which PNGs were rendered from which HTML, and with what tool.
 - Whether any of these pages were published as claude.ai Artifacts, and at which URL.
-- License and source of place photos the app will show (see research 待核实).
+- License and source of place photos the app will show (see research Appendix D, To verify).
 
 ## To fill in
 

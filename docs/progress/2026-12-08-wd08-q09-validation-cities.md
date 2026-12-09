@@ -1,29 +1,29 @@
-# WD-08 · 补 Q-09 验收城市
+# WD-08 · Add Q-09 validation cities
 
-- 日期：2026-12-08
-- 状态：完成
+- Date: 2026-12-08
+- Status: done
 
-## 做了什么
+## What was done
 
-- 所有者回答 Q-09：验收用吉隆坡，国内城市用桂林。
-- 改了 [理解文档 v2](../intent/2026-12-08-intent-v2.md)：R-10 的验收写成"在验收城市吉隆坡和桂林都能掷出结果"，R-10 的要求本身没改；第 7 节删掉 Q-09，写明理解文档里的问题都已回答；修改记录加一行。
-- 按草稿流程先给所有者看草稿，所有者说"可以写入"后才写入。
-- 项目画像加了验收城市，从 Unknowns 里去掉 Q-09；更新了当前状态和任务登记表。
+- The owner answered Q-09: validate in Kuala Lumpur, and in Guilin for a city in China.
+- Changed [intent doc v2](../intent/2026-12-08-intent-v2.md): R-10's acceptance now reads "rolls give results in both validation cities, Kuala Lumpur and Guilin", with R-10's requirement itself unchanged; section 7 dropped Q-09 and states that all intent-level questions are answered; added a change-log row.
+- Showed the owner a draft first under the draft flow, and wrote it only after the owner said "可以写入" (write it).
+- Added the validation cities to the project profile, removed Q-09 from its Unknowns, and updated the current status and task register.
 
-## 遇到的问题
+## Problems met
 
-- 想在文件面板打开草稿时，这个会话不在任何窗口里，没打开成功；改为在聊天里给出草稿路径和改动说明。
+- Opening the draft in the file pane failed because this session wasn't in any window; I gave the draft's path and a summary of the change in chat instead.
 
-## 证据 / 检查
+## Evidence / checks
 
-- 所有者原话："验收用吉隆坡，国内城市的话用桂林"；"可以写入"。
-- `python3 scripts/verify_ai_document_authority.py`：通过（111 个引用，16 个文件）。
+- Owner's words: "验收用吉隆坡，国内城市的话用桂林" (validate in Kuala Lumpur, and Guilin for a city in China); "可以写入" (write it).
+- `python3 scripts/verify_ai_document_authority.py`: passed (111 references, 16 files).
 
-## 还没解决的
+## Still open
 
-- Claude 在线文档里的 v2 没有同步这次改动，以仓库里的文件为准。
-- 产品文档的问题（Q-10…Q-15、Q-18、Q-19、Q-23）和架构步骤的问题（Q-16、Q-17、Q-20、Q-22）还没定。
+- The v2 in the Claude online doc wasn't updated with this change; the repo file is authoritative.
+- The product doc questions (Q-10…Q-15, Q-18, Q-19, Q-23) and architecture step questions (Q-16, Q-17, Q-20, Q-22) are still open.
 
-## 下一步
+## Next step
 
-选做第 3 步产品文档（交互细节）或架构步骤（平台、数据来源、账号和云端存储）。
+Choose step 3, the product doc (interaction details), or the architecture step (platforms, data sources, accounts and cloud storage).

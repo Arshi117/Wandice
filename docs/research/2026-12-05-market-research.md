@@ -1,292 +1,292 @@
-# Arshi-Wandice · 市场调研（第 0 步）
+# Arshi-Wandice · Market research (step 0)
 
-- 日期：2026-12-05 起，2026-12-06 按讲师的"六个问题"模板重排
-- 状态：桌面调研已完成，**用户验证（访谈、测试）还没开始**
-- 格式依据：预备课附录 C"六个问题模板"、第 40 节"写完念给家里人听，听不懂就重写"；一年级第 1 课第 3 节"市场调研的本质是了解你的竞争对手"
+- Date: from 2026-12-05; reorganised on 2026-12-06 to the instructor's "six questions" template
+- Status: desk research done; **user validation (interviews, tests) has not started**
+- Format basis: prep course Appendix C "six questions template" and section 40 "read it aloud to your family; if they don't understand, rewrite it"; Year 1 lesson 1 section 3 "market research is about understanding your competitors"
 
-> 结构：先写决策记录，正文是六个问题，接着是挑刺（附录 C 的配套 prompt），最后附竞品分析、验证计划和来源，作为六个问题的依据。
-
----
-
-## 决策记录
-
-**D-01 · 2026-12-05（12-06 更新交互）· 第一版只做"掷骰子"，旅行足迹放到后面**
-
-- **核心功能**：掷骰子，随机给出一个附近的地点。
-- **结果用卡片展示**：
-  - 一次只显示**一张卡片**。卡片用地点的照片做背景，旁边配介绍文字、离你多远、评分等信息。
-  - **卡片上没有按钮**，**滑动卡片**就切到下一个随机地点。
-- **起点随你定**：
-  - 默认用**当前位置**。
-  - 也可以自己**选任意一个地点**做起点，比如家、酒店，或者准备要去的地方。
-- **可以按类别掷**：早餐、午餐、晚餐、景点等。
-- **场景**：本地日常随机出门、出门旅行，两种都适用。
-- **后续功能**：Travel Tracker。走到哪里就点亮哪里，可以存照片。**不放进第一版。**
-
-**D-02 · 2026-12-05 · 第一版可以标记"去过了"，并有"不再掷到去过的地方"开关**
-
-- 可以把地点标记为"去过了"。第一版不做地图，也不存照片。
-- 开关**打开**时，以后不会再掷到去过的地方；**关闭**时，去过的地方仍然可能被掷到。
-- **待定**：
-  - 卡片上没有按钮（D-01），"去过了"在哪里标记，还要再定。
-  - 开关默认打开还是关闭，留到第 3 步写产品文档时决定。
-
-**D-03 · 2026-12-06 · 目标用户不限地区和语言，先做中文版**
-
-- 目标用户面向全世界，不分国内、海外：说中文的人，也包括说英文、马来语等其他语言的人。
-- 第一版只做**中文版**，之后陆续增加其他语言。
-- 暂不考虑变现。
-
-**D-04 · 2026-12-06 · 第一版和 DayWeave 的 Roll & Go 的区别在卡片和趣味性**
-
-- DayWeave 的 Roll & Go 功能掷完只告诉你一个地名。
-- 我们用**卡片**呈现地点：地点照片做背景，配上介绍文字，让人看了就想去；滑一下就换下一张，像拆盲盒。
-
-**D-05 · 2026-12-06 · App 英文名定为 Wandice**
-
-- Wandice = wander（闲逛）+ dice（骰子），两个词共用中间的 d，意思是"掷个骰子，随便走走"。
-- 读音按 "WAN-dice"。
-- 初步搜索没发现同名 App；商标和各应用商店的同名检查还没做。
+> Structure: the decision log first, then the six questions as the body, then the stress test (the prompt paired with Appendix C), and finally the competitor analysis, validation plan and sources that back the six questions.
 
 ---
 
-## 六个问题
+## Decision log
 
-### 1. 给谁用？这个人现在怎么凑合？
+**D-01 · 2026-12-05 (interaction updated 12-06) · v1 is only the dice roll; travel footprints come later**
 
-- **给**：想出门却不知道去哪的人，不限地区和语言；第一版先服务说中文的人（D-03）。两种典型场景：
-  - **本地日常**：周末在家，想出去走走或吃顿饭，但不知道去哪。
-  - **出门旅行**：住在酒店，早上起来没有安排。
-- **他现在的做法（一步一步写）**：
-  - 本地日常：
-    1. 打开 Google 地图或大众点评，搜"附近"。
-    2. 翻列表，比评分、看评论。
-    3. 犹豫半天，最后还是去了常去的老地方。
-  - 出门旅行：
-    1. 打开小红书，搜"吉隆坡 必去"。
-    2. 看十几篇笔记，越看越纠结。
-    3. 再到 Google 地图上查距离、看有没有开门。
-    4. 半小时后人还在酒店里。
+- **Core feature**: roll a dice and get one random nearby place.
+- **The result is shown as a card**:
+  - Only **one card** at a time. The card uses a photo of the place as its background, with an introduction, distance and rating next to it.
+  - **No buttons on the card**: **swiping the card** moves to the next random place.
+- **The start point is up to you**:
+  - Defaults to the **current location**.
+  - You can also **choose any place** as the start point, such as home, a hotel, or somewhere you plan to go.
+- **Roll by category**: breakfast, lunch, dinner, attractions and so on.
+- **Scenarios**: random local outings and travel; both apply.
+- **Later feature**: Travel Tracker. Wherever you go lights up on a map, and you can store photos. **Not in v1.**
 
-### 2. 这一类东西，他心里排前两名的是谁？
+**D-02 · 2026-12-05 · v1 can mark a place "visited" and has a "don't roll places I've visited" toggle**
 
-- **小红书**：搜攻略笔记。
-- **Google 地图**：搜附近、看评分。
+- A place can be marked as visited. v1 has no map and stores no photos.
+- With the toggle **on**, visited places are never rolled again; with it **off**, visited places can still be rolled.
+- **Open**:
+  - The card has no buttons (D-01), so where "visited" is marked is still to be decided.
+  - Whether the toggle defaults on or off is decided in step 3, the product doc.
 
-> 同类的还有大众点评、高德扫街榜等榜单。专门"帮你随机决定"的 App 用户量都不大（见附录 A.2）。
+**D-03 · 2026-12-06 · Target users are not limited by region or language; the Chinese version comes first**
 
-### 3. 那两家没顾上的是什么？
+- Target users are worldwide, at home or abroad: Chinese speakers, and also speakers of English, Malay and other languages.
+- v1 ships in **Chinese only**; other languages follow later.
+- No monetization for now.
 
-- 它们给的是**更多信息**（一个列表、一堆笔记），不是**一个决定**。
-- 它们回答的是"**大家都去哪**"：越热门越靠前，大家都被推向同几家店。
-- 它们不管**你去过哪里**，不会帮你避开去过的地方。
+**D-04 · 2026-12-06 · v1 differs from DayWeave's Roll & Go in the card and the fun**
 
-### 4. 用一句话说你的东西
+- DayWeave's Roll & Go only tells you a place name after the roll.
+- We present the place as a **card**: a photo of the place as background with an introduction, so it makes you want to go; one swipe brings the next card, like opening a blind box.
 
-**"榜单告诉你大家都去哪，骰子带你去你还没去过的地方。"**
+**D-05 · 2026-12-06 · The app's English name is Wandice**
 
-- 定位方法参照课程里七喜的"非可乐"（预备课第 33–36 节）：不跟大厂比数据和排名，站到榜单的反面，只占"**新鲜感、不用纠结、没去过的地方**"这个位置。
-- 备选："不知道去哪？掷个骰子，滑一下就出发。"
-
-### 5. 为了这一句，这四周不做什么？
-
-- 不做：Travel Tracker（点亮地图、存照片）
-- 不做：排一整天的行程
-- 不做：攻略、评论、社区
-- 不做：AI 聊天
-- 不做：中文以外的语言
-- 不做：收费和订票
-
-### 6. 第四周看哪个数，算你做对了？
-
-- 验证期（人工抽签，见附录 C 实验 D）：
-  - 收到签以后**真的去了的比例 ≥ 50%**。
-  - 至少 3 个人**主动再来要签**。
-- 上线后：种子用户在一个月内掷骰子并真的去了 **≥ 3 次**的比例。
-
-> 讲师要求：写完念给家里人听，听不懂就重写。
+- Wandice = wander + dice, sharing the middle "d": "roll a dice and wander around".
+- Pronounced "WAN-dice".
+- A first search found no app with the same name; trademark and app-store name checks have not been done.
 
 ---
 
-## 挑刺：扮演目标用户来质问
+## Six questions
 
-按附录 C 的配套 prompt："我为什么不直接问 ChatGPT / 用现成的 App？"
+### 1. Who is it for? How do they get by today?
 
-| 用户会问 | 目前的回答 |
+- **For**: people who want to go out but don't know where, in any region and language; v1 serves Chinese speakers first (D-03). Two typical scenarios:
+  - **Local everyday**: at home on the weekend, wanting to go for a walk or a meal, but not knowing where.
+  - **Travel**: staying in a hotel, waking up with no plan.
+- **What they do now (step by step)**:
+  - Local everyday:
+    1. Open Google Maps or Dianping and search "nearby".
+    2. Scroll the list, compare ratings, read reviews.
+    3. Hesitate for ages and end up at the usual place.
+  - Travel:
+    1. Open Xiaohongshu and search "Kuala Lumpur must-visit".
+    2. Read a dozen posts and get more and more torn.
+    3. Check distances and opening hours in Google Maps.
+    4. Half an hour later they are still in the hotel.
+
+### 2. In this category, who are the top two in their mind?
+
+- **Xiaohongshu**: searching guide posts.
+- **Google Maps**: nearby search and ratings.
+
+> Similar options include Dianping and Amap's street rankings. Apps dedicated to "deciding randomly for you" all have small user bases (see Appendix A.2).
+
+### 3. What do those two miss?
+
+- They give **more information** (a list, a pile of posts), not **a decision**.
+- They answer "**where does everyone go**": the more popular, the higher it ranks, so everyone is pushed to the same few places.
+- They don't track **where you've been** and won't help you avoid places you've visited.
+
+### 4. Your product in one sentence
+
+**"Rankings tell you where everyone goes; the dice takes you somewhere you haven't been."**
+
+- Positioning follows the course's 7 Up "Uncola" example (prep course sections 33–36): don't compete with the big players on data and rankings; stand on the opposite side of the rankings and own only "**novelty, no agonising, places you haven't been**".
+- Alternative: "Don't know where to go? Roll a dice, swipe once and go."
+
+### 5. To keep that sentence, what will these four weeks not do?
+
+- Not: Travel Tracker (lit-up map, stored photos)
+- Not: full-day itineraries
+- Not: guides, reviews, community
+- Not: AI chat
+- Not: languages other than Chinese
+- Not: payments and bookings
+
+### 6. Which number in week four says you got it right?
+
+- Validation phase (manual draws, see Appendix C experiment D):
+  - **At least 50% actually go** after receiving a draw.
+  - At least 3 people **come back on their own for another draw**.
+- After launch: the share of seed users who roll and actually go **3 or more times** within a month.
+
+> Instructor's requirement: read it aloud to your family; if they don't understand, rewrite it.
+
+---
+
+## Stress test: questions from the target user
+
+Using the prompt paired with Appendix C: "Why wouldn't I just ask ChatGPT or use an existing app?"
+
+| The user asks | Current answer |
 |---|---|
-| "我刷小红书就行了，为什么要用你的？" | 小红书给的是一堆笔记，要自己挑；骰子打开就给一个地点 |
-| "我直接问 ChatGPT 不行吗？" | 可以。把地址和需求告诉它，它也能推荐附近的地方。区别是：要自己打字描述，回复是一段文字或一组推荐；骰子打开就掷，结果是一张带照片的卡片，并且会自动避开你去过的地方 |
-| "DayWeave 的 Roll & Go 也能掷，你有什么不一样？" | Roll & Go 只给一个地名；我们给一张有照片、有介绍的卡片，滑一下就换。另外是手机 App、有中文、起点可以选任意地点、能避开去过的地方 |
-| "掷到我不喜欢的怎么办？" | 滑一下就是下一张；可以按类别筛选 |
-| "随机的地方会不会很烂？" | 只从评分高、正在营业的地方里抽 |
-| "我一年才出国一两次" | 周末在本地也能用 |
-| "高德、点评哪天也加个'随便挑一个'按钮呢？" | 我们还有"避开去过的地方"，之后有 Travel Tracker |
+| "I just scroll Xiaohongshu, why use yours?" | Xiaohongshu gives you a pile of posts to pick from; the dice gives you one place as soon as you open it |
+| "Can't I just ask ChatGPT?" | You can. Tell it your address and what you want and it will recommend nearby places too. The difference: you have to type a description, and the reply is a paragraph or a set of recommendations; the dice rolls as soon as you open it, the result is a card with a photo, and it automatically avoids places you've been |
+| "DayWeave's Roll & Go can roll too; what's different?" | Roll & Go only gives a place name; we give a card with a photo and introduction, and one swipe brings the next. It is also a mobile app, in Chinese, with any place as the start point, and it avoids places you've been |
+| "What if I roll something I don't like?" | Swipe for the next one; you can filter by category |
+| "Won't random places be bad?" | Draws come only from well-rated places that are open now |
+| "I only travel abroad once or twice a year" | It works on local weekends too |
+| "What if Amap or Dianping add a 'just pick one' button some day?" | We also avoid places you've been, and Travel Tracker comes later |
 
-需要在实验中观察的：平均滑几张才出发；收到卡片的人是不是比只收到地名的人更常去；本地多久用一次。
+To observe in experiments: how many cards people swipe before they set off; whether people who get a card go more often than people who only get a name; how often it is used locally.
 
 ---
 
-## 附录 A. 竞品分析
+## Appendix A. Competitor analysis
 
-按一年级第 1 课的竞品分析方法，比较"目标用户、核心功能、价格、短板"，找对手没顾上的那一块。
+Following the Year 1 lesson 1 method: compare target users, core features, price and weaknesses, and find the part competitors miss.
 
-### A.1 直接对手：随机抽地点
+### A.1 Direct competitors: random place pickers
 
-| 产品 | 目标用户 | 核心功能 | 价格 | 短板 |
+| Product | Target users | Core feature | Price | Weakness |
 |---|---|---|---|---|
-| [DayWeave 的 Roll & Go 功能](https://dayweave.com/roll-and-go) | 英文用户 | 选类别和预算，抽一个附近正在营业的地方 | 免费，靠打赏 | 只是网页；只给地名；不记录去过哪里；只有英文 |
-| [Gacha – Random Eats & Trips](https://apps.apple.com/my/app/id6754163192) | 韩国为主 | 在地图上框一块区域，随机抽餐厅或景点 | 免费 | **还没有评分**；只有 iOS；名字太泛，搜不到 |
-| [MapSpinner](https://apps.apple.com/us/app/mapspinner-find-hidden-gems/id6743109576) | 英文用户 | 一键生成附近的出游点子 | 免费，有内购 | **还没有评分** |
-| [Randonautica](https://apps.apple.com/us/app/randonautica/id1493743521) | 年轻人猎奇 | 生成一个随机坐标去探险 | 免费，有内购 | 名气最大（iOS 约 61 万次安装，[AppGoblin](https://appgoblin.info/apps/1493743521)），但抽的是坐标，不保证好玩 |
-| [Where Should I Eat?](https://appstor.io/app/where-should-i-eat-random-restaurant-picker) | 英文用户 | 随机挑附近餐厅 | 免费 | 约 4,400 个评分，只管吃饭 |
+| [DayWeave's Roll & Go](https://dayweave.com/roll-and-go) | English speakers | Pick a category and budget, draw one nearby place that is open now | Free, tip-supported | Web page only; gives only a place name; doesn't record where you've been; English only |
+| [Gacha – Random Eats & Trips](https://apps.apple.com/my/app/id6754163192) | Mostly Korea | Box an area on the map and draw a random restaurant or attraction | Free | **No ratings yet**; iOS only; name too generic to find |
+| [MapSpinner](https://apps.apple.com/us/app/mapspinner-find-hidden-gems/id6743109576) | English speakers | One tap generates nearby outing ideas | Free with in-app purchases | **No ratings yet** |
+| [Randonautica](https://apps.apple.com/us/app/randonautica/id1493743521) | Young thrill seekers | Generates a random coordinate to explore | Free with in-app purchases | Best known (about 610,000 iOS installs, [AppGoblin](https://appgoblin.info/apps/1493743521)), but it draws coordinates, so fun is not guaranteed |
+| [Where Should I Eat?](https://appstor.io/app/where-should-i-eat-random-restaurant-picker) | English speakers | Random nearby restaurant | Free | About 4,400 ratings; food only |
 
-另外，[Tiny Decisions](https://apps.apple.com/us/app/tiny-decisions-spin-wheel/id1338769645) 这类通用决策转盘有 8.9 万个评分，选项要自己输入，和位置无关。
+Also, general decision wheels like [Tiny Decisions](https://apps.apple.com/us/app/tiny-decisions-spin-wheel/id1338769645) have 89,000 ratings, but you type the options yourself and they have nothing to do with location.
 
-### A.2 用户最多的三个同类产品（2026-12-06 查询）
+### A.2 The three similar products with the most users (checked 2026-12-06)
 
-| 排名 | 产品 | 用户规模（公开可见） | 主要特征 |
+| Rank | Product | User scale (publicly visible) | Main traits |
 |---|---|---|---|
-| 1 | [Randonautica](https://apps.apple.com/us/app/randonautica/id1493743521) | iOS 约 61 万次安装、1.2 万个评分（[AppGoblin](https://appgoblin.info/apps/1493743521) 估算） | 生成随机坐标去探险，地点不一定是店铺或景点 |
-| 2 | [Where Should I Eat?](https://appstor.io/app/where-should-i-eat-random-restaurant-picker) | 约 4,400 个评分，4.1 分 | 随机挑附近餐厅，只管吃饭 |
-| 3 | [Restaurant Roulette](https://apps.apple.com/us/app/-/id1431314346) | 约 1,600 个评分，4.5 分 | 从自己建的餐厅清单里转盘抽，显示评分、距离、价格 |
+| 1 | [Randonautica](https://apps.apple.com/us/app/randonautica/id1493743521) | About 610,000 iOS installs and 12,000 ratings ([AppGoblin](https://appgoblin.info/apps/1493743521) estimate) | Random coordinates to explore; the spot isn't necessarily a shop or attraction |
+| 2 | [Where Should I Eat?](https://appstor.io/app/where-should-i-eat-random-restaurant-picker) | About 4,400 ratings, 4.1 stars | Random nearby restaurant; food only |
+| 3 | [Restaurant Roulette](https://apps.apple.com/us/app/-/id1431314346) | About 1,600 ratings, 4.5 stars | Spins a wheel over your own restaurant list; shows rating, distance and price |
 
-口径：按 App Store 评分数和第三方安装量估算排序，不等于真实活跃用户数。
+Basis: ordered by App Store rating counts and third-party install estimates; not the same as real active users.
 
-### A.3 足迹记录类（后续 Travel Tracker 的对手）
+### A.3 Footprint trackers (later competitors to Travel Tracker)
 
-| 产品 | 目标用户 | 核心功能 | 价格 | 短板 |
+| Product | Target users | Core feature | Price | Weakness |
 |---|---|---|---|---|
-| [Polarsteps](https://www.polarsteps.com/news/20-million-travelers-and-counting-tech-success-story-polarsteps-celebrates-its-fast-growing-community) | 欧美长途旅行者，2000 万用户 | 自动记录路线、照片，可以打印相册 | 免费；Plus 每年 €29.99 | 不帮你决定去哪；不覆盖日常出门 |
-| [足迹时光机](https://apps.apple.com/cn/app/id1556184153) | 中文用户 | 足迹地图、AI 导游、**随机旅行** | 会员每年 $9.99 | 用户少（96 个评分）；"随机旅行"具体是什么还没试 |
-| [世界迷雾](https://apps.apple.com/cn/app/n-a/id505367096) / [小旅豆](https://apps.apple.com/cn/app/id6739428170) | 中文用户 | 点亮走过的地方 | 世界迷雾 ¥198 买断 | 不帮你发现新地方 |
+| [Polarsteps](https://www.polarsteps.com/news/20-million-travelers-and-counting-tech-success-story-polarsteps-celebrates-its-fast-growing-community) | Western long-haul travellers, 20 million users | Records routes and photos automatically; printable albums | Free; Plus €29.99 a year | Doesn't decide where to go; doesn't cover everyday outings |
+| [Zuji Shiguangji ("Footprint Time Machine")](https://apps.apple.com/cn/app/id1556184153) | Chinese speakers | Footprint map, AI guide, **random trips** | Membership $9.99 a year | Few users (96 ratings); what "random trips" does is untested |
+| [Shijie Miwu ("World Fog")](https://apps.apple.com/cn/app/n-a/id505367096) / [Xiaolüdou](https://apps.apple.com/cn/app/id6739428170) | Chinese speakers | Lights up the places you've walked | World Fog ¥198 one-off | Doesn't help you discover new places |
 
-### A.4 用户现在凑合用的：真正的对手
+### A.4 What users get by with now: the real competitors
 
-| 产品 | 目标用户 | 怎么解决"去哪" | 短板 |
+| Product | Target users | How it solves "where to go" | Weakness |
 |---|---|---|---|
-| **小红书** | 中文用户 | 搜攻略笔记；AI 搜索"点点"（[爱范儿](https://www.ifanr.com/1655559)） | 信息太多、越看越纠结；不管你此刻在哪、店有没有开 |
-| **Google 地图** | 全球 | 附近搜索；2026 年 3 月推出 Ask Maps（[Google 官方](https://blog.google/products-and-platforms/products/maps/ask-maps-immersive-navigation/)） | Ask Maps 只在美国和印度；结果仍然是一组推荐 |
-| **大众点评** | 中文用户 | 必吃榜已覆盖吉隆坡（[深圳新闻网](https://www.sznews.com/news/content/2026-08/27/content_32157698.htm)）；海外必玩榜（[东方财富](https://finance.eastmoney.com/a/202609013861120119.html)） | 榜单，要你自己选 |
-| **高德扫街榜** | 中文用户 | 用真实导航和到店数据排名；100 天用户超 6.6 亿（[中国日报](https://cn.chinadaily.com.cn/a/202601/07/WS695e0f41a310942cc499a6c0.html)）；海外只确认新加坡（[钛媒体](https://www.tmtpost.com/8013835.html)） | 越热门越靠前，把人推向同几家店（[澎湃](https://www.thepaper.cn/newsDetail_forward_32346525)） |
-| **ChatGPT 等 AI** | 所有人 | 告诉它地址和需求，它推荐附近的地方；Trip.com、Expedia 都在里面做了应用（[PhocusWire](https://www.phocuswire.com/openai-chatgpt-apps-expedia-booking-tripadvisor)） | 要自己打字描述；回复是文字或一组推荐 |
+| **Xiaohongshu** | Chinese speakers | Guide posts; AI search "Diandian" ([ifanr](https://www.ifanr.com/1655559)) | Too much information, more agonising the more you read; ignores where you are now and whether a place is open |
+| **Google Maps** | Global | Nearby search; Ask Maps launched March 2026 ([Google](https://blog.google/products-and-platforms/products/maps/ask-maps-immersive-navigation/)) | Ask Maps only in the US and India; results are still a set of recommendations |
+| **Dianping** | Chinese speakers | Must-eat list now covers Kuala Lumpur ([sznews](https://www.sznews.com/news/content/2026-08/27/content_32157698.htm)); overseas must-visit list ([East Money](https://finance.eastmoney.com/a/202609013861120119.html)) | Rankings; you still choose |
+| **Amap street rankings** | Chinese speakers | Ranked by real navigation and visit data; over 660 million users in 100 days ([China Daily](https://cn.chinadaily.com.cn/a/202601/07/WS695e0f41a310942cc499a6c0.html)); overseas only Singapore confirmed ([TMTPost](https://www.tmtpost.com/8013835.html)) | The more popular the higher, pushing people to the same few places ([The Paper](https://www.thepaper.cn/newsDetail_forward_32346525)) |
+| **ChatGPT and other AI** | Everyone | Tell it your address and needs and it recommends nearby places; Trip.com and Expedia have built apps inside it ([PhocusWire](https://www.phocuswire.com/openai-chatgpt-apps-expedia-booking-tripadvisor)) | You type a description; the reply is text or a set of recommendations |
 
-### A.5 空白对照
+### A.5 Gap comparison
 
-| | 小红书 / 点评 / 扫街榜 | Google 地图 | 抽签类 App | 足迹类 App | **我们** |
+| | Xiaohongshu / Dianping / Amap rankings | Google Maps | Random-picker apps | Footprint apps | **Us** |
 |---|---|---|---|---|---|
-| 直接给**一个**结果 | ❌ | ❌ | ✅ | ❌ | ✅ |
-| 只推荐正在营业、离你近的 | 部分 | ✅ | ✅ | ❌ | ✅ |
-| 用好看的卡片呈现，滑动换下一个 | ❌ | ❌ | ❌（只给地名） | — | ✅ |
-| 避开去过的地方 | ❌ | ❌ | ❌ | — | ✅ |
-| 去过的地方收集成地图 | ❌ | ❌ | ❌ | ✅ | 后续 |
-| 中文，之后多语言 | 只有中文 | ✅ | 只有英文 | 部分 | ✅ |
+| Gives **one** result directly | ❌ | ❌ | ✅ | ❌ | ✅ |
+| Only places that are open and nearby | partly | ✅ | ✅ | ❌ | ✅ |
+| Attractive card, swipe for the next | ❌ | ❌ | ❌ (name only) | — | ✅ |
+| Avoids places you've been | ❌ | ❌ | ❌ | — | ✅ |
+| Collects visited places into a map | ❌ | ❌ | ❌ | ✅ | later |
+| Chinese, more languages later | Chinese only | ✅ | English only | partly | ✅ |
 
-### A.6 相关开源项目（GitHub，2026-12-06 查询）
+### A.6 Related open-source projects (GitHub, checked 2026-12-06)
 
-| 项目 | 做什么 | 数据来源 | 许可证 |
+| Project | What it does | Data source | License |
 |---|---|---|---|
-| [christarazi/random-restaurant-generator](https://awesome.ecosyste.ms/projects/github.com%2Fchristarazi%2Frandom-restaurant-generator) | Android：随机给一家附近餐厅，**左滑换下一个**，右滑打开详情，可收藏 | Yelp | GPL-3.0 |
-| [sam-pop/DineTonight](https://github.com/sam-pop/DineTonight) | 网页：一键随机一家附近高分餐厅，可导航 | Google Places | 待核查 |
-| [usainbloot/wheel-of-lunch](https://github.com/usainbloot/wheel-of-lunch) | 网页：取附近 12 个地点做转盘 | Google Places | 待核查 |
-| [pjaerr/findr](https://awesome.ecosyste.ms/projects/github.com%2Fpjaerr%2Ffindr) | 网页：像 Tinder 一样滑动浏览附近可以做的事 | Foursquare | 待核查 |
-| [getsambal/sambal](https://github.com/getsambal/sambal) | 手机 App：滑动卡片发现美食 | 待核查 | 待核查 |
+| [christarazi/random-restaurant-generator](https://awesome.ecosyste.ms/projects/github.com%2Fchristarazi%2Frandom-restaurant-generator) | Android: one random nearby restaurant, **swipe left for the next**, swipe right for details, favourites | Yelp | GPL-3.0 |
+| [sam-pop/DineTonight](https://github.com/sam-pop/DineTonight) | Web: one tap picks a random well-rated nearby restaurant, with navigation | Google Places | to check |
+| [usainbloot/wheel-of-lunch](https://github.com/usainbloot/wheel-of-lunch) | Web: a wheel of 12 nearby places | Google Places | to check |
+| [pjaerr/findr](https://awesome.ecosyste.ms/projects/github.com%2Fpjaerr%2Ffindr) | Web: swipe through nearby things to do, Tinder-style | Foursquare | to check |
+| [getsambal/sambal](https://github.com/getsambal/sambal) | Mobile app: swipe cards to discover food | to check | to check |
 
-用途：参考"随机挑选 + 滑动卡片"的交互和数据接口写法。如果以后要闭源商用，GPL 项目的代码不能直接拿来用，其他项目要逐个核查许可证。
+Use: reference for the "random pick + swipe card" interaction and data-API code. If the app is ever closed-source and commercial, GPL code cannot be copied in, and the other projects' licenses must be checked one by one.
 
 ---
 
-## 附录 B. 要验证的假设
+## Appendix B. Hypotheses to validate
 
-| 编号 | 假设 | 怎么验证 | 当前证据 |
+| ID | Hypothesis | How to validate | Current evidence |
 |---|---|---|---|
-| H1 | 想出门时**经常**"不知道去哪"，现在的办法让人纠结、浪费时间 | 访谈 | 有间接证据：盲盒旅行、citywalk 流行（[凤凰网](https://news.ifeng.com/c/8uaSPBdA3Lh)） |
-| H2 | 愿意接受"**一次只给一个**"，并且真的照着去 | 实验 D | **没有证据**：同类 App 几乎没有评分 |
-| H3（随 Tracker 延后） | 愿意手动标记去过的地方，之后会回头看 | 访谈 | 有间接证据：Polarsteps 有 2000 万用户 |
-| H4 | 卡片（照片 + 介绍）比只给地名更能让人出门 | 实验 D 对比 | 没有证据 |
+| H1 | People **often** don't know where to go when they want to go out, and today's methods are agonising and waste time | Interviews | Indirect: blind-box travel and citywalks are popular ([ifeng](https://news.ifeng.com/c/8uaSPBdA3Lh)) |
+| H2 | People accept "**one place at a time**" and actually go | Experiment D | **No evidence**: similar apps have almost no ratings |
+| H3 (deferred with Tracker) | People are willing to mark visited places by hand and look back at them later | Interviews | Indirect: Polarsteps has 20 million users |
+| H4 | A card (photo + introduction) gets people out more than a place name alone | Experiment D comparison | No evidence |
 
-**H2 风险最大**，必须优先验证。
+**H2 is the riskiest** and must be validated first.
 
 ---
 
-## 附录 C. 验证计划（两周，需要亲自做）
+## Appendix C. Validation plan (two weeks, done in person)
 
-**实验 A：试用竞品（进行中）**
+**Experiment A: try the competitors (in progress)**
 
-| 产品 | 试用结论（2026-12-05） |
+| Product | Finding (2026-12-05) |
 |---|---|
-| DayWeave 的 Roll & Go | 和设想最接近，但只是一个简单的网页，不是完整的手机 App |
-| Polarsteps | 主要面向长途旅行；不覆盖"平时随手掷个骰子去附近玩"的场景 |
-| Gacha | 网上搜不到。核实：App Store 马来西亚区有，只有 iOS，名字太泛被游戏淹没，说明几乎没有曝光 |
-| 足迹时光机 | 没试（用的人少）。**仍然待办**：它是唯一同时有足迹和"随机旅行"的竞品 |
-| 小红书点点 | 还没试 |
+| DayWeave's Roll & Go | Closest to the idea, but just a simple web page, not a full mobile app |
+| Polarsteps | Mainly for long trips; doesn't cover "roll a dice on an ordinary day and go somewhere nearby" |
+| Gacha | Not findable by web search. Checked: it is in the Malaysian App Store, iOS only, and its generic name is buried among games, so it has almost no exposure |
+| Zuji Shiguangji | Not tried (few users). **Still to do**: it is the only competitor with both footprints and "random trips" |
+| Xiaohongshu Diandian | Not tried yet |
 
-**实验 B：用户访谈**
+**Experiment B: user interviews**
 
-- 找 5–10 个最近想出门却不知道去哪的人，本地和旅行场景都要有。
-- 先问对方**过去实际怎么做**，最后才介绍想法；不要问"你会不会用"。
-- 提纲：
-  1. 最近一次不知道去哪是什么时候？**最后怎么决定的？**用了什么 App、花了多久？
-  2. 那个过程里最烦的是什么？
-  3. 刷攻略时，有没有越看越纠结的时候？
-  4. 在国外找地方玩，最常用小红书、Google 地图、点评，还是问 AI？出国时 Google 能用吗？
-  5. 周末在自己的城市，会不会也不知道去哪？
-  6. 有没有在地图上标记去过地方的习惯？
-  7. （最后再介绍）如果有一个 App 一次给你一张地点卡片，滑一下换下一张，你会用吗？**什么原因会让你不用？**
+- Find 5–10 people who recently wanted to go out but didn't know where, covering both local and travel scenarios.
+- Ask first about **what they actually did**, and introduce the idea only at the end; don't ask "would you use it".
+- Outline:
+  1. When was the last time you didn't know where to go? **How did you finally decide?** Which app, and how long did it take?
+  2. What was the most annoying part of that?
+  3. When reading guides, have you ever become more torn the more you read?
+  4. When looking for places abroad, do you mostly use Xiaohongshu, Google Maps, Dianping, or ask an AI? Does Google work for you abroad?
+  5. On weekends in your own city, do you also not know where to go?
+  6. Do you have a habit of marking places you've been on a map?
+  7. (Introduce the idea last) If an app gave you one place card at a time and one swipe changed it, would you use it? **What would stop you?**
 
-**实验 C：小红书概念帖**
+**Experiment C: Xiaohongshu concept post**
 
-- 发在 #马来西亚旅游、#吉隆坡、#citywalk 等话题下，配卡片草图。
-- 看收藏数、评论里有没有人问"哪里下载"、有没有人私信。
+- Post under topics such as #MalaysiaTravel, #KualaLumpur and #citywalk, with card sketches.
+- Watch saves, whether comments ask "where can I download it", and whether anyone messages privately.
 
-**实验 D：人工抽签（Zappos 式，最关键）**
+**Experiment D: manual draws (Zappos-style, the most important)**
 
-不写一行代码：
+No code at all:
 
-1. 找 3–5 个正在旅行或周末要出门的朋友。
-2. 他们不知道去哪时，在微信里发位置给你。
-3. 你挑一个附近评分高、正在营业的地方，**只回复一个**，例如："🎲 天后宫 Thean Hou Temple · 步行 12 分钟 · 4.6 分 · 营业到 22:00"。
-   - **验证 H4**：有时只发地名这一行，有时配一张地点照片和两三句介绍（模拟卡片），比较哪种更多人真的去。
-4. 记录：收到后**有没有去**、**要求换了几次**、有没有**主动再来要**。
+1. Find 3–5 friends who are travelling or going out at the weekend.
+2. When they don't know where to go, they send you their location on WeChat.
+3. You pick one well-rated nearby place that is open now and **reply with just one**, for example: "🎲 Thean Hou Temple · 12 min walk · 4.6 · open until 22:00".
+   - **To test H4**: sometimes send only that one line, sometimes add a photo and two or three sentences of introduction (a mock card), and compare which gets more people to go.
+4. Record: whether they **went**, **how many times they asked for another**, and whether they **came back on their own**.
 
-**判断标准（先定好，再看结果）**
+**Decision criteria (set before looking at results)**
 
-| 结果 | 条件 | 下一步 |
+| Result | Condition | Next step |
 |---|---|---|
-| ✅ 继续 | ≥ 6/10 受访者有"不知道去哪又很纠结"的经历；收到签后真的去了 ≥ 50%；至少 3 人主动再来要 | 进入第 1 步：写理解文档 |
-| 🔄 调整 | 痛点存在，但大家更想要列表，或更在意足迹 | 调整定位，再测一轮 |
-| ⛔ 停止 | 大部分人觉得小红书或 AI 就够用，人工抽签也没人去 | 换方向。按课程的说法，这也是收获 |
+| ✅ Continue | ≥ 6/10 interviewees have been stuck agonising over where to go; ≥ 50% actually went after a draw; at least 3 came back on their own | Move to step 1: write the intent doc |
+| 🔄 Adjust | The pain exists, but people prefer a list or care more about footprints | Adjust the positioning and test another round |
+| ⛔ Stop | Most people find Xiaohongshu or AI good enough, and nobody goes on manual draws | Change direction. As the course puts it, that is a result too |
 
-**访谈记录模板**
+**Interview note template**
 
 ```
-受访者：（代号）   地区：      场景：本地 / 旅行
-1. 不知道去哪的经历（原话）：
-2. 当时怎么决定的、花了多久：
-3. 最烦的一步：
-4. 常用的找地方工具：
-5. 本地周末会不会不知道去哪：
-6. 听完概念后的反应（原话）：
-7. 不会用的原因：
-8. 我的观察（有没有眼睛一亮？）：
+Interviewee: (code)   Region:      Scenario: local / travel
+1. Experience of not knowing where to go (their words):
+2. How they decided and how long it took:
+3. Most annoying step:
+4. Usual tools for finding places:
+5. Do they get stuck on local weekends:
+6. Reaction to the concept (their words):
+7. Reasons they wouldn't use it:
+8. My observation (did their eyes light up?):
 ```
 
 ---
 
-## 附录 D. 来源与可信度
+## Appendix D. Sources and reliability
 
-| 可信度 | 来源 |
+| Reliability | Sources |
 |---|---|
-| 官方 | [Google Ask Maps](https://blog.google/products-and-platforms/products/maps/ask-maps-immersive-navigation/)；[Google Maps 价格](https://developers.google.com/maps/billing-and-pricing/pricing)；[Polarsteps 用户数](https://www.polarsteps.com/news/20-million-travelers-and-counting-tech-success-story-polarsteps-celebrates-its-fast-growing-community)；[Polarsteps Plus](https://www.polarsteps.com/news/polarsteps-launches-polarsteps-plus-a-new-subscription-for-its-most-dedicated-travelers)；[DayWeave](https://dayweave.com/about) |
-| 应用商店页面（开发者自述） | Gacha、MapSpinner、足迹时光机、小旅豆、世界迷雾、Randonautica（链接见附录 A） |
-| 主流媒体 | [Bloomberg：台湾封锁小红书](https://www.bloomberg.com/news/articles/2025-12-05/taiwan-bans-china-s-rednote-app-for-a-year-citing-fraud-worries)；[The Star：小红书与马来西亚旅游](https://www.thestar.com.my/aseanplus/aseanplus-news/2024/12/08/xiaohongshu-the-chinese-app-transforming-malaysias-tourism-landscape)；[PhocusWire：ChatGPT 旅行应用](https://www.phocuswire.com/openai-chatgpt-apps-expedia-booking-tripadvisor)；[中国日报：扫街榜](https://cn.chinadaily.com.cn/a/202601/07/WS695e0f41a310942cc499a6c0.html) |
-| 国内媒体 / 测评 | [深圳新闻网：必吃榜](https://www.sznews.com/news/content/2026-08/27/content_32157698.htm)；[东方财富：必玩榜](https://finance.eastmoney.com/a/202609013861120119.html)、[扫街榜 AI 化](https://finance.eastmoney.com/a/202609103870490686.html)；[钛媒体](https://www.tmtpost.com/8013835.html)；[澎湃](https://www.thepaper.cn/newsDetail_forward_32346525)；[爱范儿：点点](https://www.ifanr.com/1655559)；[凤凰网：盲盒旅行](https://news.ifeng.com/c/8uaSPBdA3Lh) |
-| 第三方估算（参考价值较低） | [AppGoblin](https://appgoblin.info/apps/1493743521)；[appstor.io](https://appstor.io/app/where-should-i-eat-random-restaurant-picker) |
+| Official | [Google Ask Maps](https://blog.google/products-and-platforms/products/maps/ask-maps-immersive-navigation/); [Google Maps pricing](https://developers.google.com/maps/billing-and-pricing/pricing); [Polarsteps user count](https://www.polarsteps.com/news/20-million-travelers-and-counting-tech-success-story-polarsteps-celebrates-its-fast-growing-community); [Polarsteps Plus](https://www.polarsteps.com/news/polarsteps-launches-polarsteps-plus-a-new-subscription-for-its-most-dedicated-travelers); [DayWeave](https://dayweave.com/about) |
+| App store pages (developer claims) | Gacha, MapSpinner, Zuji Shiguangji, Xiaolüdou, Shijie Miwu, Randonautica (links in Appendix A) |
+| Mainstream media | [Bloomberg: Taiwan bans RedNote](https://www.bloomberg.com/news/articles/2025-12-05/taiwan-bans-china-s-rednote-app-for-a-year-citing-fraud-worries); [The Star: Xiaohongshu and Malaysian tourism](https://www.thestar.com.my/aseanplus/aseanplus-news/2024/12/08/xiaohongshu-the-chinese-app-transforming-malaysias-tourism-landscape); [PhocusWire: ChatGPT travel apps](https://www.phocuswire.com/openai-chatgpt-apps-expedia-booking-tripadvisor); [China Daily: street rankings](https://cn.chinadaily.com.cn/a/202601/07/WS695e0f41a310942cc499a6c0.html) |
+| Chinese media / reviews | [sznews: must-eat list](https://www.sznews.com/news/content/2026-08/27/content_32157698.htm); [East Money: must-visit list](https://finance.eastmoney.com/a/202609013861120119.html), [AI street rankings](https://finance.eastmoney.com/a/202609103870490686.html); [TMTPost](https://www.tmtpost.com/8013835.html); [The Paper](https://www.thepaper.cn/newsDetail_forward_32346525); [ifanr: Diandian](https://www.ifanr.com/1655559); [ifeng: blind-box travel](https://news.ifeng.com/c/8uaSPBdA3Lh) |
+| Third-party estimates (less reliable) | [AppGoblin](https://appgoblin.info/apps/1493743521); [appstor.io](https://appstor.io/app/where-should-i-eat-random-restaurant-picker) |
 
-**待核实**：
+**To verify**:
 
-- 卡片上的地点照片和介绍文字从哪来、要花多少钱：Google Places 的照片每加载一张都要单独计费（第 3 步写产品文档时决定）
-- "去过了"在卡片上怎么标记（D-02）
-- 出国时能不能用 Google（中国手机卡漫游时可能用不了；在访谈中问），这决定地点数据用 Google 还是其他来源
-- Ask Maps 什么时候进入东南亚，支不支持中文
-- 足迹时光机的"随机旅行"具体是什么（在实验 A 中试）
-- Wandice 的商标、App Store / Google Play 同名、域名是否可用（D-05）
+- Where card photos and introductions come from and what they cost: Google Places bills every photo load separately (decided in step 3, the product doc)
+- How "visited" is marked on the card (D-02)
+- Whether Google works abroad (it may not on a roaming Chinese SIM; ask in interviews), which decides whether place data comes from Google or another source
+- When Ask Maps reaches Southeast Asia, and whether it supports Chinese
+- What Zuji Shiguangji's "random trips" actually does (try it in experiment A)
+- Whether the Wandice trademark, App Store / Google Play name and domains are available (D-05)

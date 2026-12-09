@@ -1,29 +1,29 @@
-# WD-06 · 文档草稿先预览后入库
+# WD-06 · Doc drafts previewed before entering the repo
 
-- 日期：2026-12-08
-- 状态：完成
+- Date: 2026-12-08
+- Status: done
 
-## 做了什么
+## What was done
 
-- 所有者定下新流程：给所有者看的中文文档（intent、product、plans、research 等），新建或修改时先写成草稿，在 Claude Code 右侧文件面板打开给所有者看；所有者在聊天里提意见，确认后才写入 `docs/` 并提交。
-- 不走这个流程的：进度记录、`current-status.md`、任务登记表（脚本维护）、英文规则文件（AGENTS.md、`docs/agents/`、各文件夹 README）、代码，以及周报（继续用 Claude 在线文档起草）。
-- 规则写在 [document-governance.md](../agents/document-governance.md) 的 Draft review 一节；AGENTS.md 的 Always apply 加了一行指向它。
-- 写明：确认写入文件不等于确认里面的 R 条目，R 条目仍然要说"确认 R-xx 到 R-yy"。
-- 草稿放在会话临时目录，重启可能被清掉；没确认的草稿不会为了保存而写进 `docs/`，会在进度记录的"还没解决的"里写明。
+- The owner set a new flow: owner-facing Chinese docs (intent, product, plans, research and so on) are first written as a draft when created or changed, opened in the Claude Code file pane on the right for the owner; the owner comments in chat, and only after approval is it written into `docs/` and committed. (Since WD-14 the flow covers owner-facing docs in any language.)
+- Not covered by this flow: progress records, `current-status.md`, the task register (maintained by a script), English rule files (AGENTS.md, `docs/agents/`, folder READMEs), code, and weekly reports (still drafted as Claude online docs).
+- The rule is in the Draft review section of [document-governance.md](../agents/document-governance.md); AGENTS.md Always apply gained a line pointing to it.
+- Stated: approving writing a file does not confirm the R items in it; R items still need "确认 R-xx 到 R-yy" (confirm R-xx to R-yy).
+- Drafts live in the session scratchpad and may be cleared by a reboot; an unapproved draft is never written into `docs/` just to keep it, and the progress record says so under "still open".
 
-## 遇到的问题
+## Problems met
 
-无
+None
 
-## 证据 / 检查
+## Evidence / checks
 
-- `python3 scripts/verify_ai_document_authority.py`：通过（110 个引用，16 个文件）。
-- 没测：新流程还没在真实任务里用过。
+- `python3 scripts/verify_ai_document_authority.py`: passed (110 references, 16 files).
+- Not tested: the new flow hasn't been used on a real task yet.
 
-## 还没解决的
+## Still open
 
-- 下一次写中文文档（比如理解文档 v2）时第一次实际使用，看文件面板预览是否顺手。
+- First real use comes with the next Chinese doc (for example intent doc v2), to see whether the file pane preview works well.
 
-## 下一步
+## Next step
 
-继续看 [理解文档 v1](../intent/2026-12-07-intent-v1.md)，确认或修改 R 条目；理解文档 v2 会按新流程先给所有者预览。
+Continue reviewing [intent doc v1](../intent/2026-12-07-intent-v1.md) and confirm or change the R items; intent doc v2 will be previewed to the owner under the new flow.

@@ -1,38 +1,38 @@
-# WD-01 · 建项目的"家"（project-init）
+# WD-01 · Project home (project-init)
 
-- 日期：2026-12-06
-- 状态：完成，已本地提交；没有远端，没有推送
+- Date: 2026-12-06
+- Status: done, committed locally; no remote, not pushed
 
-## 做了什么
+## What was done
 
-- 在 `A:\Frank\AI\travel-app` 执行 `git init`，分支 `main`。
-- 建好 `docs/` 下的 `intent`、`product`、`architecture`、`plans`、`evidence`、`progress`、`research`，每个文件夹有一句话的 `README.md`。
-- 把第 0 步材料从 `research/` 搬到 `docs/research/`（文件名、`weekly-report/`、`promo/` 子文件夹都不变），删掉空的 `research/`。
-  - 检查：两个 HTML 文件不引用任何外部或相对路径的资源（没有 src、href、url()、link、script、img），搬动不会影响显示。
-- 写了根目录 `AGENTS.md`（长期规则和指针）和 `CLAUDE.md`（只有一行 `@AGENTS.md`）。
-- 写了项目画像 `docs/agents/project-profile.md`：每条事实带来源，不知道的写在 Unknowns。
-- 写了 `.gitignore`：系统垃圾文件、缓存、`.env`、本地生成的大文件。
-- 补了 WD-00 的进度记录。
-- 后续调整（所有者决定，2026-12-06）：
-  - 文件夹 `A:\Frank\AI\travel-app` 改名为 `A:\Frank\AI\Wandice`。因为 WD-01 的对话占着文件夹，由所有者手动改名。
-  - 文档语言：曾一度改成英文，随后所有者决定恢复——给所有者看的文档（intent、product、plans、progress、research、报告）用简体中文；代码、提交信息、AGENTS.md、项目画像、给 agent 的 prompt 用英文。
-  - AGENTS.md 参考另一个项目（ReRime）的规则文件调整（2026-12-07）：3 条通用规则原样复制；其余提议为 P-01…P-14，所有者逐条确认，原则是"尽量不改原文"。
-    - 写入：P-01、P-03、P-05、P-06、P-07、P-08、P-09、P-10、P-11；P-14 按原文的 4 个标题重排。
-    - 不加：P-02（禁用工具，我们没有）、P-04（全局浏览器指南已覆盖）；P-12 已被 P-11 覆盖；P-13 删掉我们原有的"只读请求"一条，以复制来的那条为准。
-    - 为保持原句成立而新建：`DESIGN.md`、`docs/progress/current-status.md`、`docs/design/`、`tools/`、`docs/agents/` 下 13 份参考文档、领号脚本 `scripts/task_id.py` 和登记表 `docs/plans/task-index.md`、校验脚本 `scripts/verify_ai_document_authority.py`。
-    - 验证：两个脚本都在临时副本里测过正常和出错的情况；校验脚本在仓库上通过。
+- Ran `git init` in `A:\Frank\AI\travel-app`, branch `main`.
+- Created `intent`, `product`, `architecture`, `plans`, `evidence`, `progress` and `research` under `docs/`, each with a one-line `README.md`.
+- Moved the step 0 material from `research/` to `docs/research/` (file names and the `weekly-report/` and `promo/` subfolders unchanged) and deleted the empty `research/`.
+  - Check: the two HTML files reference no external or relative resources (no src, href, url(), link, script or img), so the move does not affect rendering.
+- Wrote the root `AGENTS.md` (long-term rules and pointers) and `CLAUDE.md` (a single line, `@AGENTS.md`).
+- Wrote the project profile `docs/agents/project-profile.md`: every fact has a source; unknowns go under Unknowns.
+- Wrote `.gitignore`: OS junk files, caches, `.env`, large locally generated files.
+- Added the WD-00 progress record.
+- Later adjustments (owner decisions, 2026-12-06):
+  - The folder `A:\Frank\AI\travel-app` was renamed to `A:\Frank\AI\Wandice`. The WD-01 session held the folder open, so the owner renamed it by hand.
+  - Document language: briefly switched to English, then the owner chose to revert: owner-facing docs (intent, product, plans, progress, research, reports) in Simplified Chinese; code, commit messages, AGENTS.md, the project profile and agent prompts in English. (Superseded on 2026-12-09 by WD-14: everything in English except weekly reports.)
+  - AGENTS.md was adjusted after another project's (ReRime) rules file (2026-12-07): 3 general rules copied verbatim; the rest proposed as P-01…P-14 and confirmed one by one by the owner, on the principle of "change the original wording as little as possible".
+    - Written in: P-01, P-03, P-05, P-06, P-07, P-08, P-09, P-10, P-11; P-14 reordered under the original's 4 headings.
+    - Not added: P-02 (banned tools, we have none), P-04 (covered by the global browser guide); P-12 is already covered by P-11; P-13 removed our own "read-only requests" rule in favour of the copied one.
+    - Created so the copied sentences hold: `DESIGN.md`, `docs/progress/current-status.md`, `docs/design/`, `tools/`, 13 reference docs under `docs/agents/`, the claim script `scripts/task_id.py` and register `docs/plans/task-index.md`, and the check script `scripts/verify_ai_document_authority.py`.
+    - Verification: both scripts were tested on a temporary copy for normal and error cases; the check script passes on the repo.
 
-## 刻意没做
+## Deliberately not done
 
-- 没选技术栈和架构（留给架构那一步）。
-- 没有加远端、没有推送。
+- No tech stack or architecture chosen (left for the architecture step).
+- No remote added, nothing pushed.
 
-## 还没解决的
+## Still open
 
-- 唯一的检查是文档校验 `python3 scripts/verify_ai_document_authority.py`；App 的构建和测试命令要等有代码后才有。
-- 新建的参考文档大多是草稿，写着"To fill in"，到对应阶段再补。
-- 第 0 步的待核实项见 [WD-00 进度记录](2026-12-06-wd00-market-research.md)。
+- The only check is the doc check `python3 scripts/verify_ai_document_authority.py`; app build and test commands come once there is code.
+- Most of the new reference docs are drafts marked "To fill in", to be completed at the matching stage.
+- Step 0 items to verify are in the [WD-00 progress record](2026-12-06-wd00-market-research.md).
 
-## 下一步
+## Next step
 
-WD-02：用 Clarify Intent 写第一版理解文档，放进 `docs/intent/`，先用 `scripts/task_id.py claim` 领号，建议新开一个对话，从 AGENTS.md 和本文件夹接上进度。需求条目用 R-01… 编号，等所有者说"确认 R-xx 到 R-yy"才算确认。
+WD-02: write intent doc v1 with Clarify Intent in `docs/intent/`, claiming the ID first with `scripts/task_id.py claim`; best in a new session that picks up from AGENTS.md and this folder. Requirement items are numbered R-01…, and count as confirmed only when the owner says "确认 R-xx 到 R-yy" (confirm R-xx to R-yy).

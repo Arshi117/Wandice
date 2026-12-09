@@ -28,10 +28,8 @@ This is the canonical repository contract. The references below are delegated ru
 - Every task ends with a progress record `docs/progress/YYYY-MM-DD-wdNN-<short-name>.md` (completion date, kebab-case name): what was done, problems met, links to evidence, what is still open, the next step ([sections](docs/agents/planning.md)).
 - Commit locally when a task is done, message `WD-NN: <summary>`. Weekly reports are not tasks: no ID, no progress record ([weekly-report](docs/agents/weekly-report.md)).
 - Requirement items use stable IDs `R-01`, `R-02`, … Never renumber or reuse an ID; mark a dropped item as dropped instead of deleting it.
-- An R item becomes confirmed only when the owner says "确认 R-xx 到 R-yy" (or names the IDs). "OK", "看起来不错" or silence do not confirm. Until then mark it as draft and build nothing on it.
-- Owner-facing docs (intent, product, plans, progress, research, reports) are written in Simplified Chinese. This overrides the global English-docs default.
-- Show a new or changed owner-facing Chinese doc to the owner as a draft in the Claude Code file pane, and write it into `docs/` only after the owner approves; progress records, `current-status.md` and weekly reports are exempt ([draft review](docs/agents/document-governance.md)).
-- Code, identifiers, commit messages, this file, the project profile and agent prompts are in English.
+- An R item becomes confirmed only when the owner says "confirm R-xx to R-yy" / "确认 R-xx 到 R-yy" (or names the IDs). "OK", "looks good" or silence do not confirm. Until then mark it as draft and build nothing on it.
+- Show a new or changed owner-facing doc (intent, product, plans, research) to the owner as a draft in the Claude Code file pane, and write it into `docs/` only after the owner approves; progress records, `current-status.md` and weekly reports are exempt ([draft review](docs/agents/document-governance.md)).
 
 ## Read before the relevant work
 
@@ -46,9 +44,9 @@ Each row gives the trigger, rule owner and risk of skipping it. Follow only the 
 | User-visible UI, interaction, animation, effects, rendered assets, sound or haptics: research, design, planning, implementation or review | [DESIGN.md](DESIGN.md), which routes new sensory direction to [design-research-workflow.md](docs/agents/design-research-workflow.md) and tool choice to [design-toolchain.md](docs/agents/design-toolchain.md); only the touched section of [docs/design/surface-contracts.md](docs/design/surface-contracts.md) | Necessity, layout system, native controls/symbols/motion, the single skill-invocation contract and evidence-led design research; prevents polishing unnecessary UI, unresearched sensory choices and whole-catalog skill or screenshot loops |
 | Creating, moving, superseding or archiving a document, or two documents disagree | [document-governance.md](docs/agents/document-governance.md) | Types, locations, metadata, lifecycle and one rule per owner; prevents duplicate owners, unmarked supersession and stale current pointers |
 | The owner mentions 周报 or a weekly report: drafting, revising or rendering it to PDF | [weekly-report.md](docs/agents/weekly-report.md) | Date range, sources, sections, PDF route and privacy; prevents reports built from chat memory, invented problems or leaked locations |
-| Continuing existing work, finding domain contracts or historical evidence | [project-map.md](docs/agents/project-map.md), [current status](docs/progress/current-status.md) | Current navigation and dated provenance; prevents treating old release gates as current |
+| Continuing existing work or finding historical evidence | [current status](docs/progress/current-status.md), then [task index](docs/plans/task-index.md) and the task's progress record | Current state and dated provenance; prevents treating old results as current |
 | Product, design or code work | `docs/intent/` | Confirmed R-items; without it you build from guesses |
-| Anything an owner decision D-01… covers | `docs/research/2026-12-05-market-research.md` (section 决策记录) | Owner decisions; do not contradict a D-item without asking the owner first |
+| Anything an owner decision D-01… covers | `docs/research/2026-12-05-market-research.md` (section Decision log) | Owner decisions; do not contradict a D-item without asking the owner first |
 | Choosing a language, framework, platform or external service | `docs/architecture/` | Accepted choices; prevents unapproved stack choices |
 
 Chat history from other sessions is not a handoff source and may carry wrong conclusions.
@@ -57,7 +55,7 @@ Chat history from other sessions is not a handoff source and may carry wrong con
 
 Keep only cross-cutting safeguards and conditional routes here. Detailed rules have one owner in the references above; product/architecture decisions stay in their domain docs, and live status/backlogs/receipts stay in progress. Index history instead of deleting it. Recoveries found during a task go into the owning runbook, not only a progress receipt (see planning.md). Do not add session notes, build versions or long starting-point lists. When moving a rule, update its callers and document-authority checks together. Validate with `python3 scripts/verify_ai_document_authority.py` and the affected contract checks; this is static discovery evidence, not a promise of host auto-loading.
 
-Active agent-facing guidance under `docs/agents/` uses English prose (language rules: document-governance.md, Language). Keep subordinate rules out of the root; root project README, design, license and notices retain their separate audiences.
+Keep subordinate rules out of the root; root project README, design, license and notices retain their separate audiences.
 
-- Put each artifact in its folder (`intent`, `product`, `architecture`, `plans`, `evidence`, `progress`, `research` under `docs/`); each folder's `README.md` says what belongs there. A decision outside these folders will not be found by the next session.
+- Put each artifact in its folder; the types table in [document-governance.md](docs/agents/document-governance.md) is the one owner of where each kind of document goes. A decision outside these folders will not be found by the next session.
 - Current status, todos and logs go in `docs/progress/`, never in this file.

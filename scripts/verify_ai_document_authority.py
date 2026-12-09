@@ -13,8 +13,8 @@ Checks:
 3. Every docs/agents/*.md file is referenced from AGENTS.md.
 4. docs/progress/current-status.md stays a short snapshot (rules in
    docs/agents/planning.md, Current status): its sections appear in order,
-   it has at most 30 non-blank lines, 下一步 has at most 3 items,
-   最近的进度记录 lists at most 5 records, and its relative links exist.
+   it has at most 30 non-blank lines, Next steps has at most 3 items,
+   Recent progress records lists at most 5 records, and its relative links exist.
 
 This is static discovery evidence, not a promise of host auto-loading.
 Exit code 0 when all checks pass, 1 otherwise.
@@ -29,9 +29,9 @@ AGENTS = ROOT / "AGENTS.md"
 CLAUDE = ROOT / "CLAUDE.md"
 AGENT_DOCS = ROOT / "docs" / "agents"
 STATUS = ROOT / "docs" / "progress" / "current-status.md"
-STATUS_SECTIONS = ["现在在哪一步", "等你处理的", "下一步", "最近的进度记录"]
+STATUS_SECTIONS = ["Where we are", "Waiting on you", "Next steps", "Recent progress records"]
 STATUS_MAX_LINES = 30
-STATUS_MAX_ITEMS = {"下一步": 3, "最近的进度记录": 5}
+STATUS_MAX_ITEMS = {"Next steps": 3, "Recent progress records": 5}
 ITEM = re.compile(r"^(?:[-*]|\d+\.)\s")
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")

@@ -1,33 +1,33 @@
-# 当前状态
+# Current status
 
-更新于：2026-12-09（WD-13 删除没用到的占位文件）
+Updated: 2026-12-09 (WD-14 all docs in English; project-map removed)
 
-这里只记现在，不记历史：任务结束时改写受影响的行，不往下追加。做完的任务见[任务登记表](../plans/task-index.md)和各自的进度记录。
+This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
-## 现在在哪一步
+## Where we are
 
-- 调研 ✓ → 理解文档 ✓（[v2](../intent/2026-12-08-intent-v2.md)，R-01…R-22 已确认）→ **产品文档或架构步骤（下一步）**。
-- 还没有代码，没有选技术栈；用户验证（访谈、人工抽签）还没做。
-- 仓库在 GitHub 公开仓库 [Arshi117/Wandice](https://github.com/Arshi117/Wandice)，每次推送都要所有者同意。
-- 澄清需求用用户级技能 clarify-intent（WD-09）。进行中的计划：暂无。
+- Research ✓ → intent doc ✓ ([v2](../intent/2026-12-08-intent-v2.md), R-01…R-22 confirmed) → **product doc or architecture step (next)**.
+- No code yet and no tech stack chosen; user validation (interviews, manual draws) not done.
+- The repo is the public GitHub repo [Arshi117/Wandice](https://github.com/Arshi117/Wandice); every push needs the owner's approval.
+- Requirements are clarified with the user-level skill clarify-intent (WD-09). Active plan: none.
 
-## 等你处理的
+## Waiting on you
 
-- WD-13：删了 6 个没用到的占位文件，在分支 `claude/wd-13-remove-unused-placeholders` 上，等你同意后合并。
-- 本周周报草稿等你修改：[在线草稿](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L)。
+- WD-13 and WD-14 (6 placeholders and project-map removed; all docs except weekly reports in English) are on branch `claude/wd-14-english-docs`, awaiting your approval to merge.
+- This week's weekly report draft awaits your edits: [online draft](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L).
 
-## 下一步
+## Next steps
 
-1. 周五前：改好本周周报，说"定稿"后生成 PDF 交给讲师。
-2. 第 3 步产品文档（第一次正式用 clarify-intent）：定 Q-10…Q-15、Q-18、Q-19、Q-23；或者先走架构步骤（Q-16、Q-17、Q-20、Q-22，收费接口要所有者单独同意）。
-3. 用 WD-02 的[访谈问题](../research/2026-12-07-interview-attitude-questions.md)做用户访谈和人工抽签，结果可能改 R 条目（尤其 H2"一次只给一个"）。
+1. Before Friday: finish this week's weekly report; after you say "定稿" (finalise), render the PDF for the instructor.
+2. Step 3, the product doc (first real use of clarify-intent): decide Q-10…Q-15, Q-18, Q-19, Q-23; or take the architecture step first (Q-16, Q-17, Q-20, Q-22; paid APIs need your separate approval).
+3. Run user interviews and manual draws with the WD-02 [interview questions](../research/2026-12-07-interview-attitude-questions.md); results may change R items (especially H2, "one at a time").
 
-## 最近的进度记录
+## Recent progress records
 
-最多 5 条，新的在前；全部见任务登记表。
+At most 5, newest first; the full list is in the task index.
 
-- [WD-13 删除没用到的占位文件](2026-12-09-wd13-remove-unused-placeholders.md)
-- [WD-12 当前状态改成短快照](2026-12-09-wd12-current-status-snapshot.md)
-- [WD-11 发布到 GitHub](2026-12-08-wd11-github-remote.md)
-- [WD-10 R-10 再次确认](2026-12-08-wd10-r10-reconfirm.md)
-- [WD-09 clarify-intent 技能](2026-12-08-wd09-clarify-intent-skill.md)
+- [WD-14 All docs in English; drop project-map](2026-12-09-wd14-english-docs.md)
+- [WD-13 Remove unused placeholder docs](2026-12-09-wd13-remove-unused-placeholders.md)
+- [WD-12 Current status as a short snapshot](2026-12-09-wd12-current-status-snapshot.md)
+- [WD-11 Publish to GitHub](2026-12-08-wd11-github-remote.md)
+- [WD-10 R-10 reconfirmed](2026-12-08-wd10-r10-reconfirm.md)
