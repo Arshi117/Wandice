@@ -1,6 +1,6 @@
 # 当前状态
 
-更新于：2026-12-09（WD-12）
+更新于：2026-12-09（WD-10 合并进 main；WD-12 进行中）
 
 这里只记现在，不记历史：任务结束时改写受影响的行，不往下追加。做完的任务见[任务登记表](../plans/task-index.md)和各自的进度记录。
 
@@ -14,7 +14,7 @@
 ## 等你处理的
 
 - 本周周报草稿等你修改：[在线草稿](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L)。
-- 没合并的分支：WD-10（R-10 补验收城市后已再次确认）在 `claude/wd-10-r10-reconfirm`；WD-12 在 `claude/wd-12-current-status-snapshot`。
+- 没合并的分支：WD-12（本任务，进行中）在 `claude/wd-12-current-status-snapshot`。合并后的 `main` 还没推送到 GitHub。
 
 ## 下一步
 
@@ -28,6 +28,6 @@
 
 - [WD-12 当前状态改成短快照](2026-12-09-wd12-current-status-snapshot.md)
 - [WD-11 发布到 GitHub](2026-12-08-wd11-github-remote.md)
+- [WD-10 R-10 再次确认](2026-12-08-wd10-r10-reconfirm.md)
 - [WD-09 clarify-intent 技能](2026-12-08-wd09-clarify-intent-skill.md)
 - [WD-08 补 Q-09 验收城市](2026-12-08-wd08-q09-validation-cities.md)
-- [WD-07 理解文档第二版](2026-12-08-wd07-intent-v2.md)
