@@ -1,7 +1,8 @@
 # WD-15 · Slim intent v2
 
 - Date: 2026-12-09
-- Status: in progress; the owner has not signed it off as done. R-12 reconfirmed; work so far merged into `main` locally after the owner said "Merge into main"; not pushed.
+- Status: done; merged into `main` and `main` pushed to `origin` on sign-off (planning.md, Task lifecycle).
+- Owner sign-off: "完成" (done), 2026-12-09.
 
 ## What was done
 
@@ -13,6 +14,11 @@
   - Removed repeated confirmation notes at the start of sections 4 and 7.
 - Draft flow: the draft was put in the session scratchpad and written only after the owner said "Approved, write it". Approving the file does not confirm R-12.
 - Updated [project profile](../agents/project-profile.md) (R-12 status; Q-24; it cited the removed section 9) and [current status](current-status.md).
+- Task lifecycle rule (owner decision, 2026-12-09): after the mis-marking below, the owner set the flow "when the work is finished, ask whether to keep changing or the task is done; on done, push automatically and tell me". Owner's answers: push only `main`; write it in WD-15 now. Written as the Task lifecycle section of [planning.md](../agents/planning.md) (statuses, the end-of-work question, the 5 steps on done, when to stop, other pushes still need approval), with two lines in [AGENTS.md](../../AGENTS.md) changed to point to it, and the push line in [current status](current-status.md).
+- Open items decided by the owner (2026-12-09, answers chosen in a Chinese multiple-choice question):
+  - Remote branch: "删除" (delete). Ran `git push origin --delete claude/sharp-lamport-fe328e`; GitHub confirmed `[deleted]`.
+  - clarify-intent template: "改 skill" (edit the skill). Edited the user-level skill in `~/.claude/skills/clarify-intent` (not in git): `references/intent-doc.md` now keeps change history and confirmation words out of the intent doc and in the task's progress record, with a fallback for repos without such records; `SKILL.md` Outputs, step 9 and Done when match; `MAINTAINING.md` Provenance records the change.
+  - R-08: "挪到 Q-11" (move to Q-11). R-08 now reads "mark a place as 'visited' by swiping the card in one fixed direction" (acceptance unchanged); the hint went into Q-11 with the owner's earlier answer. Written after the owner said "Approved, write it"; R-08 is back to proposed.
 - Before the task, with the owner's approval ("旧的 worktree 还有 branch 都删除", delete the old worktree and branch): removed the leftover worktree `.claude/worktrees/sharp-lamport-fe328e` and local branch `claude/sharp-lamport-fe328e`. Both were clean and their commits already had equivalents on `main` (`git cherry` showed all `-`; the IDs differed only because of the 2026-12-08 history rewrite).
 
 ## Problems met
@@ -26,22 +32,19 @@
   - How it was solved: merged with a merge commit and kept both rows in the task register. The WD-16 worktree was not touched.
   - Ask the instructor: no
 - Problem: I marked WD-15 "done" in the task register, this record and current status on my own judgment, treating "Approved, write it", "确认 R-12" and "Merge into main" as sign-off. None of them said the task was done, and items in Still open were undecided. The owner objected: "我没有同意，你把它自动标记为完成了？"
-  - Status: solved for WD-15; rule not yet written down
+  - Status: solved; rule written into planning.md, Task lifecycle
   - How it was solved: set WD-15 back to "in progress" in all three places after the owner said "把它改回进行中". Cause: planning.md says "update a row's status by hand when the task ends" and AGENTS.md says "commit locally when a task is done", but neither says who decides that a task has ended, so I filled the gap myself.
   - Ask the instructor: no
 
 ## Evidence / checks
 
-- Owner's words: "Approved, write it" (write the draft); "确认 R-12" (confirm R-12, 2026-12-09), after which the intent header was set back to all confirmed in a second commit.
+- Owner's words: "Approved, write it" (write the draft); "确认 R-12" (confirm R-12, 2026-12-09), after which the intent header was set back to all confirmed in a second commit; "确认 R-08" (confirm R-08, 2026-12-09), after the R-08 hint moved to Q-11.
 - The written file is byte-identical to the reviewed draft (copied from the scratchpad).
 - `python3 scripts/verify_ai_document_authority.py`: passed (80 references in 10 files).
 
 ## Still open
 
-- R-08's acceptance includes a UI detail ("a 'mark as visited' hint appears on the image") that Q-11 already covers; the owner has not decided whether to move it.
-- The clarify-intent skill's template (`references/intent-doc.md`, sections 11 and 12) still asks for a change log and confirmation record in the intent doc; either add a repo rule in `docs/agents/document-governance.md` that overrides it, or change the user-level skill. Not decided.
-- The remote branch `origin/claude/sharp-lamport-fe328e` still exists; deleting it is a push and needs the owner's approval.
-- WD-15 is not pushed.
+- WD-16 is reworking AGENTS.md in its own worktree at the same time; its merge will likely conflict with the two AGENTS.md lines changed here.
 
 ## Next step
 

@@ -15,7 +15,24 @@ How a task runs: its ID, branch, commits, progress record and the current-status
 - Run it from the main checkout while on branch `main`; it refuses to run on any other branch, so every session sees the claim.
 - What it does: appends a row to `docs/plans/task-index.md` (ID, title, branch, date, status `in progress`), commits only that file on `main` with message `WD-NN: Claim task ID (<slug>)`, then creates and switches to `<prefix>/wd-NN-<slug>`.
 - `--prefix` defaults to `claude`. Slugs are lowercase words joined by hyphens.
-- The index is the only source of task numbers. Update a row's status by hand when the task ends; never edit its ID or branch.
+- The index is the only source of task numbers. A row's status changes only as Task lifecycle below says; never edit its ID or branch.
+
+## Task lifecycle
+
+A task is done only when the owner says so; saying so also approves merging it into `main` and pushing `main`.
+(source: owner decision, 2026-12-09, WD-15)
+
+- Statuses: `in progress` and `done`. Approving a draft, confirming R items, approving a merge or a commit is not sign-off.
+- When the requested work is finished: commit locally, then ask the owner one question with two answers: keep changing, or the task is done. Do not mark it done, merge it or push it before the answer.
+- On "done" (for example "完成", "WD-NN 完成", "done"), in order:
+  1. Set the status to `done` in the task index, the progress record (add an "Owner sign-off" line quoting the owner's words) and current status; commit.
+  2. If `origin/main` has commits `main` lacks, merge it into `main`. Then merge the task branch into `main`, as a merge commit when it cannot fast-forward.
+  3. Run the checks in [validation.md](validation.md) on `main`.
+  4. Push `main` to `origin`. Push nothing else: not the task branch, never `refs/backup/*` or `refs/original/*`.
+  5. Tell the owner it was pushed: the commit range, and any commits from other tasks that went with it.
+- Stop and ask instead of going on when a merge conflicts outside the task index and current status, a check fails, or the push is rejected.
+- Do not commit after the push only to record it; the remote is the evidence.
+- Every other push (a task branch, deleting a remote branch, force push) still needs the owner's explicit approval each time.
 
 ## Branches
 
