@@ -12,7 +12,7 @@ How an agent drafts, revises and renders the owner's weekly report (周报) to t
 
 - Draft: a Claude Doc (claude.ai docs connector), private to the owner, titled `Wandice 周报 · <start> 至 <end>`. The owner edits it in the browser; a Markdown file cannot be edited there, so no `.md` is written while the report is a draft.
   (source: owner decision, 2026-12-08, WD-05)
-- While a draft is open, its link is recorded in `docs/progress/current-status.md` (做到哪了), so a new session can find it.
+- While a draft is open, its link is recorded in `docs/progress/current-status.md` (等你处理的), so a new session can find it.
 - Final source: `YYYY-MM-DD-weekly-report.md` in `docs/research/weekly-report/`, written from the doc at 定稿, where the date is the last day the report covers. Owner-facing, Simplified Chinese. The earlier report lives in the same folder.
 - Final PDF: `YYYY-MM-DD-weekly-report.pdf`, rendered from the source by `python3 scripts/weekly_report_pdf.py <source.md>`. Never hand-edit the PDF; change the source and render again.
 
