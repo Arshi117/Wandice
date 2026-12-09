@@ -1,7 +1,8 @@
 # WD-16 · Layered agent docs
 
 - Date: 2026-12-09
-- Status: in progress; the owner has not signed it off as done. All approved work is committed on `claude/wd-16-agent-docs-layering` (worktree `A:\Frank\AI\Wandice-wd16`); not merged, not pushed.
+- Status: done.
+- Owner sign-off: "WD-16 完成" (2026-12-09). Merged into `main` and `main` pushed.
 
 ## What was done
 
@@ -51,4 +52,4 @@
 
 ## Next step
 
-The owner decides whether to keep changing (items 1 and 4) or whether WD-16 is done.
+The owner decides on items 1 and 4 (new tasks if approved) and whether to remove the WD-16 worktree `A:\Frank\AI\Wandice-wd16`.

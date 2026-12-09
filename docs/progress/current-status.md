@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-09 (WD-16 agent docs layered, in-repo task worktrees; in progress)
+Updated: 2026-12-09 (WD-16 done: agent docs layered, one worktree per task)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -13,7 +13,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- WD-16 is in progress in the worktree `A:\Frank\AI\Wandice-wd16`: whether the task is done, and items 1 (rename planning.md) and 4 (decision log as its own file), not approved ([record](2026-12-09-wd16-agent-docs-layering.md)).
+- From WD-16: proposals 1 (rename planning.md) and 4 (decision log as its own file) await your decision, and removing the old worktree `A:\Frank\AI\Wandice-wd16` needs your approval ([record](2026-12-09-wd16-agent-docs-layering.md)).
 - This week's weekly report draft awaits your edits: [online draft](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L).
 
 ## Next steps
