@@ -6,7 +6,7 @@ Where things are: navigation for continuing existing work and finding domain con
 
 - `AGENTS.md`, `CLAUDE.md`: agent rules.
 - `DESIGN.md`: visual and interaction rules.
-- `docs/agents/`: agent reference docs (profile, planning, validation, device workflow and the other linked references).
+- `docs/agents/`: agent reference docs (profile, planning, validation and the other linked references).
 - `docs/intent/`, `docs/product/`, `docs/architecture/`, `docs/design/`: what to build, how it looks, how it is built.
 - `docs/plans/task-index.md`: task register.
 - `docs/progress/`: one record per task, plus `current-status.md`.
