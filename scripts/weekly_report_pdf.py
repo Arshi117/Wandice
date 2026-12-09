@@ -47,7 +47,7 @@ a { color: #9a3412; text-decoration: none; }
 table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 10pt; }
 th, td { border: 1px solid #e5d5c5; padding: 4pt 6pt; text-align: left; vertical-align: top; }
 th { background: #fff1e6; }
-img { max-width: 100%; }
+img { max-width: 100%; max-height: 160mm; display: block; margin: 6pt auto; }
 blockquote { margin: 6pt 0; padding: 4pt 10pt; border-left: 3px solid #f2b98c;
              background: #fff7f0; color: #5b4a3a; }
 hr { border: 0; border-top: 1px dashed #e5d5c5; margin: 12pt 0; }

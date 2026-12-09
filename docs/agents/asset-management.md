@@ -15,6 +15,10 @@ Registry and rules for images, icons, symbols, colors, sounds, video, models, da
 | `docs/reports/weekly/2026-12-06-weekly-report.md` | weekly report text | source | |
 | `docs/reports/weekly/2026-12-06-weekly-report.html` | weekly report page | unknown | self-contained HTML, no external resources |
 | `docs/reports/weekly/2026-12-06-weekly-report.png` | weekly report image | unknown | 1.0 MB |
+| `docs/reports/weekly/2026-12-09-weekly-report.md` | weekly report text | source | written from the Claude Doc draft at 定稿 |
+| `docs/reports/weekly/2026-12-09-weekly-report.pdf` | weekly report PDF | derived from the `.md` above | 0.6 MB; regenerate with `python3 scripts/weekly_report_pdf.py <md>` |
+| `docs/reports/weekly/2026-12-09-repo-structure.png` | weekly report figure (repo structure) | derived from the draft doc's diagram widget | 0.3 MB, 1344x1916; screenshot of the widget, no separate source file |
+| `docs/reports/weekly/2026-12-09-claim-flow.png` | weekly report figure (task-ID claim flow) | derived from an HTML/SVG kept outside the repo | 0.2 MB, 1520x1940; rendered with headless Edge at scale 2 |
 
 (source: repo tree and file sizes, 2026-12-07; promo and weekly reports moved out of the research folder in WD-16, 2026-12-09)
 

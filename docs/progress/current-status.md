@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-09 (WD-17 done: stale waiting items cleared)
+Updated: 2026-12-09 (weekly report 2026-12-06 to 12-09 finalised)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -14,11 +14,10 @@ This records only the present, not history: at the end of a task, rewrite the af
 ## Waiting on you
 
 - From WD-16: proposal 4 (decision log as its own file) awaits your decision ([record](2026-12-09-wd16-agent-docs-layering.md)).
-- This week's weekly report draft awaits your edits: [online draft](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L).
 
 ## Next steps
 
-1. Before Friday: finish this week's weekly report; after you say "定稿" (finalise), render the PDF for the instructor.
+1. Submit this week's [weekly report PDF](../reports/weekly/2026-12-09-weekly-report.pdf) to the instructor (you send it; agents do not).
 2. Step 3, the product doc (first real use of clarify-intent): decide Q-10…Q-15, Q-18, Q-19, Q-23, Q-24; or take the architecture step first (Q-16, Q-17, Q-20, Q-22; paid APIs need your separate approval).
 3. Run user interviews and manual draws with the WD-02 [interview questions](../research/2026-12-07-interview-attitude-questions.md); results may change R items (especially H2, "one at a time").
 
