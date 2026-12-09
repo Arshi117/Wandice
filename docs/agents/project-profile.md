@@ -1,10 +1,10 @@
 # Project profile
 
-verified: 2026-12-09 (WD-14) · owner rules: AGENTS.md
+verified: 2026-12-09 (WD-15) · owner rules: AGENTS.md
 
 ## Identity
 - Wandice (wander + dice, read "WAN-dice"): a mobile app; roll a dice, get one random nearby place as a photo card, swipe for the next (source: docs/research/2026-12-05-market-research.md D-01, D-05)
-- Requirements: R-01…R-22, confirmed 2026-12-08; product facts live there, not here (source: docs/intent/2026-12-08-intent-v2.md section 9)
+- Requirements: R-01…R-22, confirmed 2026-12-08 (R-12 reconfirmed 2026-12-09, WD-15); product facts live there, not here (source: docs/intent/2026-12-08-intent-v2.md header)
 
 ## Stack
 - None chosen: no app code, package manifest or build files; platform, stack and services are decided in the architecture step and recorded in `docs/architecture/` (source: repo tree 2026-12-09; AGENTS.md)
@@ -35,7 +35,7 @@ verified: 2026-12-09 (WD-14) · owner rules: AGENTS.md
 
 ## Unknowns
 - platform (Q-16), place data and photo source and cost (Q-17), translation (Q-20), accounts and cloud storage (Q-22): for the architecture step (source: intent v2 section 7)
-- interaction details Q-10…Q-15, Q-18, Q-19, Q-23: for the product doc (source: intent v2 section 7)
+- interaction details Q-10…Q-15, Q-18, Q-19, Q-23, Q-24: for the product doc (source: intent v2 section 7)
 - whether Google works abroad on a Chinese SIM (source: research Appendix D)
 - Wandice trademark: a trademark agent search is needed before filing (source: intent v2 section 6)
 - user validation (interviews, manual draws) has not run; H2 "one at a time" has no evidence (source: research Appendix B, C)
