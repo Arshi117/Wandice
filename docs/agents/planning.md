@@ -15,6 +15,7 @@ How task IDs and branches work. AGENTS.md links here from the task-ID rule.
 - One branch per task, named by the claim command.
 - Merge `origin/main` into an in-flight branch to pick up new work; do not rebase it.
 - Several sessions may share this folder, and switching branches changes the files every one of them sees. Before switching (including for `claim`), check `git status` and whether another session is working here; if one is, ask the owner or use a separate worktree.
+- Claiming from a separate worktree (WD-16): when the main checkout is on another task's branch, `git worktree add ../Wandice-wdNN main` (outside this repo folder), then run `claim` inside it; the script finds the repo from the worktree, commits on `main` and switches only that worktree to the new branch.
 
 ## Current status
 

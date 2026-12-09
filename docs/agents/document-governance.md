@@ -15,8 +15,9 @@ Document types, locations, metadata, lifecycle, and one owner per rule. AGENTS.m
 | Task plans and the task register | `docs/plans/`; register is `docs/plans/task-index.md` | fixed register |
 | Evidence | `docs/evidence/` | not set yet |
 | Progress records and current status | `docs/progress/` | `YYYY-MM-DD-wdNN-<short-name>.md`; `current-status.md` |
-| Research | `docs/research/` | `YYYY-MM-DD-<name>.md` |
-| Weekly reports to the instructor | `docs/research/weekly-report/` | `YYYY-MM-DD-weekly-report.md` (last day covered) plus its rendered `.pdf`; process in [weekly-report.md](weekly-report.md) |
+| Research (market and user research only) | `docs/research/` | `YYYY-MM-DD-<name>.md` |
+| Weekly reports to the instructor | `docs/reports/weekly/` | `YYYY-MM-DD-weekly-report.md` (last day covered) plus its rendered `.pdf`; process in [weekly-report.md](weekly-report.md) |
+| Visual assets not owned by another type (promo pages and their renders) | `docs/assets/<kind>/` | kebab-case; every file registered in [asset-management.md](asset-management.md) |
 
 This table is the one owner of where each kind of document goes. Folder README.md files give one line each for readers browsing the repo; keep them in step with this table.
 (source: owner decision, 2026-12-09, WD-14: project-map.md removed as a duplicate)
