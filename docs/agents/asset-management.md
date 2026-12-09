@@ -18,6 +18,7 @@ Registry and rules for images, icons, symbols, colors, sounds, video, models, da
 | `docs/reports/weekly/2026-12-09-weekly-report.md` | weekly report text | source | written from the Claude Doc draft at 定稿 |
 | `docs/reports/weekly/2026-12-09-weekly-report.pdf` | weekly report PDF | derived from the `.md` above | 0.6 MB; regenerate with `python3 scripts/weekly_report_pdf.py <md>` |
 | `docs/reports/weekly/2026-12-09-weekly-report.png` | weekly report image (one long page) | derived from the `.md` above | 1.3 MB, 1680x6480; the PDF script's HTML at 760 px wide, screenshotted with headless Edge at scale 2 and trimmed (no script in the repo) |
+| `docs/reports/weekly/2026-12-09-weekly-report-p1.png` … `-p3.png` | weekly report images, one per PDF page | derived from the `.md` above | about 0.33 MB each, 1588x2246 (A4 at scale 2); the PDF script's HTML split at the same headings as the PDF's page breaks, screenshotted with headless Edge (no script in the repo) |
 | `docs/reports/weekly/2026-12-09-repo-structure.png` | weekly report figure (repo structure) | derived from the draft doc's diagram widget | 0.3 MB, 1344x1916; screenshot of the widget, no separate source file |
 | `docs/reports/weekly/2026-12-09-claim-flow.png` | weekly report figure (task-ID claim flow) | derived from an HTML/SVG kept outside the repo | 0.2 MB, 1520x1940; rendered with headless Edge at scale 2 |
 
