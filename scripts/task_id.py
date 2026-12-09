@@ -20,7 +20,7 @@ INDEX_REL = "docs/plans/task-index.md"
 ROW_ID = re.compile(r"^\|\s*WD-(\d{2,})\s*\|")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 PREFIX = re.compile(r"^[A-Za-z0-9._-]+$")
-NEW_STATUS = "进行中"
+NEW_STATUS = "in progress"
 
 
 def git(*args, cwd=None):
