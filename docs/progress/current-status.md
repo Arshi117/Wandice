@@ -8,12 +8,12 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 - Research ✓ → intent doc ✓ ([v2](../intent/2026-12-08-intent-v2.md), R-01…R-22 confirmed) → **product doc or architecture step (next)**.
 - No code yet and no tech stack chosen; user validation (interviews, manual draws) not done.
-- The repo is the public GitHub repo [Arshi117/Wandice](https://github.com/Arshi117/Wandice); every push needs the owner's approval.
+- The repo is the public GitHub repo [Arshi117/Wandice](https://github.com/Arshi117/Wandice); `main` is pushed when you declare a task done; any other push needs your approval.
 - Requirements are clarified with the user-level skill clarify-intent (WD-09). Active plan: none.
 
 ## Waiting on you
 
-- WD-15 is in progress, waiting on you: R-08's UI hint, the clarify-intent template, the remote branch `claude/sharp-lamport-fe328e`, and whether the task is done ([record](2026-12-09-wd15-intent-slim.md)).
+- WD-15 is in progress, waiting on you: R-08's UI hint, the clarify-intent template, the remote branch `claude/sharp-lamport-fe328e`, and whether the task is done ([record](2026-12-09-wd15-intent-slim.md)); branch not merged into `main`.
 - This week's weekly report draft awaits your edits: [online draft](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L).
 
 ## Next steps
