@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Render a weekly report Markdown file to PDF with a headless Chromium browser.
+"""Render a weekly report Markdown file to PNG pages with a headless Chromium browser.
 
-Usage: python3 scripts/weekly_report_pdf.py <report.md> [--out <report.pdf>] [--browser <path>] [--png]
+Usage: python3 scripts/weekly_report_pdf.py <report.md> [--browser <path>] [--pdf [--out <report.pdf>]]
 
-With --png it also writes A4-shaped PNG pages next to the PDF
-(<stem>-p1.png, <stem>-p2.png, ...): the same layout, split into pages
-in the browser so no single image gets too long to read.
+Writes A4-shaped PNG pages next to the source (<stem>-p1.png, <stem>-p2.png, ...),
+split into pages in the browser so no single image gets too long to read.
+With --pdf it also writes a PDF with the same styles (kept for older reports).
 
 Supports the Markdown the weekly report uses: headings, paragraphs, bold,
 inline code, links, images, nested bullet and numbered lists, tables and
@@ -279,9 +279,9 @@ def render_png_pages(browser: str, src: Path, title: str, body: str, out: Path) 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("source", type=Path)
-    ap.add_argument("--out", type=Path)
+    ap.add_argument("--out", type=Path, help="PDF path (with --pdf); PNG pages are named after it")
     ap.add_argument("--browser")
-    ap.add_argument("--png", action="store_true", help="also write A4-shaped PNG pages next to the PDF")
+    ap.add_argument("--pdf", action="store_true", help="also write a PDF next to the PNG pages")
     args = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # paths may hold Chinese on a cp1252 console
@@ -294,13 +294,21 @@ def main() -> int:
     title = title_match.group(1).strip() if title_match else src.stem
 
     body = markdown_to_html(src.read_text(encoding="utf-8"))
+    browser = find_browser(args.browser)
+    for png in render_png_pages(browser, src, title, body, out):
+        print(f"wrote {png} ({png.stat().st_size} bytes)")
+    if args.pdf:
+        render_pdf(browser, src, title, body, out)
+    return 0
+
+
+def render_pdf(browser: str, src: Path, title: str, body: str, out: Path) -> None:
     page = (
         '<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="utf-8">'
         f"<title>{html.escape(title)}</title><style>{CSS}</style></head>"
         f"<body>\n{body}\n</body></html>\n"
     )
 
-    browser = find_browser(args.browser)
     with tempfile.TemporaryDirectory(prefix="weekly-report-") as tmp:
         # The page sits next to the source so relative image paths resolve.
         html_path = src.with_name(f".{src.stem}.render.html")
@@ -321,10 +329,6 @@ def main() -> int:
     if not out.is_file() or out.stat().st_size == 0:
         sys.exit(f"PDF was not written: {out}")
     print(f"wrote {out} ({out.stat().st_size} bytes)")
-    if args.png:
-        for png in render_png_pages(browser, src, title, body, out):
-            print(f"wrote {png} ({png.stat().st_size} bytes)")
-    return 0
 
 
 if __name__ == "__main__":

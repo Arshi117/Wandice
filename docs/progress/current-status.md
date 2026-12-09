@@ -18,7 +18,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Next steps
 
-1. Submit this week's [weekly report PDF](../reports/weekly/2026-12-09-weekly-report.pdf) or its PNG pages to the instructor (you send it; agents do not).
+1. Submit this week's weekly report PNG pages ([page 1](../reports/weekly/2026-12-09-weekly-report-p1.png), p2, p3) to the instructor (you send it; agents do not).
 2. Step 3, the product doc (first real use of clarify-intent): decide Q-10…Q-15, Q-18, Q-19, Q-23, Q-24; or take the architecture step first (Q-16, Q-17, Q-20, Q-22; paid APIs need your separate approval).
 3. Run user interviews and manual draws with the WD-02 [interview questions](../research/2026-12-07-interview-attitude-questions.md); results may change R items (especially H2, "one at a time").
 
