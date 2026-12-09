@@ -1,7 +1,7 @@
 # WD-14 · All docs in English; drop project-map
 
 - Date: 2026-12-09
-- Status: done; merged into `main` locally (fast-forward, with WD-13) on the owner's request "合并进 main" (merge into main); not pushed
+- Status: done; merged into `main` locally (fast-forward, with WD-13) on the owner's request "合并进 main" (merge into main); pushed to `origin/main` on the owner's request "推送 main" (push main)
 
 ## What was done
 
@@ -37,8 +37,8 @@
 ## Still open
 
 - The user-level clarify-intent skill (outside the repo) still mentions Chinese source labels for Chinese docs; it follows repo rules first, so no change was needed.
-- `main` with WD-13 and WD-14 is not pushed.
+- None.
 
 ## Next step
 
-Push once the owner approves; then step 3, the product doc.
+Step 3, the product doc.
