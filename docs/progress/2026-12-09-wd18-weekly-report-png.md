@@ -1,7 +1,8 @@
 # WD-18 · Weekly report PNG pages after finalising
 
 - Date: 2026-12-09
-- Status: in progress
+- Status: done.
+- Owner sign-off: "WD-18 完成" (2026-12-09). Merged into `main` and `main` pushed.
 
 ## What was done
 
@@ -35,4 +36,4 @@
 
 ## Next step
 
-The owner checks the rule and says whether to keep changing or that WD-18 is done.
+The owner decides whether to delete this week's PDF and whether to rename the script; remove the WD-18 worktree only with the owner's approval.
