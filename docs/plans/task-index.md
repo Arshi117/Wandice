@@ -21,4 +21,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-14 | All docs in English; drop project-map | `claude/wd-14-english-docs` | 2026-12-09 | done |
 | WD-15 | Slim intent v2: process info out, R-12 detail to product doc | `claude/wd-15-intent-slim` | 2026-12-09 | done |
 | WD-16 | Layered agent docs: slim AGENTS.md, one owner per rule | `claude/wd-16-agent-docs-layering` | 2026-12-09 | done |
-| WD-17 | Clear stale items from current status | `claude/wd-17-clear-stale-status` | 2026-12-09 | in progress |
+| WD-17 | Clear stale items from current status | `claude/wd-17-clear-stale-status` | 2026-12-09 | done |

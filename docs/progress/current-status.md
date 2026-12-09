@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-09 (WD-17 in progress: stale waiting items cleared)
+Updated: 2026-12-09 (WD-17 done: stale waiting items cleared)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -13,7 +13,6 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- WD-17 (clear stale items from this file) awaits your sign-off: keep changing, or done ([record](2026-12-09-wd17-clear-stale-status.md)).
 - From WD-16: proposal 4 (decision log as its own file) awaits your decision ([record](2026-12-09-wd16-agent-docs-layering.md)).
 - This week's weekly report draft awaits your edits: [online draft](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L).
 

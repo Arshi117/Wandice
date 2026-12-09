@@ -1,7 +1,8 @@
 # WD-17 · Clear stale items from current status
 
 - Date: 2026-12-09
-- Status: in progress (awaiting owner sign-off).
+- Status: done.
+- Owner sign-off: "WD-17 完成" (2026-12-09). Merged into `main` and `main` pushed.
 
 ## What was done
 
@@ -28,4 +29,4 @@
 
 ## Next step
 
-The owner says whether to keep changing WD-17 or that it is done.
+The owner decides on proposal 4 (decision log as its own file).
