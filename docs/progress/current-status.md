@@ -14,7 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 ## Waiting on you
 
 - From WD-16: proposal 4 (decision log as its own file) awaits your decision ([record](2026-12-09-wd16-agent-docs-layering.md)).
-- From WD-18: whether to delete this week's PDF and rename `weekly_report_pdf.py` ([record](2026-12-09-wd18-weekly-report-png.md)).
+- From WD-18: whether to rename `weekly_report_pdf.py` ([record](2026-12-09-wd18-weekly-report-png.md)).
 
 ## Next steps
 

@@ -31,9 +31,9 @@
 ## Still open
 
 - Page breaks come from the script's own packing; for unusual content they may differ slightly from where a printed PDF would break.
-- `docs/reports/weekly/2026-12-09-weekly-report.pdf` is still in the repo; deleting it needs the owner's approval.
+- `docs/reports/weekly/2026-12-09-weekly-report.pdf` was deleted after sign-off at the owner's request ("删掉", 2026-12-09); it stays in git history.
 - The script is still named `weekly_report_pdf.py` although it now makes PNGs; renaming it was not asked for.
 
 ## Next step
 
-The owner decides whether to delete this week's PDF and whether to rename the script; remove the WD-18 worktree only with the owner's approval.
+The owner decides whether to rename the script; remove the WD-18 worktree only with the owner's approval.
