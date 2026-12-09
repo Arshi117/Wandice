@@ -14,7 +14,6 @@
 ## 等你处理的
 
 - 本周周报草稿等你修改：[在线草稿](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L)。
-- WD-00…WD-12 都已合并进本地 `main`；`main` 上 WD-11 合并之后的提交（WD-10、WD-12）还没推送到 GitHub，推送要你同意。
 
 ## 下一步
 
