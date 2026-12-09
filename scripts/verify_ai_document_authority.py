@@ -11,6 +11,10 @@ Checks:
    paths resolve from the repo root.
 2. CLAUDE.md contains only the line `@AGENTS.md`.
 3. Every docs/agents/*.md file is referenced from AGENTS.md.
+4. docs/progress/current-status.md stays a short snapshot (rules in
+   docs/agents/planning.md, Current status): its sections appear in order,
+   it has at most 30 non-blank lines, 下一步 has at most 3 items,
+   最近的进度记录 lists at most 5 records, and its relative links exist.
 
 This is static discovery evidence, not a promise of host auto-loading.
 Exit code 0 when all checks pass, 1 otherwise.
@@ -24,6 +28,11 @@ ROOT = Path(__file__).resolve().parent.parent
 AGENTS = ROOT / "AGENTS.md"
 CLAUDE = ROOT / "CLAUDE.md"
 AGENT_DOCS = ROOT / "docs" / "agents"
+STATUS = ROOT / "docs" / "progress" / "current-status.md"
+STATUS_SECTIONS = ["现在在哪一步", "等你处理的", "下一步", "最近的进度记录"]
+STATUS_MAX_LINES = 30
+STATUS_MAX_ITEMS = {"下一步": 3, "最近的进度记录": 5}
+ITEM = re.compile(r"^(?:[-*]|\d+\.)\s")
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 BACKTICK = re.compile(r"`([^`]+)`")
@@ -51,6 +60,41 @@ def references(path):
         yield token, (ROOT / token).resolve()
 
 
+def status_failures():
+    """Check that current-status.md stays a short snapshot, not a log."""
+    rel = STATUS.relative_to(ROOT).as_posix()
+    if not STATUS.is_file():
+        return [f"missing file: {rel}"]
+    lines = read(STATUS).splitlines()
+    failures = []
+
+    non_blank = sum(1 for line in lines if line.strip())
+    if non_blank > STATUS_MAX_LINES:
+        failures.append(f"{rel}: {non_blank} non-blank lines, limit {STATUS_MAX_LINES}")
+
+    headings = [line[3:].strip() for line in lines if line.startswith("## ")]
+    if headings != STATUS_SECTIONS:
+        failures.append(f"{rel}: sections must be {' / '.join(STATUS_SECTIONS)}, found {' / '.join(headings)}")
+
+    counts, section = {}, None
+    for line in lines:
+        if line.startswith("## "):
+            section = line[3:].strip()
+        elif section and ITEM.match(line):
+            counts[section] = counts.get(section, 0) + 1
+    for name, limit in STATUS_MAX_ITEMS.items():
+        if counts.get(name, 0) > limit:
+            failures.append(f"{rel}: {name} has {counts[name]} items, limit {limit}")
+
+    for target in LINK.findall("\n".join(lines)):
+        if re.match(r"^[a-z][a-z0-9+.-]*:", target) or target.startswith("#"):
+            continue
+        target = target.split("#", 1)[0]
+        if target and not (STATUS.parent / target).resolve().exists():
+            failures.append(f"{rel}: broken link {target}")
+    return failures
+
+
 def main():
     failures = []
     checked = 0
@@ -75,6 +119,11 @@ def main():
     for doc in sorted(AGENT_DOCS.glob("*.md")):
         if doc.resolve() not in referenced_from_agents:
             failures.append(f"not referenced from AGENTS.md: {doc.relative_to(ROOT).as_posix()}")
+
+    failures.extend(status_failures())
+
+    # Messages may contain Chinese section names; a cp1252 console cannot print them.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
     for failure in failures:
         print(f"FAIL {failure}")

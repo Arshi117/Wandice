@@ -15,6 +15,16 @@ How task IDs and branches work. AGENTS.md links here from the task-ID rule.
 - One branch per task, named by the claim command.
 - Merge `origin/main` into an in-flight branch to pick up new work; do not rebase it.
 - Several sessions may share this folder, and switching branches changes the files every one of them sees. Before switching (including for `claim`), check `git status` and whether another session is working here; if one is, ask the owner or use a separate worktree.
+
+## Current status
+
+`docs/progress/current-status.md` is a snapshot of now, not a log. History lives in `docs/plans/task-index.md` and the progress records.
+(source: owner decision, 2026-12-09, WD-12)
+
+- Sections, in this order: 现在在哪一步 (stage, key state, active plan), 等你处理的 (only items still open: unmerged branches, drafts, pending confirmations), 下一步 (at most 3), 最近的进度记录 (at most 5, newest first).
+- At the end of a task, rewrite the lines the task affects; never append a line per task. Remove an item once it is done and no longer shapes what comes next: its progress record keeps the details.
+- Limits: at most 30 non-blank lines. `scripts/verify_ai_document_authority.py` enforces the line limit and the counts above.
+
 ## Progress records
 
 Owner-facing, Simplified Chinese. Sections, in this order:
