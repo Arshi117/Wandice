@@ -13,7 +13,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- `main` is 9 commits ahead of GitHub (WD-13, WD-14 merged locally); pushing needs your approval.
+- `main` has unpushed local commits (WD-13, WD-14); pushing needs your approval.
 - This week's weekly report draft awaits your edits: [online draft](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L).
 
 ## Next steps
