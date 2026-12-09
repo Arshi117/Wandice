@@ -13,7 +13,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- WD-13 and WD-14 (6 placeholders and project-map removed; all docs except weekly reports in English) are on branch `claude/wd-14-english-docs`, awaiting your approval to merge.
+- `main` is 9 commits ahead of GitHub (WD-13, WD-14 merged locally); pushing needs your approval.
 - This week's weekly report draft awaits your edits: [online draft](https://claude.ai/artifact/E2E6rz7AFg2XumQnLsEN3L).
 
 ## Next steps
