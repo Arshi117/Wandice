@@ -1,7 +1,7 @@
 # WD-16 · Layered agent docs
 
 - Date: 2026-12-09
-- Status: in progress; the owner has not signed it off as done. All approved work is committed on `claude/wd-16-agent-docs-layering` (worktree `.claude/worktrees/wd-16-agent-docs-layering`, moved there from `A:\Frank\AI\Wandice-wd16`); not merged, not pushed.
+- Status: in progress; the owner has not signed it off as done. All approved work is committed on `claude/wd-16-agent-docs-layering` (worktree `A:\Frank\AI\Wandice-wd16`); not merged, not pushed.
 
 ## What was done
 
@@ -14,7 +14,7 @@
   - check repair, evidence, working on failures, and the template rules about devices and screenshots (under "When app code exists", not deleted) → [validation.md](../agents/validation.md).
 - One owner per rule: [project-profile.md](../agents/project-profile.md) and [weekly-report.md](../agents/weekly-report.md) now link to the owners of language, commit and branch rules instead of repeating them. DESIGN.md keeps only global rules; the place card and per-surface open questions live only in [surface-contracts.md](../design/surface-contracts.md).
 - The document-authority check ([script](../../scripts/verify_ai_document_authority.py), described in validation.md) now also checks DESIGN.md and `docs/design/`, requires agent and design docs to be reachable from AGENTS.md through links instead of linked from it directly, and caps AGENTS.md at 4,500 bytes.
-- One worktree per task (owner: "在 WD-16 里改", after asking whether the sibling-folder worktree was the best engineering fix): [task_id.py](../../scripts/task_id.py) `claim` now creates the task branch in a new worktree at `.claude/worktrees/wd-NN-<slug>` instead of switching the main checkout, which stays on `main`. `.claude/worktrees/` is now in `.gitignore` (it was only in this machine's `.git/info/exclude`). planning.md, Claiming and Branches, describe it and replace the old "check before switching" rule; removing a done task's worktree needs the owner's approval. The WD-16 worktree was moved into `.claude/worktrees/` with `git worktree move`.
+- One worktree per task (owner: "在 WD-16 里改", after asking whether the sibling-folder worktree was the best engineering fix): [task_id.py](../../scripts/task_id.py) `claim` now creates the task branch in a new worktree at `.claude/worktrees/wd-NN-<slug>` instead of switching the main checkout, which stays on `main`. `.claude/worktrees/` is now in `.gitignore` (it was only in this machine's `.git/info/exclude`). planning.md, Claiming and Branches, describe it and replace the old "check before switching" rule; removing a done task's worktree needs the owner's approval. The WD-16 worktree itself stays at `A:\Frank\AI\Wandice-wd16` (see Problems met).
 
 ## Problems met
 
@@ -29,6 +29,11 @@
 - Problem: while WD-16 was open, WD-15 (not yet in `main`) added a "Task lifecycle" rule to AGENTS.md and planning.md, the same files WD-16 restructures.
   - Status: solved
   - How it was solved: WD-16 left that rule to WD-15. After WD-15 was merged into `main`, merging `main` into WD-16 conflicted in AGENTS.md and current status as expected: kept WD-16's slim AGENTS.md with WD-15's push clause added to the sign-off red line, and took both tasks' status lines.
+  - Ask the instructor: no
+
+- Problem: `git worktree move` of the WD-16 worktree into `.claude/worktrees/` failed with "Permission denied".
+  - Status: open
+  - How it was solved: not moved. The folder was in use: this session had it added as a working folder. It stays where it is; when WD-16 is done and pushed, ask the owner before removing it (`git worktree remove`). Tasks claimed from now on get in-repo worktrees and do not need a move.
   - Ask the instructor: no
 
 ## Evidence / checks
