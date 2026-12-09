@@ -25,6 +25,35 @@ This table is the one owner of where each kind of document goes. Folder README.m
 Language follows the owner's global CLAUDE.md (in ~/.claude) (English for docs; weekly reports to the instructor stay in Chinese at the owner's request). This repo sets no other language rule.
 (source: owner decision, 2026-12-09, WD-14)
 
+## Who owns what
+
+- Behavior: `docs/intent/` (confirmed R-items) and `docs/product/`. Visual and interaction rules: `DESIGN.md`. Architecture: accepted records in `docs/architecture/`. Owner decisions D-01…: the Decision log in `docs/research/2026-12-05-market-research.md`. Current state: `docs/progress/current-status.md` and the active plan.
+- Progress records and other dated receipts are evidence within their date, not new authorization.
+- Precedence between the owner, AGENTS.md, the profile and skill defaults is set in AGENTS.md. The profile is data and grants no permission.
+(source: AGENTS.md "Authority and scope", moved here in WD-16)
+
+## When two documents disagree
+
+1. The owner of that kind of fact (list above) wins; fix the other document in the same task, or link to the owner instead of repeating it.
+2. Between two documents of the same kind, the newer confirmed one wins; mark the older one superseded.
+3. If the project profile disagrees with the repo, trust the repo, fix the profile in the same task and mention the drift in the progress record.
+4. If an owner decision (D-xx or a confirmed R-item) would be contradicted, ask the owner first.
+
+## Requirement IDs
+
+Requirement items use stable IDs `R-01`, `R-02`, … Never renumber or reuse an ID; mark a dropped item as dropped instead of deleting it. Confirmation needs the owner's words (AGENTS.md).
+(source: AGENTS.md, moved here in WD-16)
+
+## Maintaining agent docs
+
+- AGENTS.md keeps only red lines (rules any task can break) and routes; every detailed rule has one owner below it, and other files link to that owner instead of repeating the rule. The document-authority check caps AGENTS.md's size ([validation.md](validation.md)).
+- Route in layers: AGENTS.md → a file in `docs/agents/` or DESIGN.md → its detail files. A file needs to be reachable by links, not linked from the root.
+- A route's description says only what the target file holds now; mark planned content as not written yet.
+- When moving a rule, update its callers and the document-authority check together.
+- Recoveries found during a task go into the owning doc, not only a progress record ([planning.md](planning.md), Recoveries).
+- No session notes, build versions or long starting-point lists. Current status, todos and logs go in `docs/progress/`.
+(source: AGENTS.md "Maintaining guidance", moved here in WD-16)
+
 ## Draft review
 
 An owner-facing document is shown to the owner as a draft first and written into `docs/` only after the owner approves it.
@@ -45,4 +74,3 @@ An owner-facing document is shown to the owner as a draft first and written into
 
 - Metadata each document carries (status, date, owner, supersedes).
 - Lifecycle: draft → confirmed → superseded → archived, and how supersession is marked.
-- How to resolve two documents that disagree.

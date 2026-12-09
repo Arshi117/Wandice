@@ -1,6 +1,13 @@
 # Planning
 
-How task IDs and branches work. AGENTS.md links here from the task-ID rule.
+How a task runs: its ID, branch, commits, progress record and the current-status snapshot. AGENTS.md links here for any task work.
+
+## Task IDs and commits
+
+- Task IDs are `WD-NN`, two digits, sequential. WD-00 is market research, WD-01 is project init. Never infer the next number from branches or the index; claim it (below) before first use.
+- Commit locally at each checkpoint, message `WD-NN: <summary>`.
+- Weekly reports are not tasks: no ID, no progress record ([weekly-report.md](weekly-report.md)).
+(source: AGENTS.md, moved here in WD-16)
 
 ## Claiming a task ID
 
@@ -28,7 +35,7 @@ How task IDs and branches work. AGENTS.md links here from the task-ID rule.
 
 ## Progress records
 
-Owner-facing. Sections, in this order:
+Every task ends with a progress record `docs/progress/YYYY-MM-DD-wdNN-<short-name>.md` (completion date, kebab-case name). Owner-facing. Sections, in this order:
 
 - What was done — what was done, with links.
 - Problems met — every problem met during the task, even ones solved on the spot. One block each:

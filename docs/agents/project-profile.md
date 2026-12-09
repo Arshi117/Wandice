@@ -17,9 +17,7 @@ verified: 2026-12-09 (WD-15) · owner rules: AGENTS.md
 - build and test: none until app code exists (source: repo tree 2026-12-09)
 
 ## Conventions
-- language: follows the owner's global CLAUDE.md; weekly reports stay Chinese (source: owner decision 2026-12-09, WD-14)
-- commits: `WD-NN: <summary>`; weekly reports `Weekly: YYYY-MM-DD report` (source: AGENTS.md, docs/agents/weekly-report.md)
-- branches: one per task, `claude/wd-NN-<slug>`, named by the claim script; base branch `main` (source: scripts/task_id.py)
+- language, commits, branches: owned by [document-governance.md](document-governance.md) (language) and [planning.md](planning.md) (commits, branches); base branch `main`
 - commit identity: Arshi117 with the GitHub noreply email; history was rewritten on 2026-12-08, so commit IDs older than that no longer match old notes (source: WD-11)
 
 ## Delivery

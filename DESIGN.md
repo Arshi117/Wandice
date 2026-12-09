@@ -12,18 +12,13 @@ This file owns the visual and interaction rules: what the UI looks like, how it 
 
 ## Settled
 
-- The result is shown as a card, one at a time. (source: D-01)
-- The card uses a photo of the place as background, with an introduction, distance and rating. (source: D-01)
-- No buttons on the card; swiping the card moves to the next random place. (source: D-01)
+- The result is shown as a card, one at a time; the card itself is specified in surface-contracts.md, Place card. (source: D-01)
 - The v1 UI is Chinese only. (source: D-03)
 
 ## Open
 
-- The card has no buttons, so which gesture or method marks a place "visited". (source: D-02, open)
-- Whether the "don't roll places I've visited" toggle defaults on or off. (source: D-02, open; decided in the product doc)
-- The dice-roll action and animation.
-- Where the start point and category are set.
 - Colors, type, icons, motion.
+- Per-surface open questions (marking "visited", the dice roll, start point and category, the visited toggle) are listed under each surface in surface-contracts.md.
 
 ### Open: needs the platform choice first (Q-16)
 

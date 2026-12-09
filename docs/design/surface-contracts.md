@@ -11,4 +11,4 @@ One section per surface: what it looks like, which states it has, which gestures
 
 ## Other surfaces
 
-Open: rolling the dice, choosing the start point, choosing the category, the "don't roll places I've visited" toggle. (source: D-01, D-02)
+Open: the dice-roll action and animation, where the start point and category are chosen, the "don't roll places I've visited" toggle (whether it defaults on or off is decided in the product doc). (source: D-01, D-02)
