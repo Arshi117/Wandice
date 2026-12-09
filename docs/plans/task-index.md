@@ -17,4 +17,3 @@
 | WD-10 | R-10 退回提议中并再确认 | `claude/wd-10-r10-reconfirm` | 2026-12-08 | 完成 |
 | WD-11 | 发布到 GitHub 公开仓库 | `claude/wd-11-github-remote` | 2026-12-08 | 完成 |
 | WD-12 | 当前状态改成短快照 | `claude/wd-12-current-status-snapshot` | 2026-12-09 | 完成 |
-| WD-13 | Slim AGENTS.md and agent docs | `claude/wd-13-slim-agents-md` | 2026-12-09 | 进行中 |
