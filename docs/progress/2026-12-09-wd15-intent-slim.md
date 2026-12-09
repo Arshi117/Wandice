@@ -37,13 +37,12 @@
 
 ## Evidence / checks
 
-- Owner's words: "Approved, write it" (write the draft); "确认 R-12" (confirm R-12, 2026-12-09), after which the intent header was set back to all confirmed in a second commit.
+- Owner's words: "Approved, write it" (write the draft); "确认 R-12" (confirm R-12, 2026-12-09), after which the intent header was set back to all confirmed in a second commit; "确认 R-08" (confirm R-08, 2026-12-09), after the R-08 hint moved to Q-11.
 - The written file is byte-identical to the reviewed draft (copied from the scratchpad).
 - `python3 scripts/verify_ai_document_authority.py`: passed (80 references in 10 files).
 
 ## Still open
 
-- R-08 is proposed and needs "确认 R-08" (confirm R-08).
 - WD-15 is not pushed. WD-16 is reworking AGENTS.md in its own worktree at the same time; its merge will likely conflict with the two AGENTS.md lines changed here.
 
 ## Next step
