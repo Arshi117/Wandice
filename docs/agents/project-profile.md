@@ -4,7 +4,7 @@ verified: 2026-12-09 (WD-15) · owner rules: AGENTS.md
 
 ## Identity
 - Wandice (wander + dice, read "WAN-dice"): a mobile app; roll a dice, get one random nearby place as a photo card, swipe for the next (source: docs/research/2026-12-05-market-research.md D-01, D-05)
-- Requirements: R-01…R-22, confirmed 2026-12-08 (R-12 reconfirmed 2026-12-09, WD-15); product facts live there, not here (source: docs/intent/2026-12-08-intent-v2.md header)
+- Requirements: R-01…R-22, confirmed 2026-12-08 (R-12 reconfirmed 2026-12-09; R-08 reworded in WD-15 and awaiting reconfirmation); product facts live there, not here (source: docs/intent/2026-12-08-intent-v2.md header)
 
 ## Stack
 - None chosen: no app code, package manifest or build files; platform, stack and services are decided in the architecture step and recorded in `docs/architecture/` (source: repo tree 2026-12-09; AGENTS.md)

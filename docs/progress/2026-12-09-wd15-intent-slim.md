@@ -17,7 +17,7 @@
 - Open items decided by the owner (2026-12-09, answers chosen in a Chinese multiple-choice question):
   - Remote branch: "删除" (delete). Ran `git push origin --delete claude/sharp-lamport-fe328e`; GitHub confirmed `[deleted]`.
   - clarify-intent template: "改 skill" (edit the skill). Edited the user-level skill in `~/.claude/skills/clarify-intent` (not in git): `references/intent-doc.md` now keeps change history and confirmation words out of the intent doc and in the task's progress record, with a fallback for repos without such records; `SKILL.md` Outputs, step 9 and Done when match; `MAINTAINING.md` Provenance records the change.
-  - R-08: "挪到 Q-11" (move to Q-11). Draft in the session scratchpad awaits the owner's approval; R-08 will go back to proposed.
+  - R-08: "挪到 Q-11" (move to Q-11). R-08 now reads "mark a place as 'visited' by swiping the card in one fixed direction" (acceptance unchanged); the hint went into Q-11 with the owner's earlier answer. Written after the owner said "Approved, write it"; R-08 is back to proposed.
 - Before the task, with the owner's approval ("旧的 worktree 还有 branch 都删除", delete the old worktree and branch): removed the leftover worktree `.claude/worktrees/sharp-lamport-fe328e` and local branch `claude/sharp-lamport-fe328e`. Both were clean and their commits already had equivalents on `main` (`git cherry` showed all `-`; the IDs differed only because of the 2026-12-08 history rewrite).
 
 ## Problems met
@@ -43,7 +43,7 @@
 
 ## Still open
 
-- R-08 draft (hint moved to Q-11) awaits the owner's approval to write, then "确认 R-08" (confirm R-08). Not yet written into `docs/`.
+- R-08 is proposed and needs "确认 R-08" (confirm R-08).
 - WD-15 is not pushed. WD-16 is reworking AGENTS.md in its own worktree at the same time; its merge will likely conflict with the two AGENTS.md lines changed here.
 
 ## Next step
