@@ -2,7 +2,7 @@
 
 One section per surface: what it looks like, which states it has, which gestures it supports. The overall rules are in the root `DESIGN.md`; what each surface does is in the [product doc](../product/2026-12-10-product-v1.md) (P-xx). When changing, touch only the relevant section.
 
-- Status: **draft**. Every state below has a low-fidelity artboard in the [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) (WD-21), shaped by the owner's canvas comments. The P-items it cites were confirmed on 2026-12-10 (WD-21); the WD-22 changes (visited mark moved to a later version) were confirmed on 2026-12-10.
+- Status: **draft**. Every state below has a low-fidelity artboard in the [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) (WD-21), shaped by the owner's canvas comments. The P-items it cites were confirmed on 2026-12-10 (WD-21); the WD-22 changes (visited mark moved to a later version) were confirmed on 2026-12-10; the colour-style choice in "显示" (P-21, R-24) is proposed.
 
 ## Card page
 
@@ -32,10 +32,10 @@ One section per surface: what it looks like, which states it has, which gestures
 
 ## Me page
 
-- Settled: a close icon returns to the cards. Rows: login (no subtitle), "喜欢" with a count, and "语言和地名". (source: P-11, P-15, P-18, P-21)
+- Settled: a close icon returns to the cards. Rows: login (no subtitle), "喜欢" with a count, and "显示" showing the language and colour style. (source: P-11, P-15, P-18, P-21)
 - Liked (喜欢): folders as full-width banners; city folders are made automatically, users can add their own with a "+" icon. A banner's picture is the cover the user set, or else the place ranked first in the folder; its name sits on the picture in small, soft text with no icon. (source: P-18)
 - Inside a folder: rows of places, newest first until reordered; tap opens the card; swipe left shows a grey "删除"; press and drag reorders; press and release opens a menu: "设为封面", "移到…", "也放进…". A place can sit in several folders and always stays in its city folder. (source: P-19, Q-35, Q-36)
-- Language and names (语言和地名): a preview at the top; "我的语言" lists only 简体中文 in v1, other languages are added when built; "地名怎么显示": both (default), only the Chinese name, or only the original. (source: P-21, R-18)
+- Display (显示, called 语言和地名 until WD-22): at the top, a real place card drawn in the chosen colour style and name setting, so a change shows at once; then 配色, 地名怎么显示 and 我的语言; "我的语言" lists only 简体中文 in v1, other languages are added when built; "地名怎么显示": both (default), only the Chinese name, or only the original; "配色": two tiles, 地中海 (default, selected with a check and an ink border) and 复古海报, each with a small card thumbnail in its own style; a tap switches the whole app and the preview card at once. (source: P-21, R-18, R-24; colour styles in [themes.md](themes.md))
 
 ## Later version (not in v1)
 
