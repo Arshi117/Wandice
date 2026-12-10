@@ -14,6 +14,7 @@ This file owns the visual and interaction rules: what the UI looks like, how it 
 
 - The result is shown as a card, one at a time; the card itself is specified in surface-contracts.md, Place card. (source: D-01)
 - The v1 UI is Chinese only. (source: D-03)
+- Design tool: Figma, used through the Figma MCP connector. Low-fidelity wireframes start once the product doc settles screens and gestures; high-fidelity mockups wait for the platform choice (Q-16). Where Figma files are listed and how exports are registered is still open (below). (source: owner decision, 2026-12-10, WD-20)
 
 ## Open
 
@@ -24,6 +25,6 @@ This file owns the visual and interaction rules: what the UI looks like, how it 
 
 - Feedback: the hardware capability map per target platform (vibration patterns, sound, motion); the feedback vocabulary (which event gets which feedback: roll, card reveal, swipe, mark as visited); when feedback is off (silent mode, accessibility settings).
 - Design research: the steps for new sensory direction (question → references → options with evidence → owner decision → this file updated), where research notes are kept, and which design skill is used (one invocation per question, not a whole-catalog sweep).
-- Design tools: the tool per job (wireframes, mockups, prototypes, icons), where its source files live, and how exports are registered in [asset-management.md](docs/agents/asset-management.md). Existing visual drafts are self-contained HTML pages with PNG renders in `docs/assets/promo/`.
+- Design tools: Figma is settled (above); still open are the tool for icons and prototypes, where Figma file links are listed, and how exports are registered in [asset-management.md](docs/agents/asset-management.md). Existing visual drafts are self-contained HTML pages with PNG renders in `docs/assets/promo/`.
 
 (source: the WD-16 merge of feedback-design.md, design-research-workflow.md and design-toolchain.md, which held only these open items)
