@@ -25,4 +25,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-18 | Weekly report PNG pages after finalising | `claude/wd-18-weekly-report-png` | 2026-12-09 | done |
 | WD-19 | Rename the weekly report script to weekly_report_png.py | `claude/wd-19-rename-weekly-report-script` | 2026-12-09 | done |
 | WD-20 | Product doc (step 3) | `claude/wd-20-product-doc` | 2026-12-10 | done |
-| WD-21 | Low-fidelity design drafts (Claude design canvas) | `claude/wd-21-figma-wireframes` | 2026-12-10 | in progress |
+| WD-21 | Low-fidelity design drafts (Claude design canvas) | `claude/wd-21-figma-wireframes` | 2026-12-10 | done |

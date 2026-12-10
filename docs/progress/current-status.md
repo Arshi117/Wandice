@@ -1,20 +1,19 @@
 # Current status
 
-Updated: 2026-12-10 (WD-21: wireframes revised from your comments; product and intent drafts written)
+Updated: 2026-12-10 (WD-21 done: wireframes settled, P-01…P-21 and R-01…R-23 confirmed)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
 ## Where we are
 
-- Research ✓ → intent doc ✓ ([v2](../intent/2026-12-08-intent-v2.md); R-02 and R-21 changed and R-23 new in WD-21, proposed) → product doc [v1](../product/2026-12-10-product-v1.md) (P-03, P-04, P-05, P-07, P-09…P-11 changed and P-17…P-21 new in WD-21, proposed) → **design drafts (WD-21, [canvas](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o))** → architecture step.
+- Research ✓ → intent doc ✓ ([v2](../intent/2026-12-08-intent-v2.md), R-01…R-23 confirmed) → product doc ✓ ([v1](../product/2026-12-10-product-v1.md), P-01…P-21 confirmed) → wireframes ✓ (WD-21, [canvas](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o)) → **visual design** → architecture step.
 - No code yet and no tech stack chosen; user validation (interviews, manual draws) not done.
 - The repo is the public GitHub repo [Arshi117/Wandice](https://github.com/Arshi117/Wandice); `main` is pushed when you declare a task done; any other push needs your approval.
-- Requirements are clarified with the user-level skill clarify-intent (WD-09). Active task: WD-21, branch `claude/wd-21-figma-wireframes`.
+- Requirements are clarified with the user-level skill clarify-intent (WD-09). No active task.
 
 ## Waiting on you
 
-- WD-21: confirm the changed items by ID ("确认 P-03、P-04、P-05、P-07、P-09 到 P-11、P-17 到 P-21，R-02、R-21、R-23"), then say whether WD-21 is done.
-- Whether to remove the WD-20 worktree.
+- Whether to remove the WD-20 and WD-21 worktrees.
 
 ## Next steps
 

@@ -1,7 +1,7 @@
 # WD-21 · Low-fidelity design drafts
 
 - Date: 2026-12-10
-- Status: in progress; the owner says the wireframes are settled ("这版设计图定好了"); the changed P and R items wait for confirmation by ID, and the task waits for the owner's sign-off.
+- Status: done (owner sign-off, 2026-12-10).
 
 ## What was done
 
@@ -14,6 +14,8 @@
 - Options the owner rejected on the canvas: a category grid, user-made categories, a language list beyond 简体中文 in v1, vibration on the first-card spring-back.
 - Owner-approved drafts written (owner: "批准，写入"): [product doc v1](../product/2026-12-10-product-v1.md) (P-03, P-04, P-05, P-07, P-09, P-10, P-11 changed and P-17…P-21 new, all proposed; Q-32 reopened; Q-35 and Q-36 answered on the canvas) and [intent v2](../intent/2026-12-08-intent-v2.md) (R-02 and R-21 changed, R-23 new, all proposed).
 - [surface contracts](../design/surface-contracts.md) rewritten to match the canvas; [DESIGN.md](../../DESIGN.md) gains two settled rules (text on pictures; never cutting off place names) and the design tool change (owner: "改用 Claude 画布").
+
+- Owner confirmation, 2026-12-10: "确认并完成", the answer to a question that named the items as "确认 P-03、P-04、P-05、P-07、P-09 到 P-11、P-17 到 P-21，R-02、R-21、R-23" and asked to mark WD-21 done. P-01…P-21 and R-01…R-23 are now all confirmed.
 
 ## Problems met
 
@@ -37,11 +39,10 @@
 
 ## Still open
 
-- The owner's confirmation by ID: P-03, P-04, P-05, P-07, P-09…P-11, P-17…P-21, R-02, R-21, R-23.
 - Q-32 (the top swipe-down against the system pull-down) and Q-33 (haptics and sound) wait for the platform choice.
 - Icons, colours and type are placeholders; they belong to the visual design step.
 - The empty Figma file can be deleted by the owner in Figma if unwanted.
 
 ## Next step
 
-The owner confirms the items and signs off WD-21; then visual design, then the architecture step (Q-16, Q-17, Q-20, Q-22).
+Visual design (colours, type, real icons), then the architecture step (Q-16, Q-17, Q-20, Q-22).
