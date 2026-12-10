@@ -14,7 +14,7 @@ This file owns the visual and interaction rules: what the UI looks like, how it 
 
 - The result is shown as a card, one at a time; the card itself is specified in surface-contracts.md, Place card. (source: D-01)
 - The v1 UI is Chinese only. (source: D-03)
-- Design tool: Figma, used through the Figma MCP connector. Low-fidelity wireframes start once the product doc settles screens and gestures; high-fidelity mockups wait for the platform choice (Q-16). Where Figma files are listed and how exports are registered is still open (below). (source: owner decision, 2026-12-10, WD-20)
+- Design tool: Figma, used through the Figma MCP connector. Design drafts start once the product doc is written and come before the architecture step (course order: product doc → design drafts → architecture → code); they cover every state of each surface (empty, loading, error, no permission, long text), and platform-specific details are adjusted after the platform choice (Q-16). Where Figma files are listed and how exports are registered is still open (below). (source: owner decision, 2026-12-10, WD-20)
 
 ## Open
 
