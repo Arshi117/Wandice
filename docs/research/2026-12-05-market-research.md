@@ -31,6 +31,7 @@
 - **Open**:
   - The card has no buttons (D-01), so where "visited" is marked is still to be decided.
   - Whether the toggle defaults on or off is decided in step 3, the product doc.
+- **Changed 2026-12-10 (WD-22)**: the owner moved marking visited, the toggle and any list of visited places to a later version; v1 has none of them. See R-08 and R-09 in the [intent doc](../intent/2026-12-08-intent-v2.md).
 
 **D-03 · 2026-12-06 · Target users are not limited by region or language; the Chinese version comes first**
 

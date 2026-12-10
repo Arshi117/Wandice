@@ -2,7 +2,7 @@
 
 One section per surface: what it looks like, which states it has, which gestures it supports. The overall rules are in the root `DESIGN.md`; what each surface does is in the [product doc](../product/2026-12-10-product-v1.md) (P-xx). When changing, touch only the relevant section.
 
-- Status: **draft**. Every state below has a low-fidelity artboard in the [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) (WD-21), shaped by the owner's canvas comments. The P-items it cites were confirmed on 2026-12-10 (WD-21).
+- Status: **draft**. Every state below has a low-fidelity artboard in the [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) (WD-21), shaped by the owner's canvas comments. The P-items it cites were confirmed on 2026-12-10 (WD-21); the WD-22 changes (visited mark moved to a later version) are proposed.
 
 ## Card page
 
@@ -14,7 +14,7 @@ One section per surface: what it looks like, which states it has, which gestures
   - Besides the card, only the "我的" icon at the bottom right of the screen, leaving room for later icons: no tags, no tab bar, no grab handle. (source: DESIGN.md minimal style, P-11)
 - Gestures:
   - Finger left: the card flies off left and the next random card shows beneath it. Finger right: the card flies off right and the previous card shows beneath it, with no limit. On the first card since opening, a right swipe moves the card a little and it springs back on release, with no vibration. (source: P-04)
-  - Finger down inside the card: the card tilts slightly and a narrow dark band with small "去过" words (no brackets) fades in at the top, in the style of the game Reigns; release marks visited and shows the next card; letting go early cancels. (source: P-05)
+  - Finger down inside the card: nothing happens in v1; the gesture is kept for the visited mark (Later version below). (source: P-04, WD-22)
   - Double-tap the picture: a white heart pops up in the middle and fades; the place is liked. Double-tap a liked card again: a hollow heart fades and the like is removed. (source: P-17)
   - Swipe down from the top of the page: opens the map page. (source: P-07)
 - States drawn: loading (skeleton, no dice); no photo (category illustration and stand-ins); no place in range (one "扩大范围" icon that opens the map page); every place in range already seen (a left swipe vibrates once and shows "重来" and "扩大范围", P-20); no location permission (world mode, P-13); offline.
@@ -32,11 +32,18 @@ One section per surface: what it looks like, which states it has, which gestures
 
 ## Me page
 
-- Settled: a close icon returns to the cards. Rows: login (no subtitle), "喜欢" with a count, the "don't roll places I've visited" toggle (default on), and "语言和地名". (source: P-11, P-12, P-15, P-18, P-21)
+- Settled: a close icon returns to the cards. Rows: login (no subtitle), "喜欢" with a count, and "语言和地名". (source: P-11, P-15, P-18, P-21)
 - Liked (喜欢): folders as full-width banners; city folders are made automatically, users can add their own with a "+" icon. A banner's picture is the cover the user set, or else the place ranked first in the folder; its name sits on the picture in small, soft text with no icon. (source: P-18)
 - Inside a folder: rows of places, newest first until reordered; tap opens the card; swipe left shows a grey "删除"; press and drag reorders; press and release opens a menu: "设为封面", "移到…", "也放进…". A place can sit in several folders and always stays in its city folder. (source: P-19, Q-35, Q-36)
 - Language and names (语言和地名): a preview at the top; "我的语言" lists only 简体中文 in v1, other languages are added when built; "地名怎么显示": both (default), only the Chinese name, or only the original. (source: P-21, R-18)
 
+## Later version (not in v1)
+
+Drawn on the canvas in the "以后版本" row, kept for when the visited mark returns (R-08, R-09):
+
+- Visited mark: finger down inside the card tilts it slightly and a narrow dark band with small "去过" words (no brackets) fades in at the top, in the style of the game Reigns; release marks visited and shows the next card; letting go early cancels. (source: P-05)
+- A "去过" row on the Me page opens a list of visited places, newest first; tap opens the card; swipe left shows "取消去过"; an empty list shows one line on how to mark. The "don't roll places I've visited" toggle sits on the Me page, default on. (source: P-12; the list was sketched in WD-22, not decided)
+
 ## Feedback (standing rule)
 
-- Proposed, deferred until the platform choice (Q-16, Q-33): light haptic tap on next and previous (none on the first-card spring-back); firmer tap for the visited mark and the like; one vibration when every place in range has been seen; sound off by default.
+- Proposed, deferred until the platform choice (Q-16, Q-33): light haptic tap on next and previous (none on the first-card spring-back); firmer tap for the like; one vibration when every place in range has been seen; sound off by default.
