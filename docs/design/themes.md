@@ -52,7 +52,9 @@ An old railway-station travel poster: paper beige, flat teal and coral; the phot
 - One in-app icon set, the same in both colour styles. (source: owner, 2026-12-10, WD-22)
 - Style: one-line drawing, after Picasso's single-line sketches: loose hand-drawn lines on a 24 px grid in ink `#1B2A3F`, one accent in `#D2603A` per icon, usually a small dot at the top right like a signature. Drawn on the canvas board "图标 · 第二版": 导航, 我的, 搜索, 类别, 回到当前, 喜欢, 关闭, 重来, 扩大范围. (source: owner chose it, 2026-12-10, WD-22)
 - 扩大范围 is a circle with an arrow pushing out from its edge ("半径往外推"), so it reads without words. (source: owner picked option 1, 2026-12-10, WD-22)
-- The category icon shows the current category: on the card page it is the chosen category's own icon (the "any" icon is a 2×2 grid). (source: owner, 2026-12-10, WD-22; P-10)
+- The category icon shows the current category: on the card page it is the chosen category's own icon. (source: owner, 2026-12-10, WD-22; P-10)
+- Category icons, drawn on "图标 · 第二版" in the same one-line style: 早餐 a steaming cup; 午餐 a bowl with chopsticks; 晚餐 a plate between a fork and a knife under a small moon; 耍起 a figure leaping toward the viewer, body arched, arms and legs flung out in curves, well clear of a short ground line; 全部 the 2×2 grid. (source: owner canvas comments, 2026-12-10, WD-22; R-07)
+- Five icons for possible later categories (宵夜, 自助餐, 甜品, 酒吧, 公园) are drawn as examples of how the wheel grows; v1 has none of these categories. (source: WD-22)
 - The app icon is one for the app, not per colour style, and is final: a thin ink line drawing on white with no colour fills; a realistically proportioned hiker with a large backpack walks away along an S-shaped road, seen from behind and to the left; only a horizon, a faint ridge and a plain circle sun. Files: `docs/assets/icons/app-icon.svg` (source), `app-icon-1024.png` (square, full bleed, for app stores) and `app-icon-rounded-1024.png` (rounded preview). (source: owner, 2026-12-10, WD-22)
 
 ## Open
