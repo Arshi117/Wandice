@@ -17,7 +17,8 @@
     - The swipe down to the map starts in a strip just above the card, below the status bar.
     - Double-tap like works in the prototype; the heart is solid red, un-liking shows a dashed white heart (the owner tested it: "正常").
   - The three category boards moved to the card-page row.
-- Owner-approved drafts written (owner: "批准，写入"): [product doc](../product/2026-12-10-product-v1.md) (P-07, P-10, P-11, P-17 changed, section 11, not yet confirmed), [DESIGN.md](../../DESIGN.md) (backgrounds blend in), [themes.md](../design/themes.md) (icons without background, red like heart, the expand icon, style B key screens), [surface contracts](../design/surface-contracts.md) (the category wheel on the card page, the swipe strip, the heart, wheel haptics proposed).
+- Owner-approved drafts written (owner: "批准，写入"): [product doc](../product/2026-12-10-product-v1.md) (P-07, P-10, P-11, P-17 changed, section 11), [DESIGN.md](../../DESIGN.md) (backgrounds blend in), [themes.md](../design/themes.md) (icons without background, red like heart, the expand icon, style B key screens), [surface contracts](../design/surface-contracts.md) (the category wheel on the card page, the swipe strip, the heart, wheel haptics proposed).
+- Owner confirmation, 2026-12-10: "只确认，继续改", the answer to a question that named the items as "确认 P-07、P-10、P-11、P-17" and asked whether to also mark WD-22 done. P-07, P-10, P-11 and P-17 are confirmed; WD-22 stays open.
 - Promo pages: "避开去过的" removed from `wandice-promo` and `wandice-promo-overview` and their PNGs re-rendered (owner: "从第一版里删去"); the asset registry updated.
 
 ## Problems met
@@ -56,7 +57,6 @@
 
 ## Still open
 
-- Confirmation of P-07, P-10, P-11 and P-17 (section 11 of the product doc).
 - Motion beyond the heart and the wheel, and whether a style follows dark mode (themes.md, Open).
 - Haptics for the wheel and the like are proposals until Q-16 and Q-33.
 - The category boards keep their old file names (`Map-Category…`); renaming them would delete files on the canvas, so it waits for the owner.

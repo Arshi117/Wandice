@@ -13,7 +13,6 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- Confirm P-07, P-10, P-11 and P-17 (product doc, section 11).
 - Whether WD-22 is done.
 - Whether to remove the WD-20 and WD-21 worktrees.
 
