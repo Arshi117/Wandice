@@ -1,14 +1,15 @@
 # WD-20 · Product doc (step 3)
 
 - Date: 2026-12-10
-- Status: in progress. P-01…P-16 and R-01…R-03 confirmed.
+- Status: done. P-01…P-16 and R-01…R-03 confirmed.
+- Owner sign-off: "WD-20 完成" (2026-12-10). Merged into `main` and `main` pushed.
 - Owner confirmation: asked "确认 P-01 到 P-16、R-01 到 R-03 吗？", the owner answered "确认全部" (2026-12-10).
 
 ## What was done
 
-- Product doc v1 written with the clarify-intent skill: [2026-12-10-product-v1.md](../product/2026-12-10-product-v1.md), P-01…P-16, all proposed. Three pages (card, map, Me); opening the app shows a card at once; left = next, right = back without limit, down = "visited" stamp; a navigation icon on the card; start point, range circle and category on the map page; settings and login on the Me page.
+- Product doc v1 written with the clarify-intent skill: [2026-12-10-product-v1.md](../product/2026-12-10-product-v1.md), P-01…P-16, confirmed. Three pages (card, map, Me); opening the app shows a card at once; left = next, right = back without limit, down = "visited" stamp; a navigation icon on the card; start point, range circle and category on the map page; settings and login on the Me page.
 - Questions answered by the owner: Q-10…Q-15, Q-18, Q-19, Q-23, Q-24 from intent v2, and Q-25…Q-34 raised here. Q-33 (haptics and sound) deferred until the platform choice (Q-16).
-- [Intent v2](../intent/2026-12-08-intent-v2.md): R-01 (world mode with no start point), R-02 (always a background image; items with no data hidden) and R-03 (navigation icon; right swipe goes back) changed by the owner's answers and are back to proposed; the product-doc questions are marked answered.
+- [Intent v2](../intent/2026-12-08-intent-v2.md): R-01 (world mode with no start point), R-02 (always a background image; items with no data hidden) and R-03 (navigation icon; right swipe goes back) changed by the owner's answers and were reconfirmed; the product-doc questions are marked answered.
 - [Surface contracts](../design/surface-contracts.md) rewritten per page with gestures and the states to design.
 - [Market research](../research/2026-12-05-market-research.md): one line under D-01 noting the R-03 change.
 - [DESIGN.md](../../DESIGN.md): Figma is the design tool, design drafts come after the product doc and before architecture (from the owner's course notes); minimal style rule. Owner: "可以" (Figma), answers to Q-29 and Q-10 (style).
