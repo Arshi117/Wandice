@@ -22,6 +22,7 @@
 - **Roll by category**: breakfast, lunch, dinner, attractions and so on.
 - **Scenarios**: random local outings and travel; both apply.
 - **Later feature**: Travel Tracker. Wherever you go lights up on a map, and you can store photos. **Not in v1.**
+- **Changed 2026-12-10 (WD-20)**: the card gets one tappable element, a small navigation icon, and swiping right goes back to the previous card; see R-03 in the [intent doc](../intent/2026-12-08-intent-v2.md) and the [product doc](../product/2026-12-10-product-v1.md).
 
 **D-02 · 2026-12-05 · v1 can mark a place "visited" and has a "don't roll places I've visited" toggle**
 

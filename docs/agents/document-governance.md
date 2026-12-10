@@ -9,7 +9,7 @@ Document types, locations, metadata, lifecycle, and one owner per rule. AGENTS.m
 | Rules for agents | `AGENTS.md` (root); `CLAUDE.md` only imports it | fixed |
 | Agent reference docs | `docs/agents/` | kebab-case `.md` |
 | Intent (confirmed understanding, R-items) | `docs/intent/` | `YYYY-MM-DD-intent-vN.md`; a new version supersedes the old one and keeps its R-IDs |
-| Product decisions | `docs/product/` | not set yet |
+| Product decisions (P-items) | `docs/product/` | `YYYY-MM-DD-product-vN.md`; a new version supersedes the old one and keeps its P-IDs |
 | Visual and interaction rules | `DESIGN.md` (root); details in `docs/design/` | fixed / kebab-case |
 | Architecture decisions | `docs/architecture/` | not set yet |
 | Task plans and the task register | `docs/plans/`; register is `docs/plans/task-index.md` | fixed register |
