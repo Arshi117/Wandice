@@ -7,7 +7,7 @@ Registry and rules for images, icons, symbols, colors, sounds, video, models, da
 | Path | Kind | Source or derived | Notes |
 |---|---|---|---|
 | `docs/assets/promo/wandice-promo.html` | promo page | source | self-contained HTML, no external resources |
-| `docs/assets/promo/wandice-promo.png` | promo image | unknown | 1.7 MB |
+| `docs/assets/promo/wandice-promo.png` | promo image | derived from the HTML above | 1.7 MB, 3200x1800; re-rendered in WD-22 after "避开去过的" was removed, with headless Edge: `msedge --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1600,900 --screenshot=<png> file:///<html>` |
 | `docs/assets/promo/wandice-promo-travel-tracker.html` | promo page (Travel Tracker concept) | source | self-contained HTML with inline script, no external resources |
 | `docs/assets/promo/wandice-promo-travel-tracker.png` | promo image | derived from the HTML above | 1.7 MB, 3200x1800; regenerate with headless Chrome: `chrome --headless=new --hide-scrollbars --force-device-scale-factor=2 --window-size=1600,900 --screenshot=<png> file:///<html>` |
 | `docs/assets/promo/wandice-promo-overview.html` | promo page (overview: dice + Travel Tracker) | source | self-contained HTML with inline script, no external resources; reuses both promo phone screens |

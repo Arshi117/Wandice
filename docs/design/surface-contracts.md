@@ -11,24 +11,27 @@ One section per surface: what it looks like, which states it has, which gestures
   - One card at a time, inset from the screen edges with rounded corners; background is the place's photo or a category illustration; name, introduction, distance (or "City · Country" with no start point), rating and cost. An item with no data shows a short stand-in (the category in words, or "—"). (source: R-02, P-02, P-03, P-13)
   - Text sits straight on the picture with no box behind it; its colour adapts to the background. The name follows DESIGN.md's name rule. (source: DESIGN.md, WD-21 comments)
   - The card's only tappable element: a small, see-through navigation icon in its top-right corner that adapts to the picture. (source: R-03, P-06, WD-21 comments)
-  - Besides the card, only the "我的" icon at the bottom right of the screen, leaving room for later icons: no tags, no tab bar, no grab handle. (source: DESIGN.md minimal style, P-11)
+  - Besides the card, only two icons at the bottom right of the screen: "我的", and the category icon just above it; the rest is left free for later icons: no tags, no tab bar, no grab handle. (source: DESIGN.md minimal style, P-10, P-11)
+  - A strip just above the card, below the status bar, is where the swipe down to the map starts. (source: P-07, WD-22 comment)
 - Gestures:
   - Finger left: the card flies off left and the next random card shows beneath it. Finger right: the card flies off right and the previous card shows beneath it, with no limit. On the first card since opening, a right swipe moves the card a little and it springs back on release, with no vibration. (source: P-04)
   - Finger down inside the card: nothing happens in v1; the gesture is kept for the visited mark (Later version below). (source: P-04, WD-22)
-  - Double-tap the picture: a white heart pops up in the middle and fades; the place is liked. Double-tap a liked card again: a hollow heart fades and the like is removed. (source: P-17)
-  - Swipe down from the top of the page: opens the map page. (source: P-07)
-- States drawn: loading (skeleton, no dice); no photo (category illustration and stand-ins); no place in range (one "扩大范围" icon that opens the map page); every place in range already seen (a left swipe vibrates once and shows "重来" and "扩大范围", P-20); no location permission (world mode, P-13); offline.
+  - Double-tap the picture: a solid red heart pops up in the middle, grows a little, settles and fades in under a second; the place is liked. Double-tap a liked card again: a dashed white heart does the same and the like is removed. (source: P-17, WD-22 comments)
+  - Swipe down in the strip just above the card: opens the map page. (source: P-07)
+  - Press the category icon: it turns at once into a quarter wheel (radius about 96 pt, on a frosted disc in the ground colour) with five category icons along the arc. Keep the finger down and slide: the icon under the finger grows and turns the accent colour, and its name shows inside the arc. Release: that category is chosen and the corner icon becomes its icon; releasing near the centre keeps the old choice. With more than five categories, holding the finger near either end of the arc turns the wheel at about 40° a second (about two categories a second), fading icons out at one end and in at the other. (source: P-10, WD-22 comments; the speed was tried and approved by the owner)
+- States drawn: choosing a category (press and slide, a working prototype); the category chosen; the wheel turning with ten example categories (a working prototype); double-tap like (a working prototype); loading (skeleton, no dice); no photo (category illustration and stand-ins); no place in range (one "扩大范围" icon that opens the map page); every place in range already seen (a left swipe vibrates once and shows "重来" and "扩大范围", P-20); no location permission (world mode, P-13); offline.
 - Open: the card transition (whether it hints at a dice); final icons (visual design step).
 
 ## Map page
 
 - Settled:
-  - Opens from a swipe down at the top of the card page; a swipe up returns to the cards. (source: P-07)
+  - Opens from a swipe down in the strip just above the card; a swipe up returns to the cards. (source: P-07)
   - The range is a circle around the start point, shown as an outlined pin; pinch to resize; 0.5–50 km, default 3 km. The radius shows only while pinching, updating live (0.1 km steps under 10 km, whole km above) as bold text with a halo and no box, then fades after release. (source: P-09, WD-21 comments)
   - Start point: located automatically; search a place name or drag the map to move it; a relocate icon returns to the current location. Search remembers the last five start points, kept only on the device. (source: P-08)
-  - Category: one small round icon opens a dial of our category icons (the "any" icon is a 2×2 grid); the chosen category's name shows in the middle briefly and fades. With more categories later the dial turns like a wheel; users cannot add categories. (source: P-10, WD-21 comments)
-- States drawn: default; pinching; choosing a category; the wheel with more categories; search; search with no results; locating; location refused (empty start point, world view).
-- Open: check that the top swipe-down does not clash with the system notification or control-centre pull-down (Q-32, after Q-16); offline.
+  - Icons (search, relocate, 我的) are line drawings with a soft halo and no filled disc. (source: DESIGN.md, backgrounds blend in)
+  - The category is no longer chosen here; it moved to the card page. (source: P-10, WD-22)
+- States drawn: default; pinching; search; search with no results; locating; location refused (empty start point, world view).
+- Open: check that the swipe-down strip above the card does not clash with the system notification or control-centre pull-down (Q-32, after Q-16); offline.
 
 ## Me page
 
@@ -46,4 +49,4 @@ Drawn on the canvas in the "以后版本" row, kept for when the visited mark re
 
 ## Feedback (standing rule)
 
-- Proposed, deferred until the platform choice (Q-16, Q-33): light haptic tap on next and previous (none on the first-card spring-back); firmer tap for the like; one vibration when every place in range has been seen; sound off by default.
+- Proposed, deferred until the platform choice (Q-16, Q-33): light haptic tap on next and previous (none on the first-card spring-back); firmer tap for the like; one vibration when every place in range has been seen; on the category wheel, a very light tick each time the finger moves onto another category and a light tap on release; sound off by default.
