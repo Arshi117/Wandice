@@ -1,7 +1,8 @@
 # WD-22 · Visual design: colours, type, icons
 
 - Date: 2026-12-10
-- Status: in progress; waiting for the owner to say whether it is done.
+- Status: done (owner sign-off, 2026-12-10).
+- Owner sign-off: "完成" (2026-12-10).
 
 ## What was done
 
