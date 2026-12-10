@@ -1,7 +1,8 @@
 # WD-20 · Product doc (step 3)
 
 - Date: 2026-12-10
-- Status: in progress. P-01…P-16 and R-01…R-03 await the owner's confirmation.
+- Status: in progress. P-01…P-16 and R-01…R-03 confirmed.
+- Owner confirmation: asked "确认 P-01 到 P-16、R-01 到 R-03 吗？", the owner answered "确认全部" (2026-12-10).
 
 ## What was done
 
@@ -41,10 +42,9 @@
 
 ## Still open
 
-- Owner confirmation of P-01…P-16 and R-01…R-03.
 - Q-33 haptics and sound, deferred until Q-16.
 - Illustrations for P-02 must be licensed for use in a free app and registered as assets; where they come from is part of Q-17.
 
 ## Next step
 
-After confirmation: low-fidelity design drafts in Figma covering every state in the surface contracts; then the architecture step.
+Low-fidelity design drafts in Figma covering every state in the surface contracts; then the architecture step.
