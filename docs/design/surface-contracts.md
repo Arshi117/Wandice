@@ -2,37 +2,41 @@
 
 One section per surface: what it looks like, which states it has, which gestures it supports. The overall rules are in the root `DESIGN.md`; what each surface does is in the [product doc](../product/2026-12-10-product-v1.md) (P-xx). When changing, touch only the relevant section.
 
-- Status: **draft**. Layout below is settled in words only; nothing has been drawn yet. Design drafts in Figma cover every state listed here.
+- Status: **draft**. Every state below has a low-fidelity artboard in the [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) (WD-21), shaped by the owner's canvas comments. P-items changed in WD-21 are proposed until the owner confirms them by ID.
 
 ## Card page
 
 - Settled:
   - The app opens on this page with a card already rolled; no dice screen, no roll button. (source: P-01)
-  - One full-screen card at a time; background is the place's photo or a category illustration; name, introduction, distance (or "City · Country" with no start point), rating and cost, each hidden when it has no data. (source: R-02, P-02, P-03, P-13)
-  - The card's only tappable element: a small round navigation icon in its top-right corner. (source: R-03, P-06)
-  - Besides the card, only the "我的" icon at the bottom of the screen: no tags, no tab bar. (source: DESIGN.md minimal style, P-11)
+  - One card at a time, inset from the screen edges with rounded corners; background is the place's photo or a category illustration; name, introduction, distance (or "City · Country" with no start point), rating and cost. An item with no data shows a short stand-in (the category in words, or "—"). (source: R-02, P-02, P-03, P-13)
+  - Text sits straight on the picture with no box behind it; its colour adapts to the background. The name follows DESIGN.md's name rule. (source: DESIGN.md, WD-21 comments)
+  - The card's only tappable element: a small, see-through navigation icon in its top-right corner that adapts to the picture. (source: R-03, P-06, WD-21 comments)
+  - Besides the card, only the "我的" icon at the bottom right of the screen, leaving room for later icons: no tags, no tab bar, no grab handle. (source: DESIGN.md minimal style, P-11)
 - Gestures:
-  - Finger left: next random card. Finger right: previous card, with no limit. No stamp on either. On the first card since opening, the card springs back. (source: P-04)
-  - Finger down inside the card: a "去过" stamp fades in on the photo as the finger moves; release marks visited and shows the next card; letting go early cancels. (source: P-05)
-  - Swipe up from the page's bottom area, starting just above the phone's own gesture strip: opens the map page. The strip itself stays the system's. (source: P-07)
-- States to design: loading the first card; loading the next card; photo failed to load (falls back to the category illustration); no place in range (suggests widening the range, R-01); no location permission (world mode, P-13); offline.
-- Open: the stamp's look; the card transition (whether it hints at a dice); the navigation icon's look.
+  - Finger left: the card flies off left and the next random card shows beneath it. Finger right: the card flies off right and the previous card shows beneath it, with no limit. On the first card since opening, a right swipe moves the card a little and it springs back on release, with no vibration. (source: P-04)
+  - Finger down inside the card: the card tilts slightly and a narrow dark band with small "去过" words (no brackets) fades in at the top, in the style of the game Reigns; release marks visited and shows the next card; letting go early cancels. (source: P-05)
+  - Double-tap the picture: a white heart pops up in the middle and fades; the place is liked. Double-tap a liked card again: a hollow heart fades and the like is removed. (source: P-17)
+  - Swipe down from the top of the page: opens the map page. (source: P-07)
+- States drawn: loading (skeleton, no dice); no photo (category illustration and stand-ins); no place in range (one "扩大范围" icon that opens the map page); every place in range already seen (a left swipe vibrates once and shows "重来" and "扩大范围", P-20); no location permission (world mode, P-13); offline.
+- Open: the card transition (whether it hints at a dice); final icons (visual design step).
 
 ## Map page
 
 - Settled:
-  - Opens from the card page's bottom-area swipe; swipe down returns to the cards. The "我的" icon sits at the bottom of the screen. (source: P-07, P-11)
-  - The range is a circle around the start point; pinch to resize; radius shown in a corner; 0.5–50 km, default 3 km. (source: P-09)
-  - Start point: located automatically; search a place name or drag the map to move it; a relocate icon returns to the current location. (source: P-08)
-  - Category: one small round icon that opens our category icons. (source: P-10)
-- States to design: locating; location refused (empty start point, world view); search with no results; offline.
-- Open: check in the design drafts that the bottom-area swipe does not clash with the system home gesture (Q-32); the look of the relocate, category and "我的" icons.
+  - Opens from a swipe down at the top of the card page; a swipe up returns to the cards. (source: P-07)
+  - The range is a circle around the start point, shown as an outlined pin; pinch to resize; 0.5–50 km, default 3 km. The radius shows only while pinching, updating live (0.1 km steps under 10 km, whole km above) as bold text with a halo and no box, then fades after release. (source: P-09, WD-21 comments)
+  - Start point: located automatically; search a place name or drag the map to move it; a relocate icon returns to the current location. Search remembers the last five start points, kept only on the device. (source: P-08)
+  - Category: one small round icon opens a dial of our category icons (the "any" icon is a 2×2 grid); the chosen category's name shows in the middle briefly and fades. With more categories later the dial turns like a wheel; users cannot add categories. (source: P-10, WD-21 comments)
+- States drawn: default; pinching; choosing a category; the wheel with more categories; search; search with no results; locating; location refused (empty start point, world view).
+- Open: check that the top swipe-down does not clash with the system notification or control-centre pull-down (Q-32, after Q-16); offline.
 
 ## Me page
 
-- Settled: holds the "don't roll places I've visited" toggle (default on) and login. (source: P-11, P-12, P-15)
-- Open: layout; how the user returns to the previous page.
+- Settled: a close icon returns to the cards. Rows: login (no subtitle), "喜欢" with a count, the "don't roll places I've visited" toggle (default on), and "语言和地名". (source: P-11, P-12, P-15, P-18, P-21)
+- Liked (喜欢): folders as full-width banners; city folders are made automatically, users can add their own with a "+" icon. A banner's picture is the cover the user set, or else the place ranked first in the folder; its name sits on the picture in small, soft text with no icon. (source: P-18)
+- Inside a folder: rows of places, newest first until reordered; tap opens the card; swipe left shows a grey "删除"; press and drag reorders; press and release opens a menu: "设为封面", "移到…", "也放进…". A place can sit in several folders and always stays in its city folder. (source: P-19, Q-35, Q-36)
+- Language and names (语言和地名): a preview at the top; "我的语言" lists only 简体中文 in v1, other languages are added when built; "地名怎么显示": both (default), only the Chinese name, or only the original. (source: P-21, R-18)
 
 ## Feedback (standing rule)
 
-- Proposed, deferred until the platform choice (Q-16, Q-33): light haptic tap on next and previous; firmer tap when the stamp lands; sound off by default.
+- Proposed, deferred until the platform choice (Q-16, Q-33): light haptic tap on next and previous (none on the first-card spring-back); firmer tap for the visited mark and the like; one vibration when every place in range has been seen; sound off by default.

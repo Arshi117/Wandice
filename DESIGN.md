@@ -15,12 +15,14 @@ This file owns the visual and interaction rules: what the UI looks like, how it 
 - The result is shown as a card, one at a time; the card itself is specified in surface-contracts.md, Place card. (source: D-01)
 - The v1 UI is Chinese only. (source: D-03)
 - Minimal style: as little text as possible; controls are small custom icons, never rows of text tags or labelled buttons; the card page shows only the card. (source: owner answers to Q-29 and Q-10, 2026-12-10, WD-20)
+- Text on pictures: text sits straight on the photo or illustration with no box or panel behind it, and its colour adapts to the background (white with a soft shadow on photos, dark on light art); icons on pictures are see-through and adapt the same way. (source: owner canvas comments, WD-21)
+- Place names are never cut off: one line at the default size; if it does not fit, shrink down to a minimum size; if it still does not fit, put the translated name on a second line. The original and translated names are separated by a space, never brackets. (source: owner canvas comments, WD-21; R-21)
 - Design tool: the Claude design canvas (a private claude.ai artifact the owner can edit and comment on). Figma was chosen first (WD-20) but the owner's Figma Starter plan allows only a few MCP calls a month, so drafts moved to the Claude canvas; Figma can return if the plan is upgraded. Design drafts start once the product doc is written and come before the architecture step (course order: product doc → design drafts → architecture → code); they cover every state of each surface (empty, loading, error, no permission, long text), and platform-specific details are adjusted after the platform choice (Q-16). (source: owner decisions, 2026-12-10, WD-20 and WD-21)
 - Design files: [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o), low fidelity, one artboard per state in [surface contracts](docs/design/surface-contracts.md). (source: WD-21)
 
 ## Open
 
-- Colors, type, icons, motion.
+- Colors, type, icons, motion: decided in the visual design step after the wireframes; every icon on the canvas is a placeholder.
 - Per-surface open questions (marking "visited", the dice roll, start point and category, the visited toggle) are listed under each surface in surface-contracts.md.
 
 ### Open: needs the platform choice first (Q-16)
