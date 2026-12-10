@@ -54,7 +54,7 @@ An old railway-station travel poster: paper beige, flat teal and coral; the phot
 ## Open
 
 - Motion, and whether a style follows the system's dark mode.
-- Restyling every wireframe artboard in style A, and the key screens in style B.
+- The key screens in style B. (The v1 artboards were restyled in style A with the shared icons on 2026-12-10; the style-A sheet's own phone mock-ups still show the old icons.)
 
 ## Not chosen
 
