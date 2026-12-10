@@ -1,7 +1,8 @@
 # WD-19 · Rename the weekly report script
 
 - Date: 2026-12-09
-- Status: in progress
+- Status: done.
+- Owner sign-off: "WD-19 完成" (2026-12-10). Merged into `main` and `main` pushed.
 
 ## What was done
 
@@ -29,4 +30,4 @@
 
 ## Next step
 
-The owner says whether to keep changing or that WD-19 is done.
+None; remove the WD-19 worktree only with the owner's approval.

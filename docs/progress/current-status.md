@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-09 (WD-19: weekly report script renamed, awaiting sign-off)
+Updated: 2026-12-10 (WD-19 done: weekly report script renamed)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -14,7 +14,6 @@ This records only the present, not history: at the end of a task, rewrite the af
 ## Waiting on you
 
 - From WD-16: proposal 4 (decision log as its own file) awaits your decision ([record](2026-12-09-wd16-agent-docs-layering.md)).
-- WD-19 (rename the weekly report script) is on branch `claude/wd-19-rename-weekly-report-script`, not merged; awaits your sign-off ([record](2026-12-09-wd19-rename-weekly-report-script.md)).
 
 ## Next steps
 
