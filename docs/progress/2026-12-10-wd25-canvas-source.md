@@ -7,6 +7,7 @@ Date: 2026-12-10 · Status: in progress · Branch: `claude/wd-25-canvas-source`
 - The [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) canvas existed only on claude.ai; the repo held links to it and the text rules. At the owner's choice ("存源文件"), its source files are now kept in [`docs/design/canvas/`](../design/canvas/): 37 artboards (`*.dc.html`) and the board layout (`canvas.json`), 426 KB, copied unchanged from canvas version `1796901867-d987`. No PNG renders.
 - Registered in [asset-management.md](../agents/asset-management.md): a registry row and a "Design canvas copy" section (what is and is not copied, how to refresh, how to restore).
 - [document-governance.md](../agents/document-governance.md) gains a row for `docs/design/canvas/`, which keeps the canvas's own file names; [docs/design/README.md](../design/README.md) mentions the folder.
+- A new `.gitattributes` marks `docs/design/canvas/` as not text, so git on Windows (`core.autocrlf=true`) does not turn its line endings into CRLF and the files stay byte-identical to the canvas.
 - [DESIGN.md](../../DESIGN.md): the design-files line points to the copy, and "how exports are registered" is no longer open.
 
 ## Problems met
