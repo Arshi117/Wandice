@@ -29,3 +29,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-22 | Visual design: colours, type, icons | `claude/wd-22-visual-design` | 2026-12-10 | done |
 | WD-23 | Remove stale worktree item from current status | `claude/wd-23-clear-worktree-item` | 2026-12-10 | in progress |
 | WD-24 | Architecture step: platform, data, translation, accounts | `claude/wd-24-architecture` | 2026-12-10 | in progress |
+| WD-25 | Save design canvas source files in the repo | `claude/wd-25-canvas-source` | 2026-12-10 | in progress |
