@@ -2,7 +2,7 @@
 
 One section per surface: what it looks like, which states it has, which gestures it supports. The overall rules are in the root `DESIGN.md`; what each surface does is in the [product doc](../product/2026-12-10-product-v1.md) (P-xx). When changing, touch only the relevant section.
 
-- Status: **draft**. Every state below has a low-fidelity artboard in the [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) (WD-21), shaped by the owner's canvas comments. The P-items it cites were confirmed on 2026-12-10 (WD-21); the WD-22 changes (visited mark moved to a later version) were confirmed on 2026-12-10; the colour-style choice in "显示" (P-21, R-24) is proposed.
+- Status: **draft**. Every state below has a low-fidelity artboard in the [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) (WD-21), shaped by the owner's canvas comments. The P-items it cites were confirmed on 2026-12-10 (WD-21); the WD-22 changes (visited mark moved to a later version) were confirmed on 2026-12-10; the colour-style choice in "显示" (P-21, R-24) was confirmed on 2026-12-10.
 
 ## Card page
 
