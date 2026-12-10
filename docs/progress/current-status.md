@@ -6,7 +6,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Where we are
 
-- Research ✓ → intent doc ✓ ([v2](../intent/2026-12-08-intent-v2.md), R-01…R-24 confirmed) → product doc ✓ ([v1](../product/2026-12-10-product-v1.md), P-01…P-21 confirmed) → wireframes ✓ (WD-21, [canvas](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o)) → visual design ✓ (WD-22: [themes](../design/themes.md), every v1 artboard in style A, style B key screens) → **architecture step**.
+- Research ✓ → intent doc ✓ ([v2](../intent/2026-12-08-intent-v2.md), R-01…R-24 confirmed) → product doc ✓ ([v1](../product/2026-12-10-product-v1.md), P-01…P-21 confirmed) → wireframes ✓ (WD-21, [canvas](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o); source copy in `docs/design/canvas/`, WD-25) → visual design ✓ (WD-22: [themes](../design/themes.md), every v1 artboard in style A, style B key screens) → **architecture step**.
 - No code yet and no tech stack chosen; user validation (interviews, manual draws) not done.
 - The repo is the public GitHub repo [Arshi117/Wandice](https://github.com/Arshi117/Wandice); `main` is pushed when you declare a task done; any other push needs your approval.
 - Requirements are clarified with the user-level skill clarify-intent (WD-09). No active task.
@@ -24,8 +24,8 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 At most 5, newest first; the full list is in the task index.
 
+- [WD-25 Design canvas source copy](2026-12-10-wd25-canvas-source.md)
 - [WD-22 Visual design](2026-12-10-wd22-visual-design.md)
 - [WD-21 Low-fidelity design drafts](2026-12-10-wd21-figma-wireframes.md)
 - [WD-20 Product doc](2026-12-10-wd20-product-doc.md)
 - [WD-19 Rename the weekly report script](2026-12-09-wd19-rename-weekly-report-script.md)
-- [WD-18 Weekly report PNG pages](2026-12-09-wd18-weekly-report-png.md)

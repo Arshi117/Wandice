@@ -1,0 +1,398 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Card-AllSeen.dc.html": {
+      "h": 844,
+      "title": "卡片 · 都滑完了",
+      "w": 390,
+      "x": 3760,
+      "y": 300
+    },
+    "Card-CategoryMore.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "卡片 · 类别多了：轮盘转动（示例）",
+      "w": 390,
+      "x": 6110,
+      "y": 300
+    },
+    "Card-FirstBounce.dc.html": {
+      "h": 844,
+      "title": "卡片 · 第一张往右划",
+      "w": 390,
+      "x": 1880,
+      "y": 300
+    },
+    "Card-Liked.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "卡片 · 双击喜欢",
+      "w": 390,
+      "x": 1410,
+      "y": 300
+    },
+    "Card-Loading.dc.html": {
+      "h": 844,
+      "title": "卡片 · 加载中",
+      "w": 390,
+      "x": 2820,
+      "y": 300
+    },
+    "Card-NoPhoto.dc.html": {
+      "h": 844,
+      "title": "卡片 · 没有照片",
+      "w": 390,
+      "x": 2350,
+      "y": 300
+    },
+    "Card-NoResult.dc.html": {
+      "h": 844,
+      "title": "卡片 · 范围内没有地方",
+      "w": 390,
+      "x": 3290,
+      "y": 300
+    },
+    "Card-Offline.dc.html": {
+      "h": 844,
+      "title": "卡片 · 没有网络",
+      "w": 390,
+      "x": 4700,
+      "y": 300
+    },
+    "Card-SwipeNext.dc.html": {
+      "h": 844,
+      "title": "卡片 · 左滑下一张",
+      "w": 390,
+      "x": 470,
+      "y": 300
+    },
+    "Card-SwipePrev.dc.html": {
+      "h": 844,
+      "title": "卡片 · 右滑上一张",
+      "w": 390,
+      "x": 940,
+      "y": 300
+    },
+    "Card-Visited.dc.html": {
+      "h": 844,
+      "title": "以后版本 · 下滑标记去过",
+      "w": 390,
+      "x": 0,
+      "y": 6744
+    },
+    "Card-World.dc.html": {
+      "h": 844,
+      "title": "卡片 · 没有定位",
+      "w": 390,
+      "x": 4230,
+      "y": 300
+    },
+    "Icons-v2.dc.html": {
+      "h": 790,
+      "title": "图标 · 第二版（应用内图标 + App 图标）",
+      "w": 1100,
+      "x": 3068,
+      "y": 4212
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "title": "卡片 · 默认",
+      "w": 390,
+      "x": 0,
+      "y": 300
+    },
+    "Map-Category.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "卡片 · 按住类别图标滑动选择",
+      "w": 390,
+      "x": 5170,
+      "y": 300
+    },
+    "Map-CategoryWheel.dc.html": {
+      "h": 844,
+      "title": "卡片 · 松手选定类别",
+      "w": 390,
+      "x": 5640,
+      "y": 300
+    },
+    "Map-Default.dc.html": {
+      "h": 844,
+      "title": "地图 · 默认",
+      "w": 390,
+      "x": 0,
+      "y": 1604
+    },
+    "Map-Locating.dc.html": {
+      "h": 844,
+      "title": "地图 · 定位中",
+      "w": 390,
+      "x": 1880,
+      "y": 1604
+    },
+    "Map-NoLocation.dc.html": {
+      "h": 844,
+      "title": "地图 · 没有定位权限",
+      "w": 390,
+      "x": 2350,
+      "y": 1604
+    },
+    "Map-Pinch.dc.html": {
+      "h": 844,
+      "title": "地图 · 双指改半径",
+      "w": 390,
+      "x": 470,
+      "y": 1604
+    },
+    "Map-Search.dc.html": {
+      "h": 844,
+      "title": "地图 · 搜出发点",
+      "w": 390,
+      "x": 940,
+      "y": 1604
+    },
+    "Map-SearchEmpty.dc.html": {
+      "h": 844,
+      "title": "地图 · 搜不到",
+      "w": 390,
+      "x": 1410,
+      "y": 1604
+    },
+    "Me-Later.dc.html": {
+      "h": 844,
+      "title": "以后版本 · 我的（有去过和开关）",
+      "w": 390,
+      "x": 470,
+      "y": 6744
+    },
+    "Me-Liked.dc.html": {
+      "h": 844,
+      "title": "我的 · 喜欢",
+      "w": 390,
+      "x": 940,
+      "y": 2908
+    },
+    "Me-LikedFolder.dc.html": {
+      "h": 844,
+      "title": "我的 · 喜欢 · 夹内",
+      "w": 390,
+      "x": 1410,
+      "y": 2908
+    },
+    "Me-LikedMenu.dc.html": {
+      "h": 844,
+      "title": "我的 · 喜欢 · 长按",
+      "w": 390,
+      "x": 1880,
+      "y": 2908
+    },
+    "Me-NameLang-B.dc.html": {
+      "h": 844,
+      "title": "我的 · 显示 · 选了复古海报",
+      "w": 390,
+      "x": 2350,
+      "y": 2908
+    },
+    "Me-NameLang.dc.html": {
+      "h": 844,
+      "title": "我的 · 显示（语言、地名、配色）",
+      "w": 390,
+      "x": 470,
+      "y": 2908
+    },
+    "Me-Visited.dc.html": {
+      "h": 844,
+      "title": "以后版本 · 去过列表",
+      "w": 390,
+      "x": 940,
+      "y": 6744
+    },
+    "Me-VisitedEmpty.dc.html": {
+      "h": 844,
+      "title": "以后版本 · 去过列表 · 空",
+      "w": 390,
+      "x": 1410,
+      "y": 6744
+    },
+    "Me.dc.html": {
+      "h": 844,
+      "title": "我的",
+      "w": 390,
+      "x": 0,
+      "y": 2908
+    },
+    "Style-A.dc.html": {
+      "h": 908,
+      "title": "配色 A · 地中海（默认）",
+      "w": 1224,
+      "x": 0,
+      "y": 4212
+    },
+    "Style-B.dc.html": {
+      "h": 908,
+      "title": "配色 B · 复古旅行海报",
+      "w": 1224,
+      "x": 1304,
+      "y": 4212
+    },
+    "B-Main.dc.html": {
+      "h": 844,
+      "title": "复古海报 · 卡片",
+      "w": 390,
+      "x": 0,
+      "y": 5400
+    },
+    "B-Map.dc.html": {
+      "h": 844,
+      "title": "复古海报 · 地图",
+      "w": 390,
+      "x": 470,
+      "y": 5400
+    },
+    "B-Me.dc.html": {
+      "h": 844,
+      "title": "复古海报 · 我的",
+      "w": 390,
+      "x": 940,
+      "y": 5400
+    },
+    "B-Liked.dc.html": {
+      "h": 844,
+      "title": "复古海报 · 喜欢",
+      "w": 390,
+      "x": 1410,
+      "y": 5400
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-10T01:45:23Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "row0",
+    "row1",
+    "row2",
+    "howto",
+    "row3",
+    "pick",
+    "row5",
+    "row4",
+    "later"
+  ],
+  "notes": {
+    "howto": {
+      "fill": "blue",
+      "text": "低保真线框（WD-21）\n蓝色 = 标注，不是界面。\n手势：左滑下一张；右滑上一张（不限）；卡片内下滑：v1 不用（去过挪到以后版本）；双击照片 = 喜欢；页面上方下滑 = 地图；地图上滑 = 回卡片。\n震动和声音待 Q-33。",
+      "w": 380,
+      "x": 6620,
+      "y": 300
+    },
+    "later": {
+      "fill": "blue",
+      "text": "WD-22：「标记去过」、「不抽去过的地方」开关和去过列表都推到以后版本，v1 没有。\n留着这些图，以后加回来时直接用。",
+      "w": 380,
+      "x": 1880,
+      "y": 6744
+    },
+    "pick": {
+      "fill": "blue",
+      "text": "配色（WD-22）\nv1 有两套：A 地中海（默认）和 B 复古旅行海报。\n用户在「我的 › 显示」里切换，整套风格一起换：颜色、地名字体、图标、照片边框。\nC 胶片暖调和 D 热带明信片已删掉。",
+      "w": 380,
+      "x": 2608,
+      "y": 4212
+    },
+    "row0": {
+      "kind": "title1",
+      "maxW": 6500,
+      "text": "卡片页",
+      "w": 240,
+      "x": 0,
+      "y": 0
+    },
+    "row1": {
+      "kind": "title1",
+      "maxW": 2740,
+      "text": "地图页",
+      "w": 240,
+      "x": 0,
+      "y": 1304
+    },
+    "row2": {
+      "kind": "title1",
+      "maxW": 2740,
+      "text": "我的页",
+      "w": 240,
+      "x": 0,
+      "y": 2608
+    },
+    "row3": {
+      "kind": "title1",
+      "maxW": 4168,
+      "text": "配色（WD-22）：A 默认，B 可在「显示」里换",
+      "w": 240,
+      "x": 0,
+      "y": 3912
+    },
+    "row4": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "以后版本（不在 v1）",
+      "w": 240,
+      "x": 0,
+      "y": 6444
+    },
+    "row5": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "配色 B · 复古旅行海报：关键页面",
+      "x": 0,
+      "y": 5280
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Card-SwipeNext.dc.html",
+    "Card-SwipePrev.dc.html",
+    "Card-Liked.dc.html",
+    "Card-FirstBounce.dc.html",
+    "Card-NoPhoto.dc.html",
+    "Card-Loading.dc.html",
+    "Card-NoResult.dc.html",
+    "Card-AllSeen.dc.html",
+    "Card-World.dc.html",
+    "Card-Offline.dc.html",
+    "Map-Category.dc.html",
+    "Map-CategoryWheel.dc.html",
+    "Card-CategoryMore.dc.html",
+    "Map-Default.dc.html",
+    "Map-Pinch.dc.html",
+    "Map-Search.dc.html",
+    "Map-SearchEmpty.dc.html",
+    "Map-Locating.dc.html",
+    "Map-NoLocation.dc.html",
+    "Me.dc.html",
+    "Me-Liked.dc.html",
+    "Me-LikedFolder.dc.html",
+    "Me-LikedMenu.dc.html",
+    "Me-NameLang.dc.html",
+    "Me-NameLang-B.dc.html",
+    "Style-A.dc.html",
+    "Style-B.dc.html",
+    "Icons-v2.dc.html",
+    "B-Main.dc.html",
+    "B-Map.dc.html",
+    "B-Me.dc.html",
+    "B-Liked.dc.html",
+    "Card-Visited.dc.html",
+    "Me-Later.dc.html",
+    "Me-Visited.dc.html",
+    "Me-VisitedEmpty.dc.html"
+  ],
+  "pages": [],
+  "title": "Wandice v1 wireframes"
+}

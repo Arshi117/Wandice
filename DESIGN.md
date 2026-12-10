@@ -21,7 +21,7 @@ This file owns the visual and interaction rules: what the UI looks like, how it 
 - Design tool: the Claude design canvas (a private claude.ai artifact the owner can edit and comment on). Figma was chosen first (WD-20) but the owner's Figma Starter plan allows only a few MCP calls a month, so drafts moved to the Claude canvas; Figma can return if the plan is upgraded. Design drafts start once the product doc is written and come before the architecture step (course order: product doc → design drafts → architecture → code); they cover every state of each surface (empty, loading, error, no permission, long text), and platform-specific details are adjusted after the platform choice (Q-16). (source: owner decisions, 2026-12-10, WD-20 and WD-21)
 - Colour styles: two, user-switchable in "显示": A 地中海 (default) and B 复古旅行海报, with a travel-magazine feel; a switch changes colours, name fonts and photo frames together; the icons stay the same. Values and rules are in [docs/design/themes.md](docs/design/themes.md). (source: owner decisions, 2026-12-10, WD-22; R-24)
 - Icons: one in-app set in a one-line drawing style, the same in both colour styles; the app icon is final. Details and files are in [themes.md](docs/design/themes.md), Icons. (source: owner decisions, 2026-12-10, WD-22)
-- Design files: [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o), low fidelity, one artboard per state in [surface contracts](docs/design/surface-contracts.md). (source: WD-21)
+- Design files: [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o), low fidelity, one artboard per state in [surface contracts](docs/design/surface-contracts.md). (source: WD-21) A copy of its source files is kept in `docs/design/canvas/`, registered in [asset-management.md](docs/agents/asset-management.md), Design canvas copy. (source: owner, 2026-12-10, WD-25)
 
 ## Open
 
@@ -32,6 +32,6 @@ This file owns the visual and interaction rules: what the UI looks like, how it 
 
 - Feedback: the hardware capability map per target platform (vibration patterns, sound, motion); the feedback vocabulary (which event gets which feedback: roll, card reveal, swipe, mark as visited); when feedback is off (silent mode, accessibility settings).
 - Design research: the steps for new sensory direction (question → references → options with evidence → owner decision → this file updated), where research notes are kept, and which design skill is used (one invocation per question, not a whole-catalog sweep).
-- Design tools: the Claude design canvas is settled (above); still open are the tool for icons and prototypes, and how exports are registered in [asset-management.md](docs/agents/asset-management.md). Existing visual drafts are self-contained HTML pages with PNG renders in `docs/assets/promo/`.
+- Design tools: the Claude design canvas is settled (above); its source copy is registered (above); still open is the tool for icons and prototypes. Existing visual drafts are self-contained HTML pages with PNG renders in `docs/assets/promo/`.
 
 (source: the WD-16 merge of feedback-design.md, design-research-workflow.md and design-toolchain.md, which held only these open items)
