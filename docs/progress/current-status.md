@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-10 (WD-22 visual design done)
+Updated: 2026-12-10 (WD-23 stale worktree item removed)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -13,7 +13,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- Whether to remove the WD-20 and WD-21 worktrees.
+- Nothing.
 
 ## Next steps
 
@@ -24,8 +24,8 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 At most 5, newest first; the full list is in the task index.
 
+- [WD-23 Remove stale worktree item from current status](2026-12-10-wd23-clear-worktree-item.md)
 - [WD-22 Visual design](2026-12-10-wd22-visual-design.md)
 - [WD-21 Low-fidelity design drafts](2026-12-10-wd21-figma-wireframes.md)
 - [WD-20 Product doc](2026-12-10-wd20-product-doc.md)
 - [WD-19 Rename the weekly report script](2026-12-09-wd19-rename-weekly-report-script.md)
-- [WD-18 Weekly report PNG pages](2026-12-09-wd18-weekly-report-png.md)
