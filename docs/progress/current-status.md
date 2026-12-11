@@ -1,13 +1,13 @@
 # Current status
 
-Updated: 2026-12-11 (WD-24 architecture: Tripadvisor abroad)
+Updated: 2026-12-11 (WD-24 architecture: OpenStreetMap abroad)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
 ## Where we are
 
 - Research ✓ → intent doc ✓ ([v2](../intent/2026-12-08-intent-v2.md), R-01…R-24 confirmed) → product doc ✓ ([v1](../product/2026-12-10-product-v1.md), P-01…P-21 confirmed) → wireframes ✓ (WD-21) → visual design ✓ (WD-22) → architecture ✓ ([v1](../architecture/2026-12-10-architecture-v1.md), A-01…A-09 confirmed) → **first test app**.
-- Stack: Android only, Kotlin + Jetpack Compose; Amap in mainland China; Tripadvisor places and a MapLibre + OpenFreeMap map elsewhere (Google needs a prepayment, so not in v1); Supabase (Singapore) for login, sync and the place service. Android Studio installed; Amap personal account certified. No code yet; user validation not done.
+- Stack: Android only, Kotlin + Jetpack Compose; Amap in mainland China; OpenStreetMap places (Wikimedia Commons photos where linked) and a MapLibre + OpenFreeMap map elsewhere (Google and Tripadvisor cost money, so not in v1); Supabase (Singapore) for login, sync and the place service. Android Studio installed; Amap personal account certified. No code yet; user validation not done.
 - The repo is the public GitHub repo [Arshi117/Wandice](https://github.com/Arshi117/Wandice); `main` is pushed when you declare a task done; any other push needs your approval.
 - Active: WD-24 (architecture, branch `claude/wd-24-architecture`, waiting for sign-off).
 
@@ -15,7 +15,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 - WD-24: keep changing, or done.
 - Android Studio's first-run setup (Standard; accept the SDK licences).
-- Your own sign-up for Tripadvisor Content API (card, low daily budget) and Supabase (free plan, Singapore).
+- Your own sign-up for Supabase (free plan, Singapore).
 
 ## Next steps
 
