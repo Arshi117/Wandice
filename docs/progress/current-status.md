@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-10 (WD-22 visual design done)
+Updated: 2026-12-11 (WD-25 design canvas source copy done)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 

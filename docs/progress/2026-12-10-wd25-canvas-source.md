@@ -1,6 +1,8 @@
 # WD-25 Save the design canvas source files in the repo
 
-Date: 2026-12-10 · Status: in progress · Branch: `claude/wd-25-canvas-source`
+Date: 2026-12-10 · Status: done · Branch: `claude/wd-25-canvas-source`
+
+Owner sign-off: "WD-25 完成" (2026-12-11).
 
 ## What was done
 
@@ -31,4 +33,4 @@ Date: 2026-12-10 · Status: in progress · Branch: `claude/wd-25-canvas-source`
 
 ## Next step
 
-- The owner decides whether WD-25 is done.
+- None for this task; the copy is refreshed by hand when the canvas changes.
