@@ -1,0 +1,89 @@
+# WD-32 · Test of extra place, photo and text sources
+
+- Date: 2026-12-11
+- Status: in progress (waiting for the owner's sign-off).
+
+## What was done
+
+- Background: the owner ruled out Amap everywhere ("高德明确不能用，要钱"), the Flickr API (a listed free app still counts as commercial) and user-uploaded photos ("这个算了"). The owner chose to add extra free sources to OpenStreetMap ("叠加"): Overture Maps and Foursquare for places, Wikivoyage for introductions, and Commons, Mapillary and Openverse for photos, and to use only sources checked to allow free commercial use ("都要核实确实是可以免费商用的才行"). Downloads approved: "可以下载".
+- Terms of every source read on the providers' own pages (2026-12-11). Results below.
+- Two throwaway scripts in [`prototypes/multi-source/`](../../prototypes/multi-source/): `photo_text_check.py` (OpenStreetMap places, Commons photos near each place, Wikivoyage listings) and `overture_check.py` (Overture places in two boxes, compared with OpenStreetMap). Both use public city centres only and a generic client name. Raw answers stayed in the session scratchpad. DuckDB 2.0.1 was installed in a throwaway environment in the scratchpad, not in the project or system.
+
+## Results
+
+### Terms (free commercial use)
+
+| Source | Verdict | Conditions |
+|---|---|---|
+| Overture Maps places | yes | no account; per-record licence CDLA-Permissive-2.0, Apache-2.0 or CC0; credit Overture and its sources; merged with OpenStreetMap the published files fall under ODbL |
+| Foursquare Open Source Places | yes | Apache 2.0, keep Foursquare's NOTICE file; download needs a Places Portal account and token (the owner's) |
+| Wikivoyage listings | yes | CC BY-SA 4.0: show the text unchanged with a link, the authors' credit and the licence |
+| Commons photos found by coordinates | yes | Commons accepts only licences that allow commercial use; credit author and licence per photo |
+| Protomaps, self-hosted | yes | ODbL produced work, OpenStreetMap credit; the hosted Protomaps API is noncommercial only |
+| Mapillary | no | its terms limit commercial use to listed purposes and forbid apps that "merely redistribute" content |
+| Openverse | no | its terms reserve fees for commercial use and do not verify licences |
+
+### Photos from Commons by coordinates
+
+50 random named places per city and category, every query answered.
+
+| | photo within 30 m | within 100 m | photo title names the place |
+|---|---|---|---|
+| Kuala Lumpur food | 26% | 64% | 2% (30 m) |
+| Kuala Lumpur places to go | 46% | 74% | 20% (30 m) |
+| Guilin food | 22% | 66% | 0% |
+| Guilin places to go | 38% | 58% | 6% (30 m) |
+
+Nearby photos are mostly street views and panoramas, not the place. The name check is a crude text match and undercounts Chinese names (a correct photo of 桂海碑林 was missed).
+
+### Wikivoyage introductions
+
+- Kuala Lumpur (3 km): 58 listings with coordinates, 20 of them hotels; OpenStreetMap has 2,322 named places there.
+- Guilin (3 km): 22 listings, 18 sights.
+- About 1% of places would get an introduction, mostly well-known sights.
+
+### Overture places (release 2026-11-18.0, 3 km around each centre)
+
+| | OSM named places | Overture, confidence ≥ 0.7 | Overture places not in OSM |
+|---|---|---|---|
+| Kuala Lumpur food | 2,100 | 4,101 | 3,211 |
+| Kuala Lumpur places to go | 222 | 1,128 | 1,099 |
+| Guilin food | 92 | 40 | 32 |
+| Guilin places to go | 66 | 44 | 43 |
+
+- Kuala Lumpur food places roughly 2.5× with Overture. Overture has 33,071 places of all kinds in the Kuala Lumpur box but only 270 in the Guilin box: it barely covers mainland China.
+- Overture has its own duplicates (two McDonald's at one spot in Guilin) and junk. My category rules for places to go also caught housing blocks and district names, so a real tag list for Overture is still needed.
+- Overture holds no Chinese name field; Chinese appears only inside the main name ("Thean Hou Temple Malaysia（雪隆海南会馆天后宫）").
+- About 2% of Overture's records here come from Foursquare already (Apache-2.0 licence).
+
+## Problems met
+
+- Problem: Commons answered 429 (too many requests) to 69 of 200 photo queries at one request a second.
+  - Status: solved for the check; open for the real pipeline.
+  - How it was solved: three seconds between requests and retries after 10, 30 and 60 s; the rerun answered all 200. The real pipeline must pace itself and send a User-Agent with contact details (owner to choose the contact).
+  - Ask the instructor: no
+- Problem: the repo's Python (MSYS2) cannot install DuckDB wheels.
+  - Status: solved.
+  - How it was solved: a throwaway environment from the Windows Python 3.14 in the scratchpad.
+  - Ask the instructor: no
+- Problem: DuckDB 2.0 rejects the `->` lambda syntax shown in Overture's examples.
+  - Status: solved.
+  - How it was solved: the `lambda s: …` syntax.
+  - Ask the instructor: no
+
+## Evidence / checks
+
+- The four script runs above, 2026-12-11, from the owner's computer; terms read the same day.
+- Not checked: Foursquare's own data (needs the owner's account); Overture outside these two boxes; whether nearby photos look like the place (only titles were checked); any of this on a phone.
+
+## Still open
+
+- Foursquare Open Source Places: the owner creates a Places Portal account and token, or it is skipped (Overture already carries some Foursquare records).
+- Small memorials (plaques, stones) left out of 耍起, large monuments kept: to measure in the next data build.
+- Rules for using a nearby Commons photo (distance, name match, or never for food).
+- Contact details for the User-Agent sent to Wikimedia and OpenStreetMap servers.
+- Owner decisions to carry into architecture v2: no Amap anywhere; no ratings or cost shown when missing (P-03, "可以"); Protomaps self-hosted as the map fallback ("可以，记录文件里"); Mapillary and Openverse dropped for their terms.
+
+## Next step
+
+Draft architecture v2 and the product-doc changes for the owner's review.
