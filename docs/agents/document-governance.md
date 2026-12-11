@@ -11,6 +11,7 @@ Document types, locations, metadata, lifecycle, and one owner per rule. AGENTS.m
 | Intent (confirmed understanding, R-items) | `docs/intent/` | `YYYY-MM-DD-intent-vN.md`; a new version supersedes the old one and keeps its R-IDs |
 | Product decisions (P-items) | `docs/product/` | `YYYY-MM-DD-product-vN.md`; a new version supersedes the old one and keeps its P-IDs |
 | Visual and interaction rules | `DESIGN.md` (root); details in `docs/design/` | fixed / kebab-case |
+| Design canvas source copy | `docs/design/canvas/` | the canvas's own file names, unchanged; registered in [asset-management.md](asset-management.md) |
 | Architecture decisions | `docs/architecture/` | `YYYY-MM-DD-architecture-vN.md`; decisions carry stable IDs A-01, A-02, …; a new version supersedes the old one and keeps its A-IDs |
 | Task plans and the task register | `docs/plans/`; register is `docs/plans/task-index.md` | fixed register |
 | Evidence | `docs/evidence/` | not set yet |
