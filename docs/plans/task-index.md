@@ -34,3 +34,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-27 | Privacy policy, user agreement and in-app privacy notice | `claude/wd-27-privacy-docs` | 2026-12-11 | done |
 | WD-28 | Defer privacy-text placeholders until launch | `claude/wd-28-defer-privacy-placeholders` | 2026-12-11 | done |
 | WD-29 | Private repo Wandice-private for weekly reports and private material | `claude/wd-29-private-repo` | 2026-12-11 | done |
+| WD-30 | OpenStreetMap data checks | `claude/wd-30-osm-checks` | 2026-12-11 | in progress |
