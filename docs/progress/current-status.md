@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-11 (WD-28 privacy placeholders deferred until launch)
+Updated: 2026-12-11 (WD-28 done: privacy placeholders deferred until launch)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -19,7 +19,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 ## Next steps
 
 1. Build the place service and the first real card (architecture v1 section 5, step 4); choose the Q-33 haptics.
-2. Before the trial: test Supabase from mainland China; ask Amap by ticket whether a free, open-source app shared with friends counts as non-commercial (draft given to the owner in chat, 2026-12-11).
+2. Before the trial: test Supabase from mainland China; record Amap's answer to the owner's ticket (sent 2026-12-11, 商务咨询 → 商用授权: does a free, open-source app shared with friends count as non-commercial?) in architecture v1 section 6.
 3. Run user interviews and manual draws with the WD-02 [interview questions](../research/2026-12-07-interview-attitude-questions.md); results may change R items (especially H2, "one at a time").
 
 ## Recent progress records
