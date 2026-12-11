@@ -100,7 +100,7 @@ Kuala Lumpur sample: one Overpass count on 2026-12-11 over the city centre (lati
 #### Consequences
 
 - **Most cards abroad have no photo**, nearly all food cards included; they show a picture for the category instead. How that card looks is a DESIGN.md change, proposed separately.
-- **No ratings abroad.** Under R-04 every place abroad counts as unrated, so all places in range are shown in random order, with nothing held back. Whether places with a photo should come first is open (Q-41).
+- **No ratings abroad.** Under R-04 every place abroad counts as unrated, so all places in range are shown in random order, with nothing held back. Places with a photo do not come first: the order stays random under the search rule (Q-41, owner 2026-12-11).
 - Cards in mainland China may show no opening hours, and so may most cards abroad; R-04 already allows places with unknown hours.
 - Maps in mainland China use shifted coordinates (GCJ-02, and Baidu its own BD-09); the adapter converts all points to one system.
 - Credits: OpenStreetMap data needs "© OpenStreetMap contributors" where it is shown. Each Commons photo carries its own licence; most need the author's name and the licence on the card, so the card needs a small credit line (DESIGN.md, proposed separately).
@@ -194,7 +194,7 @@ First steps, each needing the owner's go-ahead where marked:
 | Q-39 | Is email the only login method in v1? | A-07 | answered: yes, email code only; phone login reconsidered at launch (owner, 2026-12-11) |
 | Risk | Whether Amap's free personal key may be used in a free trial app | A-03 | check before the trial |
 | Q-40 | Turn on second sources in v1, or keep them for later? | A-03 | answered: later (owner, 2026-12-11); abroad the main source became OpenStreetMap ("先用这个吧") |
-| Q-41 | Abroad, should places with a photo come before places without one, the way R-04 puts rated places first? | A-03, A-04, R-04 | owner, after the test app shows real photo counts |
+| Q-41 | Abroad, should places with a photo come before places without one, the way R-04 puts rated places first? | A-03, A-04, R-04 | answered: no; all random under the existing search rule (owner, 2026-12-11: "不，都是随机的，遵循我们之前规定的搜索rule") |
 | Risk | Few cards abroad have a photo (Kuala Lumpur sample: almost no food places), which weakens the photo-card idea abroad | A-03 | test app; paid sources when there is a budget |
 | Risk | Public OpenStreetMap servers may throttle or change their rules | A-04, A-05, A-08 | the place service can switch servers without a new app |
 | Risk | Whether Supabase (Singapore) is reachable from mainland China and from Chinese SIMs roaming abroad | A-05, A-07 | test from Guilin and Kuala Lumpur |
