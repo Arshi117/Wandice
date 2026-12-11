@@ -1,6 +1,8 @@
 # WD-26 Throwaway test app: Amap map, pin, circle, search, one card
 
-Date: 2026-12-11 · Status: in progress · Branch: `claude/wd-26-amap-test-app`
+Date: 2026-12-11 · Status: done · Branch: `claude/wd-26-amap-test-app`
+
+Owner sign-off: "完成" (2026-12-11).
 
 ## What was done
 
@@ -59,4 +61,4 @@ Date: 2026-12-11 · Status: in progress · Branch: `claude/wd-26-amap-test-app`
 
 ## Next step
 
-- The owner looks at the result and decides whether it settles the map and place-data choice (Q-17) in the architecture draft (WD-24).
+- None for this task. The owner noted the test app's layout is not the design: the real app follows the canvas, with the card full screen and the map reached by swiping the card down.

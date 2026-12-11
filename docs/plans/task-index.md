@@ -30,4 +30,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-23 | Remove stale worktree item from current status | `claude/wd-23-clear-worktree-item` | 2026-12-10 | done |
 | WD-24 | Architecture step: platform, data, translation, accounts | `claude/wd-24-architecture` | 2026-12-10 | in progress |
 | WD-25 | Save design canvas source files in the repo | `claude/wd-25-canvas-source` | 2026-12-10 | done |
-| WD-26 | Throwaway test app: Amap map, pin, circle, search, one card | `claude/wd-26-amap-test-app` | 2026-12-11 | in progress |
+| WD-26 | Throwaway test app: Amap map, pin, circle, search, one card | `claude/wd-26-amap-test-app` | 2026-12-11 | done |
