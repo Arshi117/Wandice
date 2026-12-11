@@ -36,3 +36,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-29 | Private repo Wandice-private for weekly reports and private material | `claude/wd-29-private-repo` | 2026-12-11 | done |
 | WD-30 | OpenStreetMap data checks | `claude/wd-30-osm-checks` | 2026-12-11 | in progress |
 | WD-31 | Replace Amap in mainland China | `claude/wd-31-replace-amap` | 2026-12-11 | in progress |
+| WD-32 | Multi-source place and photo test | `claude/wd-32-multi-source-test` | 2026-12-11 | in progress |
