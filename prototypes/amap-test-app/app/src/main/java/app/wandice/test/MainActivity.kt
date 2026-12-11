@@ -34,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
@@ -169,9 +170,13 @@ fun TestScreen(mapView: MapView) {
         Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {
             val place = places.getOrNull(index)
             if (place != null) {
-                SwipeCard(place, key = index) { dir ->
-                    index = if (dir < 0) (index + 1).coerceAtMost(places.size - 1)
-                            else (index - 1).coerceAtLeast(0)
+                // dir -1 = next (swipe left), +1 = previous (swipe right).
+                SwipeCard(
+                    place, key = index,
+                    canMove = { dir -> if (dir < 0) index < places.size - 1 else index > 0 },
+                ) { dir ->
+                    index += if (dir < 0) 1 else -1
+                    Log.i(TAG, "swiped dir=$dir index=$index ${places[index].name}")
                 }
             }
         }
@@ -195,7 +200,7 @@ private fun PoiItemV2.toPlace(): Place {
 }
 
 @Composable
-fun SwipeCard(place: Place, key: Int, onSwiped: (Int) -> Unit) {
+fun SwipeCard(place: Place, key: Int, canMove: (Int) -> Boolean, onSwiped: (Int) -> Unit) {
     val offset = remember(key) { Animatable(0f) }
     val scope = rememberCoroutineScope()
     var photo by remember(key) { mutableStateOf<Bitmap?>(null) }
@@ -211,15 +216,13 @@ fun SwipeCard(place: Place, key: Int, onSwiped: (Int) -> Unit) {
     Box(
         Modifier
             .fillMaxSize()
-            .graphicsLayer { translationX = offset.value; rotationZ = offset.value / 60f }
-            .clip(RoundedCornerShape(24.dp))
-            .background(Color(0xFFE8DFCF))
             .pointerInput(key) {
                 detectHorizontalDragGestures(
                     onDragEnd = {
                         scope.launch {
-                            if (abs(offset.value) > 250f) {
-                                val dir = if (offset.value < 0) -1 else 1
+                            val dir = if (offset.value < 0) -1 else 1
+                            Log.i(TAG, "drag end offset=${offset.value} dir=$dir")
+                            if (abs(offset.value) > 250f && canMove(dir)) {
                                 offset.animateTo(dir * 1500f)
                                 onSwiped(dir)
                             } else {
@@ -228,7 +231,31 @@ fun SwipeCard(place: Place, key: Int, onSwiped: (Int) -> Unit) {
                         }
                     },
                 ) { _, drag -> scope.launch { offset.snapTo(offset.value + drag) } }
-            },
+            }
+            .pointerInput(key) {
+                // Mouse wheel or touchpad on the emulator: scroll down/right = next card.
+                awaitPointerEventScope {
+                    var acc = 0f
+                    var busy = false
+                    while (true) {
+                        val e = awaitPointerEvent()
+                        if (e.type != PointerEventType.Scroll) continue
+                        val d = e.changes.first().scrollDelta
+                        acc += if (abs(d.x) >= abs(d.y)) d.x else d.y
+                        e.changes.forEach { it.consume() }
+                        if (abs(acc) >= 1f && !busy) {
+                            val dir = if (acc > 0) -1 else 1
+                            acc = 0f
+                            if (canMove(dir)) { busy = true; scope.launch { offset.animateTo(dir * 1500f); onSwiped(dir) } }
+                        }
+                    }
+                }
+            }
+            // Gestures are read above this line, in screen space; the card moves below it.
+            // Reading them after the move made a slow drag cancel itself out.
+            .graphicsLayer { translationX = offset.value; rotationZ = offset.value / 60f }
+            .clip(RoundedCornerShape(24.dp))
+            .background(Color(0xFFE8DFCF)),
     ) {
         val bmp = photo
         if (bmp != null) {
