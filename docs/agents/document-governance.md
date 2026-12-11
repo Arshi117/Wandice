@@ -17,8 +17,9 @@ Document types, locations, metadata, lifecycle, and one owner per rule. AGENTS.m
 | Evidence | `docs/evidence/` | not set yet |
 | User-facing legal texts (privacy policy, user agreement, in-app notices) | `docs/legal/` | kebab-case `.md`; text shown to users in Chinese (R-11) |
 | Progress records and current status | `docs/progress/` | `YYYY-MM-DD-wdNN-<short-name>.md`; `current-status.md` |
-| Research (market and user research only) | `docs/research/` | `YYYY-MM-DD-<name>.md` |
-| Weekly reports to the instructor | `docs/reports/weekly/` | `YYYY-MM-DD-weekly-report.md` (last day covered) plus its rendered `.pdf`; process in [weekly-report.md](weekly-report.md) |
+| Research (market and user research only) | `docs/research/` | `YYYY-MM-DD-<name>.md`; findings without names or places only, raw interview notes go to the private repo |
+| Weekly reports to the instructor | private repo, `Wandice-private:reports/weekly/` (WD-29) | `YYYY-MM-DD-weekly-report.md` (last day covered) plus its rendered PNG pages; process in [weekly-report.md](weekly-report.md) |
+| Private material: user interview notes and manual-draw results, tests with real locations, messages with service providers, account set-up details | private repo Wandice-private, folders listed in its README (WD-29) | never in this public repo; secrets go in neither repo |
 | Visual assets not owned by another type (promo pages and their renders) | `docs/assets/<kind>/` | kebab-case; every file registered in [asset-management.md](asset-management.md) |
 
 This table is the one owner of where each kind of document goes. Folder README.md files give one line each for readers browsing the repo; keep them in step with this table.

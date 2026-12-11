@@ -17,7 +17,7 @@ verified: 2026-12-11 (WD-24) · owner rules: AGENTS.md
 ## Commands
 - check (the gate): `python3 scripts/verify_ai_document_authority.py` (source: docs/agents/validation.md)
 - claim a task ID: `python3 scripts/task_id.py claim --title … --slug … [--prefix …]` (source: scripts/task_id.py)
-- weekly report PNG pages: `python3 scripts/weekly_report_png.py docs/reports/weekly/<date>-weekly-report.md`; uses Edge at C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe (source: scripts/weekly_report_png.py, checked 2026-12-09)
+- weekly report PNG pages: `python3 scripts/weekly_report_png.py A:/Frank/AI/Wandice-private/reports/weekly/<date>-weekly-report.md` (reports live in the private repo since WD-29); uses Edge at C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe (source: scripts/weekly_report_png.py, checked 2026-12-09)
 - build and test: none until app code exists (source: repo tree 2026-12-11)
 - test app build (WD-26): in `prototypes/amap-test-app/`, set `JAVA_HOME` to `C:\Program Files\Android\Android Studio\jbr`, run `gradlew.bat assembleDebug`; the Amap key goes in its git-ignored `local.properties` as `AMAP_KEY=` (source: WD-26)
 - test app on the emulator (WD-26): Amap's map library is ARM-only, so the APK keeps only `arm64-v8a` and the x86_64 emulator translates it; with only Android API 37.0 installed, Compose BOM 2026.12.00 does not build, 2026.09.00 does (source: WD-26, checked 2026-12-11)
@@ -28,6 +28,7 @@ verified: 2026-12-11 (WD-24) · owner rules: AGENTS.md
 
 ## Delivery
 - remote: `origin` is the public repo github.com/Arshi117/Wandice, default branch `main` (source: `git remote -v`, WD-11)
+- private companion repo: github.com/Arshi117/Wandice-private (private), local `A:\Frank\AI\Wandice-private` beside this repo, default branch `main`; holds weekly reports and the private material listed in [document-governance.md](document-governance.md); pushing it needs the owner's go-ahead like any push (source: WD-29, 2026-12-11)
 - license, CI, release, deploy: none yet; do not add CI without the owner asking (source: repo tree; AGENTS.md)
 
 ## Skill applicability
