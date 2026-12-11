@@ -30,7 +30,7 @@ Registry and rules for images, icons, symbols, colors, sounds, video, models, da
 
 `docs/design/canvas/` holds the canvas's own files exactly as the canvas serves them in its project folder, so the design survives if the canvas is lost. No PNG renders are kept (owner: "存源文件", 2026-12-10, WD-25).
 
-- Copied: canvas version `1796901867-d987`, 2026-12-10, WD-25; refreshed at version `1796965961-dd46`, 2026-12-11, WD-24 (five artboards for places abroad added, `canvas.json` updated, every other file unchanged); every file's sha256 matched the canvas's.
+- Copied: canvas version `1796901867-d987`, 2026-12-10, WD-25; refreshed at version `1796966578-f564`, 2026-12-11, WD-24 (five artboards for places abroad added, `canvas.json` updated, every other file unchanged); every file's sha256 matched the canvas's.
 - Not copied: the canvas runtime (`support.js` and the type's other files, which belong to the canvas type, not to this canvas) and the canvas comments. Opened straight from disk, a board will not render correctly; it is meant to be republished, not viewed.
 - Refresh after the canvas changes: list the canvas files (`list_files` on the canvas), download every file in its project folder (`read_file` with `paths`), copy them here unchanged, and compare sha256 with the listing. File names keep the canvas's names, because a rename deletes and re-adds the board on the canvas.
 - Restore: create a new canvas of the same type and publish these files to its project folder with the same names. Not tried yet.
