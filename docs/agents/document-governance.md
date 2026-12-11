@@ -15,6 +15,7 @@ Document types, locations, metadata, lifecycle, and one owner per rule. AGENTS.m
 | Architecture decisions | `docs/architecture/` | `YYYY-MM-DD-architecture-vN.md`; decisions carry stable IDs A-01, A-02, …; a new version supersedes the old one and keeps its A-IDs |
 | Task plans and the task register | `docs/plans/`; register is `docs/plans/task-index.md` | fixed register |
 | Evidence | `docs/evidence/` | not set yet |
+| User-facing legal texts (privacy policy, user agreement, in-app notices) | `docs/legal/` | kebab-case `.md`; text shown to users in Chinese (R-11) |
 | Progress records and current status | `docs/progress/` | `YYYY-MM-DD-wdNN-<short-name>.md`; `current-status.md` |
 | Research (market and user research only) | `docs/research/` | `YYYY-MM-DD-<name>.md` |
 | Weekly reports to the instructor | `docs/reports/weekly/` | `YYYY-MM-DD-weekly-report.md` (last day covered) plus its rendered `.pdf`; process in [weekly-report.md](weekly-report.md) |
