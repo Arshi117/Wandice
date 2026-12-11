@@ -22,7 +22,7 @@ Registry and rules for images, icons, symbols, colors, sounds, video, models, da
 | `docs/assets/icons/app-icon.svg` | app icon (final, WD-22) | source | 4 KB, 120x120 viewBox, square full bleed; see [themes.md](../design/themes.md), Icons |
 | `docs/assets/icons/app-icon-1024.png` | app icon, square full bleed for app stores | derived from the SVG above | 57 KB, 1024x1024; regenerate by wrapping the SVG in an HTML page with no margin and running headless Edge: `msedge --headless --hide-scrollbars --force-device-scale-factor=1 --window-size=1024,1024 --screenshot=<png> file:///<html>` |
 | `docs/assets/icons/app-icon-rounded-1024.png` | app icon, rounded preview | derived from the SVG above with a 27/120 corner radius and a faint edge | 77 KB, 1024x1024; same headless Edge command |
-| `docs/design/canvas/*.dc.html`, `docs/design/canvas/canvas.json` | design canvas source: 54 artboards and the board layout | copy of the [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) canvas, which stays the working copy | 528 KB in 55 files; see Design canvas copy below |
+| `docs/design/canvas/*.dc.html`, `docs/design/canvas/canvas.json` | design canvas source: 54 artboards and the board layout | copy of the [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) canvas, which stays the working copy | 525 KB in 55 files; see Design canvas copy below |
 
 (source: repo tree and file sizes, 2026-12-07; promo and weekly reports moved out of the research folder in WD-16, 2026-12-09)
 
