@@ -59,7 +59,7 @@
 
 ## Still open
 
-- P-02 in product v1 still says illustrations come from the web; it needs a revision draft for "we draw our own, generic per category, in the icons' one-line style". The "插画" row on the 来源 board can go once P-02 changes.
+- P-02 in product v1 still says illustrations come from the web; it needs a revision draft for "we draw our own, generic per category, in the icons' one-line style". The draft is in the session scratchpad (`drafts/2026-12-10-product-v1.md`), shown to the owner on 2026-12-11 and not yet approved; it is lost if the scratchpad is cleared. The "插画" row on the 来源 board can go once P-02 changes.
 - Q-41: whether places with a photo come first abroad; the owner decides after the test app.
 - Android Studio's first-run setup is downloading the SDK (a stale `.port` lock file from the first run blocked start-up and was deleted with the owner's approval).
 
