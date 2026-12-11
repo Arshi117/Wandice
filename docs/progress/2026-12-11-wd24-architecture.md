@@ -15,6 +15,7 @@
   - A-06 no translation service in v1 ("可以").
   - A-08 maps: Amap in mainland China, Google elsewhere, MapLibre with OpenStreetMap as the fallback abroad ("先接谷歌和高德").
   - A-09 six rules to keep providers switchable ("我觉得这些提议不错").
+- [Intent v2](../intent/2026-12-08-intent-v2.md): Q-16, Q-17, Q-20 and Q-22 marked answered, with the two architecture risks pointing to their decisions; no R item changed (owner approved: "同意", 2026-12-11).
 - Agent docs brought in line: [AGENTS.md](../../AGENTS.md) (the "no stack chosen" red line now points to `docs/architecture/`; route table links v1), [document-governance.md](../agents/document-governance.md) (architecture naming and A-IDs), [project-profile.md](../agents/project-profile.md) (stack, local tools, unknowns).
 
 ## Problems met
@@ -40,7 +41,6 @@
 
 ## Still open
 
-- Intent v2 section 7 still says "architecture step" for Q-16, Q-17, Q-20 and Q-22; marking them answered is a change to an owner-facing doc and waits for the owner's approval.
 - DESIGN.md: a small photographer credit line on cards with Google photos (A-03), to be proposed separately.
 - Installing Android Studio and the owner's sign-ups for Amap, Google Maps Platform and Supabase each need approval.
 

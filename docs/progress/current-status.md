@@ -15,7 +15,6 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 - WD-24 and WD-23: keep changing, or done.
 - Approval to install Android Studio, and your own sign-up for Amap (personal real-name), Google Maps Platform (card, with caps) and Supabase.
-- Approval to mark Q-16, Q-17, Q-20 and Q-22 answered in the intent doc (a change to an owner-facing doc).
 
 ## Next steps
 
