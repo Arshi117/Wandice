@@ -9,6 +9,8 @@
 - Private repo `Arshi117/Wandice-private` created on GitHub as private and pushed (first commit 44203cd); local folder `A:\Frank\AI\Wandice-private`, beside this repo, not inside it. It holds the weekly reports under `reports/weekly/` (the nine files moved unchanged), a README listing the folders for future private material (interviews, real-location tests, provider messages, account details) and ignore rules for secrets.
 - This repo: `docs/reports/` removed (README and nine report files). [document-governance.md](../agents/document-governance.md) now sends weekly reports and the private material to the private repo; [weekly-report.md](../agents/weekly-report.md) writes and commits reports there; the report rows left [asset-management.md](../agents/asset-management.md); [project-profile.md](../agents/project-profile.md) records the private repo and the new script path.
 
+- New rule, at the owner's request ("对于涉及隐私的文件或其他东西，在提交之前要问我，是直接正常推送到仓库，还是放到我们隐私的仓库里", placement approved "可以，加进 WD-29"): [AGENTS.md](../../AGENTS.md) red lines now say to ask before committing anything that may be private, public repo or Wandice-private; [document-governance.md](../agents/document-governance.md), Public or private, lists what may be private, what is not, and how to ask.
+
 ## Problems met
 
 - None.

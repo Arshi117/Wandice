@@ -25,6 +25,17 @@ Document types, locations, metadata, lifecycle, and one owner per rule. AGENTS.m
 This table is the one owner of where each kind of document goes. Folder README.md files give one line each for readers browsing the repo; keep them in step with this table.
 (source: owner decision, 2026-12-09, WD-14: project-map.md removed as a duplicate)
 
+### Public or private
+
+Before committing a file or a change that may be private, ask the owner whether it goes to this public repo or to Wandice-private; commit nothing of it until they answer.
+(source: owner request, 2026-12-11, WD-29)
+
+- May be private: names or words of real people other than public sources (friends, interviewees, the instructor), places the owner visited, real locations or coordinates of the owner or testers, phone screenshots, account and login details (which accounts, organisation and project names, signing fingerprints), messages with service providers, course material and feedback.
+- Not private: product, design and architecture content, sample data, public city names used as product requirements, public sources and their links. When unsure, ask.
+- Ask once per item, naming the file and the private parts, with three answers: public repo, Wandice-private, or public with the private parts left out. A change mixing both can be split: findings here, raw material there.
+- Secrets (passwords, API keys, tokens, keystores) go in neither repo; that needs no question.
+- The answer covers that item only; record it in the task's progress record.
+
 Language follows the owner's global CLAUDE.md (in ~/.claude) (English for docs; weekly reports to the instructor stay in Chinese at the owner's request). This repo sets no other language rule.
 (source: owner decision, 2026-12-09, WD-14)
 
