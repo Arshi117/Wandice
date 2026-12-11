@@ -1,20 +1,21 @@
 # Project profile
 
-verified: 2026-12-09 (WD-15) · owner rules: AGENTS.md
+verified: 2026-12-11 (WD-24) · owner rules: AGENTS.md
 
 ## Identity
 - Wandice (wander + dice, read "WAN-dice"): a mobile app; roll a dice, get one random nearby place as a photo card, swipe for the next (source: docs/research/2026-12-05-market-research.md D-01, D-05)
 - Requirements: R-01…R-22, confirmed 2026-12-08 (R-08 and R-12 reconfirmed 2026-12-09, WD-15); product facts live there, not here (source: docs/intent/2026-12-08-intent-v2.md header)
 
 ## Stack
-- None chosen: no app code, package manifest or build files; platform, stack and services are decided in the architecture step and recorded in `docs/architecture/` (source: repo tree 2026-12-09; AGENTS.md)
+- Chosen, no code yet: Android only, Kotlin with Jetpack Compose; place data from Amap (mainland China) and Google Places (elsewhere); login, sync and the place service on Supabase, Singapore. Details and reasons in [architecture v1](../architecture/2026-12-10-architecture-v1.md) (source: WD-24, owner 2026-12-11)
+- Local tools: Node.js 24 and Java 24 installed; Android Studio and the Android SDK not installed yet (source: checked 2026-12-11)
 - Repo tools are Python 3 scripts; `python3` is C:\msys64\mingw64\bin\python3.exe, Python 3.12 (source: checked 2026-12-07)
 
 ## Commands
 - check (the gate): `python3 scripts/verify_ai_document_authority.py` (source: docs/agents/validation.md)
 - claim a task ID: `python3 scripts/task_id.py claim --title … --slug … [--prefix …]` (source: scripts/task_id.py)
 - weekly report PNG pages: `python3 scripts/weekly_report_png.py docs/reports/weekly/<date>-weekly-report.md`; uses Edge at C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe (source: scripts/weekly_report_png.py, checked 2026-12-09)
-- build and test: none until app code exists (source: repo tree 2026-12-09)
+- build and test: none until app code exists (source: repo tree 2026-12-11)
 
 ## Conventions
 - language, commits, branches: owned by [document-governance.md](document-governance.md) (language) and [planning.md](planning.md) (commits, branches); base branch `main`
@@ -32,7 +33,8 @@ verified: 2026-12-09 (WD-15) · owner rules: AGENTS.md
 - local-only refs `refs/backup/pre-email-rewrite/*` and `refs/original/*` still hold the old school email: never push them (source: WD-11)
 
 ## Unknowns
-- platform (Q-16), place data and photo source and cost (Q-17), translation (Q-20), accounts and cloud storage (Q-22): for the architecture step (source: intent v2 section 7)
+- to check in the first test app: Amap's official SDK with our own pin and circle, Google's rating filter on unrated places, same places in Chinese and local language (source: architecture v1 sections 3 and 5)
+- whether Amap's free personal key may be used in a free trial app; Supabase reachability from mainland China (source: architecture v1 section 6)
 - interaction details Q-10…Q-15, Q-18, Q-19, Q-23, Q-24: for the product doc (source: intent v2 section 7)
 - whether Google works abroad on a Chinese SIM (source: research Appendix D)
 - Wandice trademark: a trademark agent search is needed before filing (source: intent v2 section 6)

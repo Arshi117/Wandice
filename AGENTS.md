@@ -11,7 +11,7 @@ This file holds only red lines and routes. Every detailed rule has one owner bel
 - Only the owner declares a task done; that sign-off also approves merging it into `main` and pushing `main`. Approving a draft, a merge or R-items is not sign-off ([planning](docs/agents/planning.md), Task lifecycle).
 - Keep the user's location and visited places private. Never commit secrets (`.env`, API keys) or large generated files; extend `.gitignore` when a new kind appears.
 - Preserve unrelated changes and user data. Read a file you did not create in this task before overwriting it. Never create a git repo inside this one.
-- No tech stack is chosen. Do not pick a language, framework, platform or external service yourself; propose it.
+- The stack and services are the accepted records in `docs/architecture/`. Do not add or change a language, framework, platform or external service yourself; propose it.
 - An R item is confirmed only when the owner says "confirm R-xx to R-yy" / "确认 R-xx 到 R-yy" or names the IDs; build nothing on a draft item.
 - Owner-facing docs (intent, product, plans, research) are shown as drafts and written only after approval ([draft review](docs/agents/document-governance.md)).
 - Chat history from other sessions is not a handoff source.
@@ -29,6 +29,6 @@ This file holds only red lines and routes. Every detailed rule has one owner bel
 | Continuing work or finding history | [current status](docs/progress/current-status.md), then [task index](docs/plans/task-index.md) | Where the project stands now; every task and its record |
 | Product, design or code work | `docs/intent/` | Confirmed R-items |
 | Anything an owner decision D-01… covers | `docs/research/2026-12-05-market-research.md`, Decision log | Owner decisions; ask before contradicting one |
-| Choosing a language, framework, platform or service | `docs/architecture/` | Accepted choices (none yet) |
+| Choosing a language, framework, platform or service | `docs/architecture/` | Accepted choices: [architecture v1](docs/architecture/2026-12-10-architecture-v1.md) |
 
 Validate doc changes with `python3 scripts/verify_ai_document_authority.py`.
