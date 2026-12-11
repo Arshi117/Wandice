@@ -1,8 +1,7 @@
 # WD-24 · Architecture
 
 - Date: 2026-12-11 (started 2026-12-10)
-- Status: done.
-- Owner sign-off: "WD-24 完成" (2026-12-11). Merged into `main` and `main` pushed.
+- Status: in progress (written; waiting for the owner's sign-off).
 
 ## What was done
 
