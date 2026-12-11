@@ -1,7 +1,8 @@
 # WD-24 · Architecture
 
 - Date: 2026-12-11 (started 2026-12-10)
-- Status: in progress (written; waiting for the owner's sign-off).
+- Status: done.
+- Owner sign-off: "WD-24 完成" (2026-12-11).
 
 ## What was done
 
@@ -67,4 +68,4 @@
 
 ## Next step
 
-Build the throwaway test app (architecture v1 section 5).
+The test app is done (WD-26). Next: build the place service and the first real card (architecture v1 section 5, step 4).
