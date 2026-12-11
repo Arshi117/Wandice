@@ -7,8 +7,9 @@ verified: 2026-12-11 (WD-24) · owner rules: AGENTS.md
 - Requirements: R-01…R-22, confirmed 2026-12-08 (R-08 and R-12 reconfirmed 2026-12-09, WD-15); product facts live there, not here (source: docs/intent/2026-12-08-intent-v2.md header)
 
 ## Stack
-- Chosen, no code yet: Android only, Kotlin with Jetpack Compose; place data from Amap (mainland China) and Google Places (elsewhere); login, sync and the place service on Supabase, Singapore. Details and reasons in [architecture v1](../architecture/2026-12-10-architecture-v1.md) (source: WD-24, owner 2026-12-11)
-- Local tools: Node.js 24 and Java 24 installed; Android Studio and the Android SDK not installed yet (source: checked 2026-12-11)
+- Chosen, no code yet: Android only, Kotlin with Jetpack Compose; place data from Amap (mainland China) and Tripadvisor Content API (elsewhere); maps from Amap (mainland China) and MapLibre with OpenFreeMap (elsewhere); login, sync and the place service on Supabase, Singapore; free allowances only, no prepayment. Details and reasons in [architecture v1](../architecture/2026-12-10-architecture-v1.md) (source: WD-24, owner 2026-12-11)
+- Local tools: Node.js 24 and Java 24 installed; Android Studio 2026.2 installed at `C:\Program Files\Android\Android Studio` with its own Java 25; the Android SDK is not downloaded until its first-run setup (source: checked 2026-12-11)
+- Accounts: Amap personal developer (certified); Google Cloud project `wandice` without billing, unused in v1; Tripadvisor and Supabase not signed up yet (source: WD-24, 2026-12-11)
 - Repo tools are Python 3 scripts; `python3` is C:\msys64\mingw64\bin\python3.exe, Python 3.12 (source: checked 2026-12-07)
 
 ## Commands
@@ -33,9 +34,9 @@ verified: 2026-12-11 (WD-24) · owner rules: AGENTS.md
 - local-only refs `refs/backup/pre-email-rewrite/*` and `refs/original/*` still hold the old school email: never push them (source: WD-11)
 
 ## Unknowns
-- to check in the first test app: Amap's official SDK with our own pin and circle, Google's rating filter on unrated places, same places in Chinese and local language (source: architecture v1 sections 3 and 5)
+- to check in the first test app: Amap's official SDK with our own pin and circle, Tripadvisor's coverage and Chinese names in Kuala Lumpur, same places in Chinese and local language, which OpenStreetMap-based place-name search to use (source: architecture v1 sections 3 and 5)
 - whether Amap's free personal key may be used in a free trial app; Supabase reachability from mainland China (source: architecture v1 section 6)
 - interaction details Q-10…Q-15, Q-18, Q-19, Q-23, Q-24: for the product doc (source: intent v2 section 7)
-- whether Google works abroad on a Chinese SIM (source: research Appendix D)
+- whether our place service (Supabase, Singapore) is reachable abroad on a Chinese SIM (source: research Appendix D, architecture v1 A-05)
 - Wandice trademark: a trademark agent search is needed before filing (source: intent v2 section 6)
 - user validation (interviews, manual draws) has not run; H2 "one at a time" has no evidence (source: research Appendix B, C)

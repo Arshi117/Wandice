@@ -15,8 +15,17 @@
   - A-06 no translation service in v1 ("可以").
   - A-08 maps: Amap in mainland China, Google elsewhere, MapLibre with OpenStreetMap as the fallback abroad ("先接谷歌和高德").
   - A-09 six rules to keep providers switchable ("我觉得这些提议不错").
+- Revision, same day: Google's billing asked for a prepayment the owner cannot make ("google要我预付，我没钱"); Amap's service abroad starts at ¥12,000. Abroad now uses Tripadvisor Content API for places (5,000 free calls a month, card with a daily budget, no prepayment) and MapLibre with OpenFreeMap for the map; Google moved to "later, with a budget". A-03, A-04, A-05, A-06, A-08, A-09 and sections 1, 5, 6 and 7 rewritten; draft approved ("用 Tripadvisor", then "确认，存吧").
+- Set-up with the owner: Android Studio installed by winget (owner: "搞吧"); Amap personal developer certified by the owner; Google Cloud project `wandice` created, the auto-made unrestricted key deleted, billing not linked.
 - [Intent v2](../intent/2026-12-08-intent-v2.md): Q-16, Q-17, Q-20 and Q-22 marked answered, with the two architecture risks pointing to their decisions; no R item changed (owner approved: "同意", 2026-12-11).
-- Agent docs brought in line: [AGENTS.md](../../AGENTS.md) (the "no stack chosen" red line now points to `docs/architecture/`; route table links v1), [document-governance.md](../agents/document-governance.md) (architecture naming and A-IDs), [project-profile.md](../agents/project-profile.md) (stack, local tools, unknowns).
+- Agent docs brought in line: [AGENTS.md](../../AGENTS.md) (the "no stack chosen" red line now points to `docs/architecture/`; route table links v1; the paid-API example names Tripadvisor and Amap), [document-governance.md](../agents/document-governance.md) (architecture naming and A-IDs), [project-profile.md](../agents/project-profile.md) (stack, local tools, accounts, unknowns).
+
+## Problems met (revision)
+
+- Problem: Google Maps Platform's billing account showed "Your free trial requires a prepayment" and "This billing account is closed"; the owner cannot prepay.
+  - Status: solved by changing the source abroad
+  - How it was solved: rechecked the screened sources for one that is free with no prepayment; Amap abroad is paid from ¥12,000; Tripadvisor's FAQ, caching policy and endpoint pages were read with obscura and the owner chose Tripadvisor.
+  - Ask the instructor: no
 
 ## Problems met
 
@@ -37,13 +46,13 @@
 
 - Sources for every price and rule are listed in architecture v1 section 7 (checked 2026-12-10 and 2026-12-11).
 - `python3 scripts/verify_ai_document_authority.py`: passed (104 references in 11 files).
-- Not done: nothing installed, signed up for or called; no app code.
+- Not done: no API called; Tripadvisor and Supabase not signed up for; Android SDK not downloaded; no app code.
 
 ## Still open
 
-- DESIGN.md: a small photographer credit line on cards with Google photos (A-03), to be proposed separately.
-- Installing Android Studio and the owner's sign-ups for Amap, Google Maps Platform and Supabase each need approval.
+- DESIGN.md: cards abroad must show Tripadvisor's logo and bubble rating image, loaded from Tripadvisor (A-03), to be proposed separately.
+- Android Studio's first-run setup, and the owner's sign-ups for Tripadvisor (card entered by the owner, low daily budget) and Supabase.
 
 ## Next step
 
-Install Android Studio and build the throwaway test app (architecture v1 section 5).
+Build the throwaway test app (architecture v1 section 5).
