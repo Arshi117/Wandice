@@ -33,3 +33,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-26 | Throwaway test app: Amap map, pin, circle, search, one card | `claude/wd-26-amap-test-app` | 2026-12-11 | done |
 | WD-27 | Privacy policy, user agreement and in-app privacy notice | `claude/wd-27-privacy-docs` | 2026-12-11 | done |
 | WD-28 | Defer privacy-text placeholders until launch | `claude/wd-28-defer-privacy-placeholders` | 2026-12-11 | done |
+| WD-29 | Private repo Wandice-private for weekly reports and private material | `claude/wd-29-private-repo` | 2026-12-11 | in progress |
