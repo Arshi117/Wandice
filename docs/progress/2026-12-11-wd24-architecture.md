@@ -59,7 +59,7 @@
 
 ## Still open
 
-- P-02 in product v1 still says illustrations come from the web; it needs a revision draft for "we draw our own, generic per category, in the icons' one-line style". The draft is in the session scratchpad (`drafts/2026-12-10-product-v1.md`), shown to the owner on 2026-12-11 and not yet approved; it is lost if the scratchpad is cleared. The "插画" row on the 来源 board can go once P-02 changes.
+- P-02: the revision ("we draw our own, three general scenes per category in the icons' one-line style, picked at random") is written into [product v1](../product/2026-12-10-product-v1.md) as a draft after the owner approved the draft ("Approve draft", 2026-12-11); it is not confirmed until the owner says "确认 P-02". Its rule for illustrations under 全部 (food places by the time of day, others 耍起) is the agent's proposal. After confirmation, the "插画" row on the 来源 board goes and the surface contracts' "Sourcing and licences still follow P-02" line is updated.
 - Q-41: whether places with a photo come first abroad; the owner decides after the test app.
 - Android Studio's first-run setup is downloading the SDK (a stale `.port` lock file from the first run blocked start-up and was deleted with the owner's approval).
 
