@@ -1,7 +1,8 @@
 # WD-23 · Remove stale worktree item from current status
 
 - Date: 2026-12-10
-- Status: in progress.
+- Status: done.
+- Owner sign-off: "确认" (2026-12-11, answering whether WD-23 is done). Merged into `main` and `main` pushed.
 
 ## What was done
 

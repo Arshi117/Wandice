@@ -1,0 +1,2 @@
+# Design canvas copy: keep bytes identical to the canvas (sha256 check in docs/agents/asset-management.md)
+docs/design/canvas/** -text
