@@ -1,6 +1,8 @@
 # WD-27 Privacy policy, user agreement and in-app privacy notices
 
-Date: 2026-12-11 · Status: in progress · Branch: `claude/wd-27-privacy-docs`
+Date: 2026-12-11 · Status: done · Branch: `claude/wd-27-privacy-docs`
+
+Owner sign-off: "WD-27 完成" (2026-12-11).
 
 ## What was done
 
