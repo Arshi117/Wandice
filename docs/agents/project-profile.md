@@ -20,6 +20,7 @@ verified: 2026-12-11 (WD-24) · owner rules: AGENTS.md
 - weekly report PNG pages: `python3 scripts/weekly_report_png.py A:/Frank/AI/Wandice-private/reports/weekly/<date>-weekly-report.md` (reports live in the private repo since WD-29); uses Edge at C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe (source: scripts/weekly_report_png.py, checked 2026-12-09)
 - build and test: none until app code exists (source: repo tree 2026-12-11)
 - test app build (WD-26): in `prototypes/amap-test-app/`, set `JAVA_HOME` to `C:\Program Files\Android\Android Studio\jbr`, run `gradlew.bat assembleDebug`; the Amap key goes in its git-ignored `local.properties` as `AMAP_KEY=` (source: WD-26)
+- OpenStreetMap data checks (WD-30): `python3 prototypes/osm-checks/osm_check.py places|search --out <folder outside the repo>`; calls free public servers only; public Overpass servers may take 40 s or fail, the script falls back to a second one (source: WD-30)
 - test app on the emulator (WD-26): Amap's map library is ARM-only, so the APK keeps only `arm64-v8a` and the x86_64 emulator translates it; with only Android API 37.0 installed, Compose BOM 2026.12.00 does not build, 2026.09.00 does (source: WD-26, checked 2026-12-11)
 
 ## Conventions
@@ -39,7 +40,7 @@ verified: 2026-12-11 (WD-24) · owner rules: AGENTS.md
 - local-only refs `refs/backup/pre-email-rewrite/*` and `refs/original/*` still hold the old school email: never push them (source: WD-11)
 
 ## Unknowns
-- to check in the first test app: Amap's official SDK with our own pin and circle, OpenStreetMap tag lists, photo share and Chinese names in Kuala Lumpur, same places in Chinese and local language, which OpenStreetMap-based place-name search to use (source: architecture v1 sections 3 and 5)
+- OpenStreetMap tag lists, photo share, Chinese names and place-name search were measured in WD-30 (Kuala Lumpur and Berlin samples); open: the owner's choices listed in [its record](../progress/2026-12-11-wd30-osm-checks.md), and Overpass speed from Singapore (source: WD-30)
 - whether Amap's free personal key may be used in a free trial app; Supabase reachability from mainland China (source: architecture v1 section 6)
 - interaction details Q-10…Q-15, Q-18, Q-19, Q-23, Q-24: for the product doc (source: intent v2 section 7)
 - whether our place service (Supabase, Singapore) is reachable abroad on a Chinese SIM (source: research Appendix D, architecture v1 A-05)
