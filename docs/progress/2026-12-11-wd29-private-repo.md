@@ -1,7 +1,8 @@
 # WD-29 · Private repo for weekly reports and private material
 
 - Date: 2026-12-11
-- Status: in progress (waiting for the owner's sign-off).
+- Status: done.
+- Owner sign-off: "WD-29 完成" (2026-12-11).
 
 ## What was done
 
