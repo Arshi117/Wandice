@@ -46,3 +46,8 @@ tmp/
 
 # Task worktrees made by scripts/task_id.py and the Claude app
 .claude/worktrees/
+
+# Android local settings and signing keys
+local.properties
+*.jks
+*.keystore

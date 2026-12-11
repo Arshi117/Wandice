@@ -7,7 +7,8 @@ verified: 2026-12-09 (WD-15) · owner rules: AGENTS.md
 - Requirements: R-01…R-22, confirmed 2026-12-08 (R-08 and R-12 reconfirmed 2026-12-09, WD-15); product facts live there, not here (source: docs/intent/2026-12-08-intent-v2.md header)
 
 ## Stack
-- None chosen: no app code, package manifest or build files; platform, stack and services are decided in the architecture step and recorded in `docs/architecture/` (source: repo tree 2026-12-09; AGENTS.md)
+- None chosen: no app code; platform, stack and services are decided in the architecture step and recorded in `docs/architecture/` (source: repo tree 2026-12-09; AGENTS.md)
+- `prototypes/amap-test-app/` is a throwaway Android test (Kotlin, Compose, Amap SDK), not the app; it does not choose the stack (source: WD-26)
 - Repo tools are Python 3 scripts; `python3` is C:\msys64\mingw64\bin\python3.exe, Python 3.12 (source: checked 2026-12-07)
 
 ## Commands
@@ -15,6 +16,8 @@ verified: 2026-12-09 (WD-15) · owner rules: AGENTS.md
 - claim a task ID: `python3 scripts/task_id.py claim --title … --slug … [--prefix …]` (source: scripts/task_id.py)
 - weekly report PNG pages: `python3 scripts/weekly_report_png.py docs/reports/weekly/<date>-weekly-report.md`; uses Edge at C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe (source: scripts/weekly_report_png.py, checked 2026-12-09)
 - build and test: none until app code exists (source: repo tree 2026-12-09)
+- test app build (WD-26): in `prototypes/amap-test-app/`, set `JAVA_HOME` to `C:\Program Files\Android\Android Studio\jbr`, run `gradlew.bat assembleDebug`; the Amap key goes in its git-ignored `local.properties` as `AMAP_KEY=` (source: WD-26)
+- test app on the emulator (WD-26): Amap's map library is ARM-only, so the APK keeps only `arm64-v8a` and the x86_64 emulator translates it; with only Android API 37.0 installed, Compose BOM 2026.12.00 does not build, 2026.09.00 does (source: WD-26, checked 2026-12-11)
 
 ## Conventions
 - language, commits, branches: owned by [document-governance.md](document-governance.md) (language) and [planning.md](planning.md) (commits, branches); base branch `main`
