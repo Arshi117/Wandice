@@ -10,7 +10,7 @@ verified: 2026-12-11 (WD-24) · owner rules: AGENTS.md
 - Chosen, no code yet: Android only, Kotlin with Jetpack Compose; place data from Amap (mainland China) and OpenStreetMap with Wikimedia Commons photos (elsewhere); maps from Amap (mainland China) and MapLibre with OpenFreeMap (elsewhere); login, sync and the place service on Supabase, Singapore; free services only, no budget. Details and reasons in [architecture v1](../architecture/2026-12-10-architecture-v1.md) (source: WD-24, owner 2026-12-11)
 - Local tools: Node.js 24 and Java 24 installed; Android Studio 2026.2 installed at `C:\Program Files\Android\Android Studio` with its own Java 25; the Android SDK is not downloaded until its first-run setup (source: checked 2026-12-11)
 - App package name (Android application ID): `app.wandice` (source: owner, "可以", 2026-12-11)
-- Accounts: Amap personal developer (certified); Google Cloud project `wandice` without billing, unused in v1; Supabase not signed up yet; OpenStreetMap needs no account (source: WD-24, 2026-12-11)
+- Accounts: Amap personal developer (certified); Google Cloud project `wandice` without billing, unused in v1; Supabase organization `Wandice` (Free) with project `wandice` in Singapore, signed in with the owner's GitHub; RLS on new tables on, automatic API access for new tables off; database password kept by the owner only; OpenStreetMap needs no account (source: WD-24, 2026-12-11)
 - Repo tools are Python 3 scripts; `python3` is C:\msys64\mingw64\bin\python3.exe, Python 3.12 (source: checked 2026-12-07)
 
 ## Commands
