@@ -58,6 +58,7 @@
 
 ## Still open
 
+- Category illustrations: the owner decided "插画我们自己画" in the one-line style of the in-app icons (2026-12-11). Three breakfast samples are on the canvas ("插画 · 早餐 1/3…3/3") for review. P-02 in product v1 still says illustrations come from the web; it needs a revision draft, and the "插画" row on the 来源 board can go once P-02 changes.
 - Q-41: whether places with a photo come first abroad; the owner decides after the test app.
 - Android Studio's first-run setup is downloading the SDK (a stale `.port` lock file from the first run blocked start-up and was deleted with the owner's approval).
 
