@@ -1,7 +1,48 @@
 {
-  "v": 3,
   "attachments": {},
   "boards": {
+    "B-Liked.dc.html": {
+      "h": 844,
+      "title": "复古海报 · 喜欢",
+      "w": 390,
+      "x": 1410,
+      "y": 5400
+    },
+    "B-Main.dc.html": {
+      "h": 844,
+      "title": "复古海报 · 卡片",
+      "w": 390,
+      "x": 0,
+      "y": 5400
+    },
+    "B-Map.dc.html": {
+      "h": 844,
+      "title": "复古海报 · 地图",
+      "w": 390,
+      "x": 470,
+      "y": 5400
+    },
+    "B-Me.dc.html": {
+      "h": 844,
+      "title": "复古海报 · 我的",
+      "w": 390,
+      "x": 940,
+      "y": 5400
+    },
+    "Card-Abroad-NoPhoto.dc.html": {
+      "h": 844,
+      "title": "卡片 · 海外 · 没有照片",
+      "w": 390,
+      "x": 7550,
+      "y": 300
+    },
+    "Card-Abroad-Photo.dc.html": {
+      "h": 844,
+      "title": "卡片 · 海外 · 有照片（署名）",
+      "w": 390,
+      "x": 7080,
+      "y": 300
+    },
     "Card-AllSeen.dc.html": {
       "h": 844,
       "title": "卡片 · 都滑完了",
@@ -102,6 +143,13 @@
       "x": 0,
       "y": 300
     },
+    "Map-Abroad.dc.html": {
+      "h": 844,
+      "title": "地图 · 海外（OSM 署名）",
+      "w": 390,
+      "x": 2820,
+      "y": 1604
+    },
     "Map-Category.dc.html": {
       "h": 844,
       "is_interactive": true,
@@ -159,6 +207,13 @@
       "x": 1410,
       "y": 1604
     },
+    "Me-DisplayBottom.dc.html": {
+      "h": 844,
+      "title": "我的 · 显示 · 拉到底",
+      "w": 390,
+      "x": 2820,
+      "y": 2908
+    },
     "Me-Later.dc.html": {
       "h": 844,
       "title": "以后版本 · 我的（有去过和开关）",
@@ -201,6 +256,13 @@
       "x": 470,
       "y": 2908
     },
+    "Me-Sources.dc.html": {
+      "h": 844,
+      "title": "我的 · 来源",
+      "w": 390,
+      "x": 3290,
+      "y": 2908
+    },
     "Me-Visited.dc.html": {
       "h": 844,
       "title": "以后版本 · 去过列表",
@@ -235,34 +297,6 @@
       "w": 1224,
       "x": 1304,
       "y": 4212
-    },
-    "B-Main.dc.html": {
-      "h": 844,
-      "title": "复古海报 · 卡片",
-      "w": 390,
-      "x": 0,
-      "y": 5400
-    },
-    "B-Map.dc.html": {
-      "h": 844,
-      "title": "复古海报 · 地图",
-      "w": 390,
-      "x": 470,
-      "y": 5400
-    },
-    "B-Me.dc.html": {
-      "h": 844,
-      "title": "复古海报 · 我的",
-      "w": 390,
-      "x": 940,
-      "y": 5400
-    },
-    "B-Liked.dc.html": {
-      "h": 844,
-      "title": "复古海报 · 喜欢",
-      "w": 390,
-      "x": 1410,
-      "y": 5400
     }
   },
   "createdOnFiles": {
@@ -391,8 +425,14 @@
     "Card-Visited.dc.html",
     "Me-Later.dc.html",
     "Me-Visited.dc.html",
-    "Me-VisitedEmpty.dc.html"
+    "Me-VisitedEmpty.dc.html",
+    "Card-Abroad-Photo.dc.html",
+    "Card-Abroad-NoPhoto.dc.html",
+    "Map-Abroad.dc.html",
+    "Me-DisplayBottom.dc.html",
+    "Me-Sources.dc.html"
   ],
   "pages": [],
-  "title": "Wandice v1 wireframes"
+  "title": "Wandice v1 wireframes",
+  "v": 3
 }

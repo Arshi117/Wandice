@@ -17,6 +17,7 @@
   - A-09 six rules to keep providers switchable ("我觉得这些提议不错").
 - Revision, same day: Google's billing asked for a prepayment the owner cannot make ("google要我预付，我没钱"); Amap's service abroad starts at ¥12,000. First moved abroad to Tripadvisor ("用 Tripadvisor", draft approved "确认，存吧"); opening its sign-up page showed that the free Content API ended on 2026-08-31 and its successor Terra gives only 1,000 free places per account. Abroad then moved to OpenStreetMap for places, Wikimedia Commons for photos where a place links to one, and MapLibre with OpenFreeMap for the map; Google and Tripadvisor are "later, with a budget" (owner: "先用这个吧", draft approved "确认，存吧"). A-03, A-04, A-05, A-06, A-07, A-08, A-09 and sections 1, 2, 5, 6 and 7 rewritten; new open question Q-41 (photo places first abroad?).
 - [Surface contracts](../design/surface-contracts.md): card and map rules for places abroad settled (photo credit line, "来源" page, "—" for rating and cost, several illustrations per category, OpenStreetMap credit on the map); draft approved ("设计提案确认，存吧").
+- [Design canvas](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o): five artboards drawn for places abroad at the owner's request ("这个打开画布，我们画一下吧"): two card states, the map credit, the bottom of 显示 and the 来源 page; the repo copy in `docs/design/canvas/` refreshed (sha256 matched). Main merged into this branch first to bring in WD-23 and WD-25.
 - App package name `app.wandice` (owner: "可以"); needed with the debug signature fingerprint for the Amap Android key.
 - Set-up with the owner: Android Studio installed by winget (owner: "搞吧") and opened for its first-run setup; Supabase organization `Wandice` and project `wandice` (Free, Singapore) created: the form filled in at the owner's request ("你帮我选好来吧"), the database password set and the project created by the owner, RLS on new tables turned on; Amap personal developer certified by the owner; Google Cloud project `wandice` created, the auto-made unrestricted key deleted, billing not linked.
 - [Intent v2](../intent/2026-12-08-intent-v2.md): Q-16, Q-17, Q-20 and Q-22 marked answered, with the two architecture risks pointing to their decisions; no R item changed (owner approved: "同意", 2026-12-11).
@@ -57,7 +58,6 @@
 
 ## Still open
 
-- Artboards on the design canvas for the settled card credit line, the "来源" page and the map credit.
 - Q-41: whether places with a photo come first abroad; the owner decides after the test app.
 - Android Studio's first-run setup is downloading the SDK (a stale `.port` lock file from the first run blocked start-up and was deleted with the owner's approval).
 

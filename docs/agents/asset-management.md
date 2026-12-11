@@ -22,7 +22,7 @@ Registry and rules for images, icons, symbols, colors, sounds, video, models, da
 | `docs/assets/icons/app-icon.svg` | app icon (final, WD-22) | source | 4 KB, 120x120 viewBox, square full bleed; see [themes.md](../design/themes.md), Icons |
 | `docs/assets/icons/app-icon-1024.png` | app icon, square full bleed for app stores | derived from the SVG above | 57 KB, 1024x1024; regenerate by wrapping the SVG in an HTML page with no margin and running headless Edge: `msedge --headless --hide-scrollbars --force-device-scale-factor=1 --window-size=1024,1024 --screenshot=<png> file:///<html>` |
 | `docs/assets/icons/app-icon-rounded-1024.png` | app icon, rounded preview | derived from the SVG above with a 27/120 corner radius and a faint edge | 77 KB, 1024x1024; same headless Edge command |
-| `docs/design/canvas/*.dc.html`, `docs/design/canvas/canvas.json` | design canvas source: 37 artboards and the board layout | copy of the [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) canvas, which stays the working copy | 426 KB in 38 files; see Design canvas copy below |
+| `docs/design/canvas/*.dc.html`, `docs/design/canvas/canvas.json` | design canvas source: 42 artboards and the board layout | copy of the [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) canvas, which stays the working copy | 460 KB in 43 files; see Design canvas copy below |
 
 (source: repo tree and file sizes, 2026-12-07; promo and weekly reports moved out of the research folder in WD-16, 2026-12-09)
 
@@ -30,7 +30,7 @@ Registry and rules for images, icons, symbols, colors, sounds, video, models, da
 
 `docs/design/canvas/` holds the canvas's own files exactly as the canvas serves them in its project folder, so the design survives if the canvas is lost. No PNG renders are kept (owner: "存源文件", 2026-12-10, WD-25).
 
-- Copied: canvas version `1796901867-d987`, 2026-12-10, WD-25; every file's sha256 matched the canvas's.
+- Copied: canvas version `1796901867-d987`, 2026-12-10, WD-25; refreshed at version `1796965961-dd46`, 2026-12-11, WD-24 (five artboards for places abroad added, `canvas.json` updated, every other file unchanged); every file's sha256 matched the canvas's.
 - Not copied: the canvas runtime (`support.js` and the type's other files, which belong to the canvas type, not to this canvas) and the canvas comments. Opened straight from disk, a board will not render correctly; it is meant to be republished, not viewed.
 - Refresh after the canvas changes: list the canvas files (`list_files` on the canvas), download every file in its project folder (`read_file` with `paths`), copy them here unchanged, and compare sha256 with the listing. File names keep the canvas's names, because a rename deletes and re-adds the board on the canvas.
 - Restore: create a new canvas of the same type and publish these files to its project folder with the same names. Not tried yet.
