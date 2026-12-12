@@ -13,6 +13,8 @@
   - Baidu 百度: free only for non-commercial use; its licence is sold to companies only. Dropped.
   - OpenStreetMap in mainland China: no licence question, but sparse. Central Guilin (latitude 25.24–25.32, longitude 110.26–110.33, one public Overpass query): 137 food places (54 with a Chinese name, 0 photo links, 10 with hours) and 110 places to go (30 Chinese names, 14 photo links, 7 with hours), against 3,173 food places in a similar Kuala Lumpur area. Wikimedia photos are reported blocked in mainland China.
 
+- Owner decision: no Tencent either, and no question to Tencent ("这个就不问了，我们不用腾讯", 2026-12-12). With Amap, Baidu and Tencent out, mainland China has no licensed Chinese map source in v1; what is left is OpenStreetMap, with the extra free sources tested in WD-32. The architecture revision waits for WD-30 and WD-32.
+
 ## Problems met
 
 - Problem: Amap's free personal quota does not cover this app, and calls from outside mainland China must be paid.
@@ -28,9 +30,9 @@
 
 ## Still open
 
-- Ask Tencent whether a personal developer outside mainland China may use the free quota for a free app shared with about 20 friends.
-- Then draft the architecture v1 revision (A-03, A-08, the liked-place storage) for the owner's review.
+- Draft the architecture revision for the owner's review once WD-30 and WD-32 are settled: mainland China on OpenStreetMap (A-03, A-04, A-05), the map in mainland China (A-08), liked places, and photos served through our place service because Wikimedia is reported blocked in mainland China.
+- Amap leftovers to retire after the revision: the Amap SDK in the privacy texts (WD-27), the Amap credit in the surface contracts and canvas, the WD-26 test app, the Amap key in the Amap console and in the local `local.properties`.
 
 ## Next step
 
-The owner asks Tencent (draft question given in chat).
+Draft the architecture revision after WD-30 and WD-32.

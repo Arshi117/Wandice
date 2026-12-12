@@ -14,11 +14,11 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- Ask Tencent whether a personal developer outside mainland China may use its free quota for this app (WD-31).
+- Nothing.
 
 ## Next steps
 
-1. Choose the mainland China source (Tencent, or OpenStreetMap everywhere) and revise architecture v1 (WD-31); then build the place service and the first real card; choose the Q-33 haptics.
+1. Revise architecture v1 with OpenStreetMap in mainland China too (Amap, Baidu and Tencent out; WD-31, after WD-30 and WD-32); then build the place service and the first real card; choose the Q-33 haptics.
 2. Before the trial: test Supabase from mainland China.
 3. Run user interviews and manual draws with the WD-02 [interview questions](../research/2026-12-07-interview-attitude-questions.md); results may change R items (especially H2, "one at a time").
 
