@@ -37,3 +37,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-30 | OpenStreetMap data checks | `claude/wd-30-osm-checks` | 2026-12-11 | in progress |
 | WD-31 | Replace Amap in mainland China | `claude/wd-31-replace-amap` | 2026-12-11 | in progress |
 | WD-32 | Multi-source place and photo test | `claude/wd-32-multi-source-test` | 2026-12-11 | in progress |
+| WD-33 | init-project skill | `claude/wd-33-init-project-skill` | 2026-12-12 | in progress |
