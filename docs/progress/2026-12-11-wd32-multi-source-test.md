@@ -56,11 +56,33 @@ Nearby photos are mostly street views and panoramas, not the place. The name che
 - Overture holds no Chinese name field; Chinese appears only inside the main name ("Thean Hou Temple Malaysia（雪隆海南会馆天后宫）").
 - About 2% of Overture's records here come from Foursquare already (Apache-2.0 licence).
 
+### Card preview with the sources merged (2026-12-12)
+
+[`card_preview.py`](../../prototypes/multi-source/card_preview.py) merges OpenStreetMap and Overture (duplicates and small memorials removed), adds Commons photos (linked to the place, via Wikidata, or within 30 m) and Wikivoyage introductions, draws 24 random cards per city and category from a start point at the centre, and writes an HTML page of cards (kept out of the repo: it shows other people's photos).
+
+| | places to draw | of them from Overture | linked photo | nearby photo | no photo | Wikivoyage intro |
+|---|---|---|---|---|---|---|
+| Kuala Lumpur food | 4,990 | 2,890 | 0 | 10 | 14 | 0 |
+| Kuala Lumpur places to go | 863 | 645 | 1 | 10 | 13 | 2 |
+| Guilin food | 122 | 30 | 0 | 4 | 20 | 0 |
+| Guilin places to go | 123 | 58 | 4 | 5 | 15 | 1 |
+
+Checked by file name (the preview pane blocks outside images, so not by eye):
+
+- Linked photos: 5 of 5 show the place.
+- Nearby photos for food places: 0 of 14 show the place (a temple, a mall interior, a limousine, a bus, a monorail entrance, a city panorama).
+- Nearby photos for places to go: about 9 of 15 show the place or its park (Forest in the City, the Fatima church courtyard, the Hibiscus Garden, the Petronas towers, 古南门, 靖江王府 for 承运门, General Fubo); the rest show something else nearby.
+- The pool still holds non-places such as condominiums (Vipod Residences, Sky Box) under places to go.
+
 ## Problems met
 
 - Problem: Commons answered 429 (too many requests) to 69 of 200 photo queries at one request a second.
   - Status: solved for the check; open for the real pipeline.
   - How it was solved: three seconds between requests and retries after 10, 30 and 60 s; the rerun answered all 200. The real pipeline must pace itself and send a User-Agent with contact details (owner to choose the contact).
+  - Ask the instructor: no
+- Problem: the app's browser pane blocks images from outside sites, so the card preview could not be checked by eye there.
+  - Status: open.
+  - How it was solved: photos were judged by their Commons file names; the owner opens the page in an ordinary browser.
   - Ask the instructor: no
 - Problem: the repo's Python (MSYS2) cannot install DuckDB wheels.
   - Status: solved.

@@ -64,7 +64,10 @@ def run_osm(out):
             places.append({"id": f"{e['type']}/{e['id']}", "cat": cat, "name": t.get("name"),
                            "name_zh": t.get("name:zh"), "lat": c["lat"], "lon": c["lon"],
                            "historic": t.get("historic"), "memorial": t.get("memorial"),
-                           "wikidata": t.get("wikidata")})
+                           "wikidata": t.get("wikidata"), "commons": t.get("wikimedia_commons"),
+                           "hours": t.get("opening_hours"),
+                           "kind": t.get("amenity") or t.get("tourism") or t.get("leisure") or t.get("historic"),
+                           "cuisine": t.get("cuisine")})
         json.dump(places, open(f"{out}/osm-{city}.json", "w", encoding="utf-8"), ensure_ascii=False)
         print(city, len(places), "places;", sum(p["cat"] == "food" for p in places), "food")
         time.sleep(3)
