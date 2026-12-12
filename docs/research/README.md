@@ -1,1 +1,1 @@
-# research — Market and user research: step-0 market research, decisions D-01…, competitors, hypotheses, validation plan, interview questions.
+# research — Market, user and technical research: step-0 market research, decisions D-01…, competitors, hypotheses, validation plan, interview questions, data-source tests. New files: `YYYY-MM-DD-<market|user|tech>-<name>.md`.
