@@ -74,6 +74,12 @@ Checked by file name (the preview pane blocks outside images, so not by eye):
 - Nearby photos for places to go: about 9 of 15 show the place or its park (Forest in the City, the Fatima church courtyard, the Hibiscus Garden, the Petronas towers, 古南门, 靖江王府 for 承运门, General Fubo); the rest show something else nearby.
 - The pool still holds non-places such as condominiums (Vipod Residences, Sky Box) under places to go.
 
+### After the preview (2026-12-12)
+
+- Owner decisions: food cards use no Commons photos for now, linked or nearby ("所有餐馆照片先不用这个数据源，我们再想别的办法"); places to go keep Commons photos, and non-places such as residential buildings are to be filtered out later. Richer category illustrations are recorded as a proposal ("这个可以有，可以把它标记成提议"), not decided.
+- KartaView (Grab's open street-level photos), terms read on kartaview.org/terms: the street images are under CC BY-SA 4.0 and "You are free to copy, distribute, transmit and adapt data on KartaView" with the credit "© Grab and KartaView Contributors". The licence allows commercial use. Not checked: its API, rate limits, coverage in Kuala Lumpur and Guilin, and whether faces and number plates are blurred.
+- Map-background sample ([`map_card_sample.py`](../../prototypes/multi-source/map_card_sample.py)): 12 food places, each card's background a map of about 300 m around the place from OpenFreeMap in its three ready-made styles (liberty, positron, bright), with our own pin. Every card gets a correct picture; the screenshot stays in `tmp/` (git-ignored).
+
 ## Problems met
 
 - Problem: Commons answered 429 (too many requests) to 69 of 200 photo queries at one request a second.
@@ -83,6 +89,10 @@ Checked by file name (the preview pane blocks outside images, so not by eye):
 - Problem: the app's browser pane blocks images from outside sites, so the card preview could not be checked by eye there.
   - Status: open.
   - How it was solved: photos were judged by their Commons file names; the owner opens the page in an ordinary browser.
+  - Ask the instructor: no
+- Problem: headless Edge drew blank maps once MapLibre's own credit box was turned off.
+  - Status: solved.
+  - How it was solved: keep the credit box and hide it with CSS; the card shows the credit in its own line.
   - Ask the instructor: no
 - Problem: the repo's Python (MSYS2) cannot install DuckDB wheels.
   - Status: solved.
