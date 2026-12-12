@@ -78,7 +78,22 @@ Checked by file name (the preview pane blocks outside images, so not by eye):
 
 - Owner decisions: food cards use no Commons photos for now, linked or nearby ("所有餐馆照片先不用这个数据源，我们再想别的办法"); places to go keep Commons photos, and non-places such as residential buildings are to be filtered out later. Richer category illustrations are recorded as a proposal ("这个可以有，可以把它标记成提议"), not decided.
 - KartaView (Grab's open street-level photos), terms read on kartaview.org/terms: the street images are under CC BY-SA 4.0 and "You are free to copy, distribute, transmit and adapt data on KartaView" with the credit "© Grab and KartaView Contributors". The licence allows commercial use. Not checked: its API, rate limits, coverage in Kuala Lumpur and Guilin, and whether faces and number plates are blurred.
-- Map-background sample ([`map_card_sample.py`](../../prototypes/multi-source/map_card_sample.py)): 12 food places, each card's background a map of about 300 m around the place from OpenFreeMap in its three ready-made styles (liberty, positron, bright), with our own pin. Every card gets a correct picture; the screenshot stays in `tmp/` (git-ignored).
+- Map-background sample ([`map_card_sample.py`](../../prototypes/multi-source/map_card_sample.py)): 12 food places, each card's background a map of about 300 m around the place from OpenFreeMap in its three ready-made styles (liberty, positron, bright), with our own pin. Every card gets a correct picture; the screenshot stays in `tmp/` (git-ignored). Rejected by the owner ("排除这个想法，很烂").
+
+### KartaView street photos for food places (2026-12-12)
+
+Asked for by the owner ("我们测一测这个"). [`kartaview_check.py`](../../prototypes/multi-source/kartaview_check.py): 50 random OpenStreetMap food places per city, KartaView's public photo API (no account) within 60 m, and a contact sheet of the nearest photo for 16 places (kept in `tmp/`).
+
+| | photo within 30 m | within 60 m | camera pointed at the place (30 m) | year taken (30 m) |
+|---|---|---|---|---|
+| Kuala Lumpur | 42 of 50 | 49 of 50 | 24 | 2019: 23, 2020: 17, later: 2 |
+| Guilin | 0 of 50 | 0 of 50 | 0 | none |
+
+- Looked at by eye on the contact sheet: almost all are forward-facing dashcam frames from inside a car (dashboard at the bottom, road in the middle); shopfronts sit at the edges, small. None of the 16 shows the restaurant clearly; a few show the street market around it. Faces are blurred (38 of the 42 photos are marked BLURRED).
+- Most photos are 6–7 years old, so shops may have changed.
+- No coverage at all in Guilin.
+- The photo storage hosts resolve to a private address (10.210.x.x) in public DNS; KartaView's own site loads photos through `cdn.kartaview.org`, an image proxy, so an app would depend on that proxy too.
+- Verdict: the licence allows it, but the photos do not work as card pictures.
 
 ## Problems met
 
@@ -89,6 +104,10 @@ Checked by file name (the preview pane blocks outside images, so not by eye):
 - Problem: the app's browser pane blocks images from outside sites, so the card preview could not be checked by eye there.
   - Status: open.
   - How it was solved: photos were judged by their Commons file names; the owner opens the page in an ordinary browser.
+  - Ask the instructor: no
+- Problem: KartaView photo downloads timed out: its storage hosts resolve to a private address.
+  - Status: solved for the check.
+  - How it was solved: read KartaView's own map page in the browser pane and found it loads photos through `cdn.kartaview.org/insecure/<base64 of the storage URL>`; the script does the same.
   - Ask the instructor: no
 - Problem: headless Edge drew blank maps once MapLibre's own credit box was turned off.
   - Status: solved.
