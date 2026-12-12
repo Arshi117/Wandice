@@ -93,7 +93,7 @@ Asked for by the owner ("我们测一测这个"). [`kartaview_check.py`](../../p
 - Most photos are 6–7 years old, so shops may have changed.
 - No coverage at all in Guilin.
 - The photo storage hosts resolve to a private address (10.210.x.x) in public DNS; KartaView's own site loads photos through `cdn.kartaview.org`, an image proxy, so an app would depend on that proxy too.
-- Verdict: the licence allows it, but the photos do not work as card pictures.
+- Verdict: the licence allows it, but the photos do not work as card pictures. Ruled out by the owner ("那排除这个").
 
 ## Problems met
 
