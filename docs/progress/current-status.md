@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-11 (WD-29 done: private repo for weekly reports)
+Updated: 2026-12-12 (WD-33: init-project skill drafted)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -14,7 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- Nothing.
+- Review the WD-33 init-project skill draft (session scratchpad); it is installed in `~/.claude/skills/` only after you approve.
 
 ## Next steps
 
@@ -26,8 +26,8 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 At most 5, newest first; the full list is in the task index.
 
+- [WD-33 init-project skill](2026-12-12-wd33-init-project-skill.md)
 - [WD-29 Private repo for weekly reports](2026-12-11-wd29-private-repo.md)
 - [WD-28 Defer privacy-text placeholders until launch](2026-12-11-wd28-defer-privacy-placeholders.md)
 - [WD-24 Architecture](2026-12-11-wd24-architecture.md)
 - [WD-27 Privacy texts](2026-12-11-wd27-privacy-docs.md)
-- [WD-26 Amap test app](2026-12-11-wd26-amap-test-app.md)
