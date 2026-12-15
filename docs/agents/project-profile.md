@@ -8,7 +8,7 @@ verified: 2026-12-11 (WD-24) · owner rules: AGENTS.md
 
 ## Stack
 - Chosen, no app code yet: Android only, Kotlin with Jetpack Compose; place data from Amap (mainland China) and OpenStreetMap with Wikimedia Commons photos (elsewhere); maps from Amap (mainland China) and MapLibre with OpenFreeMap (elsewhere); login, sync and the place service on Supabase, Singapore; free services only, no budget. Details and reasons in [architecture v1](../architecture/2026-12-10-architecture-v1.md) (source: WD-24, owner 2026-12-11)
-- `prototypes/amap-test-app/` is a throwaway Android test (Kotlin, Compose, Amap SDK), not the app (source: WD-26)
+- The WD-26 Amap test app is a throwaway Android test (Kotlin, Compose, Amap SDK), not the app; it lives only on the owner's machine in the git-ignored prototypes folder (source: WD-26, WD-34)
 - Local tools: Node.js 24 and Java 24 installed; Android Studio 2026.2 installed at `C:\Program Files\Android\Android Studio` with its own Java 25; the Android SDK is in its default folder after the first-run setup (source: WD-24, WD-26, checked 2026-12-11)
 - App package name (Android application ID): `app.wandice` (source: owner, "可以", 2026-12-11)
 - Accounts: Amap personal developer (certified); Google Cloud project `wandice` without billing, unused in v1; Supabase organization `Wandice` (Free) with project `wandice` in Singapore, signed in with the owner's GitHub; RLS on new tables on, automatic API access for new tables off; database password kept by the owner only; OpenStreetMap needs no account (source: WD-24, 2026-12-11)
@@ -19,7 +19,7 @@ verified: 2026-12-11 (WD-24) · owner rules: AGENTS.md
 - claim a task ID: `python3 scripts/task_id.py claim --title … --slug … [--prefix …]` (source: scripts/task_id.py)
 - weekly report PNG pages: `python3 scripts/weekly_report_png.py A:/Frank/AI/Wandice-private/reports/weekly/<date>-weekly-report.md` (reports live in the private repo since WD-29); uses Edge at C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe (source: scripts/weekly_report_png.py, checked 2026-12-09)
 - build and test: none until app code exists (source: repo tree 2026-12-11)
-- test app build (WD-26): in `prototypes/amap-test-app/`, set `JAVA_HOME` to `C:\Program Files\Android\Android Studio\jbr`, run `gradlew.bat assembleDebug`; the Amap key goes in its git-ignored `local.properties` as `AMAP_KEY=` (source: WD-26)
+- test app build (WD-26): in the app's folder under the git-ignored prototypes folder (amap-test-app), set `JAVA_HOME` to `C:\Program Files\Android\Android Studio\jbr`, run `gradlew.bat assembleDebug`; the Amap key goes in its git-ignored `local.properties` as `AMAP_KEY=` (source: WD-26)
 - test app on the emulator (WD-26): Amap's map library is ARM-only, so the APK keeps only `arm64-v8a` and the x86_64 emulator translates it; with only Android API 37.0 installed, Compose BOM 2026.12.00 does not build, 2026.09.00 does (source: WD-26, checked 2026-12-11)
 
 ## Conventions
