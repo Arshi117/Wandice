@@ -1,7 +1,8 @@
 # WD-33 · init-project skill
 
 - Date: 2026-12-12 (extended 2026-12-15)
-- Status: in progress (all eight skills installed 2026-12-15; waiting for sign-off)
+- Status: done.
+- Owner sign-off: "WD-33完成" (2026-12-15).
 
 ## What was done
 
@@ -63,4 +64,4 @@
 
 ## Next step
 
-Owner sign-off, or corrections after trying the skills.
+Use the skills in the next tasks; corrections go to each skill's MAINTAINING.md.
