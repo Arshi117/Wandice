@@ -40,8 +40,8 @@
   - How it was solved: the governance row now describes those folders in words; the check passed on the next render.
   - Ask the instructor: no
 - Problem: the teacher keeps experiment code out of git, but Wandice committed the WD-26 test app under `prototypes/`.
-  - Status: open
-  - How it was solved: the prototype skill defaults to an ignored folder and follows a repo's own rule where it has one; whether Wandice changes its practice is the owner's call.
+  - Status: decided, Wandice change not made yet
+  - How it was solved: owner decision 2026-12-15 ("听讲师的"): follow the teacher. The prototype skill now keeps experiment code out of git in every repo (a repo may only choose which ignored folder). Taking `prototypes/` out of Wandice's git deletes those files from other checkouts on merge, so it waits for the owner's approval and its own task.
   - Ask the instructor: no
 
 ## Evidence / checks
@@ -57,7 +57,7 @@
 ## Still open
 
 - The owner's review of all eight drafts; installation waits for their approval. The scratchpad may be cleared by a reboot.
-- Whether Wandice moves the WD-26 test app out of git (see Problems met).
+- Taking `prototypes/` out of Wandice's git, per the owner's decision (see Problems met): waits for approval of the file removal.
 
 ## Next step
 
