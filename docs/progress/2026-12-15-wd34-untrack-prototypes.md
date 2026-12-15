@@ -1,7 +1,8 @@
 # WD-34 · Keep experiment code out of git
 
 - Date: 2026-12-15
-- Status: in progress, waiting for the owner's sign-off.
+- Status: done.
+- Owner sign-off: "WD-34 完成" (2026-12-15).
 
 ## What was done
 
