@@ -134,6 +134,7 @@ Asked for by the owner ("我们测一测这个"). [`kartaview_check.py`](../../p
 - Rules for using a nearby Commons photo (distance, name match, or never for food).
 - Contact details for the User-Agent sent to Wikimedia and OpenStreetMap servers.
 - Owner decisions to carry into architecture v2: no Amap anywhere; no ratings or cost shown when missing (P-03, "可以"); Protomaps self-hosted as the map fallback ("可以，记录文件里"); Mapillary and Openverse dropped for their terms.
+- The five scripts in the multi-source folder were taken out of git on 2026-12-15 (WD-34 rule, owner: "移吧"); they now live only in this worktree, git-ignored. Before this worktree is removed, copy that folder into the main checkout's prototypes folder, or they are lost.
 
 ## Next step
 
