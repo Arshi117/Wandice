@@ -14,7 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- Nothing.
+- WD-34: experiment code taken out of git ([record](2026-12-15-wd34-untrack-prototypes.md)); waiting for your sign-off. At merge, restore the test app files in the main checkout (step in the record); WD-32 must untrack its experiment code before it merges.
 
 ## Next steps
 
