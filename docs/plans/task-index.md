@@ -39,3 +39,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-32 | Multi-source place and photo test | `claude/wd-32-multi-source-test` | 2026-12-11 | in progress |
 | WD-33 | init-project skill | `claude/wd-33-init-project-skill` | 2026-12-12 | done |
 | WD-34 | Keep experiment code out of git | `claude/wd-34-untrack-prototypes` | 2026-12-15 | done |
+| WD-35 | Market research v2: redo step 0 and its validation plan | `claude/wd-35-market-research-v2` | 2026-12-15 | in progress |
