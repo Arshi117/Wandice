@@ -1,7 +1,7 @@
 # WD-33 · init-project skill
 
 - Date: 2026-12-12 (extended 2026-12-15)
-- Status: in progress (drafts shown to the owner; nothing installed)
+- Status: in progress (all eight skills installed 2026-12-15; waiting for sign-off)
 
 ## What was done
 
@@ -20,6 +20,8 @@
   - clarify-intent, a revised copy of the installed skill: "Not for" names product-design and fix-prompts; non-goals carry a reason; a data source or database is a feasibility question here only when it decides whether a feature can exist (lesson 2 §29).
   - New: product-design (promise, non-goals with reasons, six screen states, hard gates before weighted scores with a sensitivity check, design directions and evidence, stable IDs), system-architecture (fixed constraints, 2–4 real options, the simplest proven one, Why / Rejected / Revisit when, contracts, blueprint check, riskiest decision), prototype (evidence contract before code, discrimination check, four verdicts, throwaway code), fix-prompts (fixed output order, six-part hand-off prompt, permission boundary), agents-md (where a rule goes, the no-op test, route rows with consequences), git-workflow (narrowest undo, recovery, merge and cleanup with approvals). Each has SKILL.md, references read only at the step that needs them, and MAINTAINING.md with its sources and trigger examples.
   - Real Wandice precedents written into the MAINTAINING files: A-03's screening (fixed tests in order, then ranking) for gates and scoring; WD-26 for prototypes; WD-07, WD-16 and this task's stray `git init` for git-workflow.
+
+- 2026-12-15, the owner approved installing all eight ("这些skills，都帮我装上吧"): copied to `~/.claude/skills/`. The previous clarify-intent (2026-12-09) is backed up in `~/.claude/skill-backups/clarify-intent-2026-12-09/`, outside the skills folder so it is not loaded twice.
 
 ## Problems met
 
@@ -41,7 +43,7 @@
   - Ask the instructor: no
 - Problem: the teacher keeps experiment code out of git, but Wandice committed the WD-26 test app under `prototypes/`.
   - Status: decided, Wandice change not made yet
-  - How it was solved: owner decision 2026-12-15 ("听讲师的"): follow the teacher. The prototype skill now keeps experiment code out of git in every repo (a repo may only choose which ignored folder). Taking `prototypes/` out of Wandice's git deletes those files from other checkouts on merge, so it waits for the owner's approval and its own task.
+  - How it was solved: owner decision 2026-12-15 ("听讲师的"): follow the teacher. The prototype skill now keeps experiment code out of git in every repo (a repo may only choose which ignored folder). Done in WD-34 (merged and pushed); the WD-32 branch untracked its own scripts in c60d271 (owner: "移吧").
   - Ask the instructor: no
 
 ## Evidence / checks
@@ -52,13 +54,13 @@
 - After removing the summary question: no summary placeholder is left in the skill; a fresh render created 19 files and the doc check passed (55 references, 5 files).
 - 2026-12-15, revised init-project: a fresh render created 20 files; `scripts/check.py` passed (58 references, 5 files); `DV-01: Project init` committed; `DV-02` claimed and the check passed again; a profile padded past 60 lines failed the check; a second render exited 2. Rendered AGENTS.md is 3237 bytes.
 - 2026-12-15, all eight SKILL.md files: frontmatter parses, each name matches its folder, descriptions are 541–789 characters (limit 1024), every reference link resolves, and only init-project is manual.
-- Not tested: any skill in a real session, automatic triggering of the seven auto skills against their trigger examples, and `/init-project` once installed.
+- Installed copies match the drafts file for file (`diff -rq`); every SKILL.md parses, its name matches its folder, only init-project is manual; Claude Code now lists the seven auto skills.
+- Not tested: any skill in a real session, automatic triggering against the trigger examples, and `/init-project`.
 
 ## Still open
 
-- The owner's review of all eight drafts; installation waits for their approval. The scratchpad may be cleared by a reboot.
-- Taking `prototypes/` out of Wandice's git, per the owner's decision (see Problems met): waits for approval of the file removal.
+- Trying each skill in real use; corrections go to its MAINTAINING.md.
 
 ## Next step
 
-After approval, install the approved skills in `~/.claude/skills/` (clarify-intent replaces the installed copy), check that Claude Code lists them, and try each trigger example once.
+Owner sign-off, or corrections after trying the skills.

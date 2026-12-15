@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-15 (WD-33: course-lesson skills drafted)
+Updated: 2026-12-15 (WD-33: course-lesson skills installed)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -14,7 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- Review the WD-33 skill drafts (session scratchpad): init-project and clarify-intent revised; product-design, system-architecture, prototype, fix-prompts, agents-md and git-workflow new. They are installed in `~/.claude/skills/` only after you approve.
+- WD-33 sign-off: eight skills installed in `~/.claude/skills/` (init-project and clarify-intent revised; product-design, system-architecture, prototype, fix-prompts, agents-md and git-workflow new).
 
 ## Next steps
 
