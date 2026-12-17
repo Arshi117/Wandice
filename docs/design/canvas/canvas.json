@@ -411,6 +411,13 @@
       "w": 1224,
       "x": 1304,
       "y": 4212
+    },
+    "Me-PlaceSource-Google.dc.html": {
+      "h": 844,
+      "title": "我的 · 地点来源（用 Google 时）",
+      "w": 390,
+      "x": 4700,
+      "y": 2908
     }
   },
   "createdOnFiles": {
@@ -569,7 +576,8 @@
     "Card-Google.dc.html",
     "Card-KeyFailed.dc.html",
     "Me-PlaceSource.dc.html",
-    "Me-PlaceSource-Key.dc.html"
+    "Me-PlaceSource-Key.dc.html",
+    "Me-PlaceSource-Google.dc.html"
   ],
   "pages": [],
   "title": "Wandice v1 wireframes"
