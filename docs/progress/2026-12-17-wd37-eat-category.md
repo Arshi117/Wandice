@@ -28,7 +28,7 @@
 ## Still open
 
 - Owner sign-off on the canvas: the 吃饭 icon (Q-37) and the five new artboards. Not drawn: the map page with a Google map, and the B colour style of the new screens.
-- The canvas's 来源 page and the data-source rows still name Amap, which the owner ruled out on 2026-12-11; left for architecture v2.
+- The canvas's 来源 page no longer names Amap (owner's canvas comment, 2026-12-17: "这个去了，咱用不了"); its "海外" labels and the architecture docs' Amap rows are left for architecture v2.
 - Architecture v2 (swappable place-data interface, stricter Overture rule for 耍起, Google's fields and terms).
 
 ## Next step
