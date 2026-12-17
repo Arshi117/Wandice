@@ -1,7 +1,8 @@
 # WD-36 · Spike: the card page with the current data sources
 
 - Date: 2026-12-17
-- Status: in progress (waiting for the owner's sign-off).
+- Status: done.
+- Owner sign-off: "WD-36 完成" (2026-12-17).
 
 ## What was done
 
@@ -53,6 +54,22 @@ Skipped: map page, login and sync, 我的, navigation, double-tap like, a native
 
 The owner's verdict after swiping: "够格". Non-place cards are 14 of 180 (7.8%), under the 10% line. So the contract's success condition holds: draft architecture v2 on these sources. What it carries into v2: Overture's 耍起 records need a stricter rule than confidence alone (wrong positions far away, buildings and districts under historic_site, mountain and monument), since all non-places came from there.
 
+### After the spike: users' own Google key (2026-12-17)
+
+- The owner proposed letting users plug in their own API, such as Google. Google's terms and pricing were read on Google's own pages (no sign-up, no calls): Maps Platform Terms (last modified 2026-08-26), Service Specific Terms (2026-12-16), Places API and Places SDK for Android policies, Prohibited Territories, pricing, and the Places and Maps SDK for Android usage-and-billing pages. Not legal advice.
+  - China is a prohibited territory: no distributing or marketing an app using Google's core services there.
+  - Places content may not be shown "with or near a non-Google Map"; only Places UI Kit is exempt.
+  - Place IDs may be stored indefinitely, coordinates for up to 30 days; names, ratings and photos may not be cached, so a Google source is queried live, never stored in our place service.
+  - Attribution: the Google Maps logo, each photo's author, and a link to the place on Google Maps.
+  - The licence is non-transferable and non-sublicensable; end users bringing their own keys is not addressed.
+  - Billing must be enabled even within the free use. Free per key each month: Nearby Search Pro 5,000 and Enterprise 1,000 calls, Place Photos 1,000; after that $32, $35 and $7 per 1,000. The Maps SDK for Android is unlimited and free on mobile; Street View is billed (not used).
+- Owner decisions:
+  - Scope: "就自己做着玩吧，给自己和身边朋友用一用". The place-data source is to be switchable in the app, with the current free sources and options such as Google; the design draft gets that setting.
+  - Google cards get their own style with the Google Maps logo and photo author credit: "可以".
+  - Each friend uses their own Google key, no shared key: "各用各的".
+  - Architecture v2 makes place data a swappable interface, free sources by default and Google optional: "可以".
+  - With Google as the source, the map page switches to a Google map too: "一起换".
+
 ## Problems met
 
 - Problem: Commons answered 429 (too many requests) partway through Guilin; a failed lookup would have counted as "no photo".
@@ -77,7 +94,7 @@ The owner's verdict after swiping: "够格". Non-place cards are 14 of 180 (7.8%
 
 ## Still open
 
-- 吃饭 replaces 早餐, 午餐 and 晚餐: changes to R-07 and to P-02 and P-10 are to be drafted for the owner's review; nothing is built on it until confirmed.
+- 吃饭 replaces 早餐, 午餐 and 晚餐 (owner: "合成一个吃饭"): changes to R-07 and to P-02 and P-10 are to be drafted for the owner's review; nothing is built on it until confirmed.
 - A stricter rule for Overture's 耍起 records, to set in architecture v2.
 - The WD-30 and WD-32 open items still stand (place-name search, nearby-photo rules, Foursquare, User-Agent contact).
 

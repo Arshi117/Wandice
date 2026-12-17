@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-15 (WD-33 done: course-lesson skills installed; WD-34 done)
+Updated: 2026-12-17 (WD-36 done: the card-page spike supports the free sources; 吃饭 and switchable sources decided)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -18,7 +18,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Next steps
 
-1. Build the place service and the first real card (architecture v1 section 5, step 4); choose the Q-33 haptics.
+1. Draft for your review, from the [WD-36 record](2026-12-17-wd36-card-spike.md): architecture v2 (a swappable place-data interface: free sources by default, Google with each user's own key and a Google map as an option; a stricter Overture rule for 耍起), the R-07 吃饭 change and the matching product-doc and design-draft changes. Then build the place service and the first real card; choose the Q-33 haptics.
 2. Before the trial: test Supabase from mainland China; record Amap's answer to the owner's ticket (sent 2026-12-11, 商务咨询 → 商用授权: does a free, open-source app shared with friends count as non-commercial?) in architecture v1 section 6.
 3. Run user interviews and manual draws with the WD-02 [interview questions](../research/2026-12-07-interview-attitude-questions.md); results may change R items (especially H2, "one at a time").
 
@@ -26,8 +26,8 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 At most 5, newest first; the full list is in the task index.
 
+- [WD-36 Spike: the card page with the current data sources](2026-12-17-wd36-card-spike.md)
 - [WD-33 init-project skill](2026-12-12-wd33-init-project-skill.md)
 - [WD-34 Keep experiment code out of git](2026-12-15-wd34-untrack-prototypes.md)
 - [WD-29 Private repo for weekly reports](2026-12-11-wd29-private-repo.md)
 - [WD-28 Defer privacy-text placeholders until launch](2026-12-11-wd28-defer-privacy-placeholders.md)
-- [WD-24 Architecture](2026-12-11-wd24-architecture.md)
