@@ -9,7 +9,7 @@
 - Drafted and shown for review; the owner approved writing them: "存吧" (2026-12-17).
   - [Intent v2](../intent/2026-12-08-intent-v2.md): R-07 changed, R-25 added (switchable place source, each user's own Google key), glossary "Place source", a risk row for Google's terms, the constraint sentence now names Google as the user-chosen option.
   - [Product v1](../product/2026-12-10-product-v1.md): P-02, P-10 and P-11 changed, P-22 added (the 地点来源 setting), Q-37 added (an icon for 吃饭), section 14 lists the changes.
-- These are drafts approved for writing only: R-07 and R-25 are not confirmed, and the P changes are not confirmed.
+- R-07 and R-25 confirmed by the owner: "确认 R-07 和 R-25" (2026-12-17); intent v2's status line and product v1 section 6 updated. The P-02, P-10, P-11 and P-22 changes are not confirmed yet.
 
 ## Problems met
 
@@ -25,10 +25,10 @@
 
 ## Still open
 
-- Owner confirmation of R-07 and R-25 ("确认 R-07 和 R-25") and of the P-02, P-10, P-11 and P-22 changes.
+- Owner confirmation of the P-02, P-10, P-11 and P-22 changes.
 - Q-37: draw the 吃饭 icon and show it on the canvas; update the design canvas and [surface contracts](../design/surface-contracts.md) for the wheel and the 地点来源 setting.
 - Architecture v2 (swappable place-data interface, stricter Overture rule for 耍起, Google's fields and terms).
 
 ## Next step
 
-Ask the owner to confirm R-07 and R-25, then do Q-37 and the design changes.
+Ask the owner to confirm the P changes, then do Q-37 and the design changes.
