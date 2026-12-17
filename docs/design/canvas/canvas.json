@@ -237,7 +237,7 @@
     "Map-Category.dc.html": {
       "h": 844,
       "is_interactive": true,
-      "title": "卡片 · 按住类别图标滑动选择",
+      "title": "卡片 · 按住类别图标滑动选择（Google：五个）",
       "w": 390,
       "x": 5170,
       "y": 300
@@ -381,6 +381,42 @@
       "w": 1224,
       "x": 1304,
       "y": 4212
+    },
+    "Card-CategoryFree.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "卡片 · 选类别（免费数据：三个）",
+      "w": 390,
+      "x": 13660,
+      "y": 300
+    },
+    "Card-Google.dc.html": {
+      "h": 844,
+      "title": "卡片 · Google 来源",
+      "w": 390,
+      "x": 14130,
+      "y": 300
+    },
+    "Card-KeyFailed.dc.html": {
+      "h": 844,
+      "title": "卡片 · Google key 用不了",
+      "w": 390,
+      "x": 14600,
+      "y": 300
+    },
+    "Me-PlaceSource.dc.html": {
+      "h": 844,
+      "title": "我的 · 地点来源",
+      "w": 390,
+      "x": 3760,
+      "y": 2908
+    },
+    "Me-PlaceSource-Key.dc.html": {
+      "h": 844,
+      "title": "我的 · 地点来源 · 填 Google key",
+      "w": 390,
+      "x": 4230,
+      "y": 2908
     }
   },
   "createdOnFiles": {
@@ -400,7 +436,8 @@
     "pick",
     "row5",
     "row4",
-    "later"
+    "later",
+    "wd37"
   ],
   "notes": {
     "howto": {
@@ -470,6 +507,13 @@
       "text": "配色 B · 复古旅行海报：关键页面",
       "x": 0,
       "y": 5280
+    },
+    "wd37": {
+      "fill": "blue",
+      "w": 380,
+      "x": 15070,
+      "y": 300,
+      "text": "WD-37：免费数据只有三个类别（吃饭、耍起、全部），吃饭的卡片按现在的时间用早餐/午餐/晚餐插画；地点来源选 Google 时是五个（早餐、午餐、晚餐、耍起、全部），地图也换成 Google。\n新图标「吃饭」在「图标 · 第二版」的类别一行，蓝框标出，待签字（Q-37）。"
     }
   },
   "order": [
@@ -526,7 +570,12 @@
     "Illus-Dinner-3.dc.html",
     "Illus-Play-1.dc.html",
     "Illus-Play-2.dc.html",
-    "Illus-Play-3.dc.html"
+    "Illus-Play-3.dc.html",
+    "Card-CategoryFree.dc.html",
+    "Card-Google.dc.html",
+    "Card-KeyFailed.dc.html",
+    "Me-PlaceSource.dc.html",
+    "Me-PlaceSource-Key.dc.html"
   ],
   "pages": [],
   "title": "Wandice v1 wireframes",

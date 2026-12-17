@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-17 (WD-37 in progress: R-07, R-25 and P-02, P-10, P-11, P-22 confirmed; 吃饭 icon and design changes next)
+Updated: 2026-12-17 (WD-37 in progress: R-07, R-25 and P-02, P-10, P-11, P-22 confirmed; 吃饭 icon and new screens drawn, awaiting sign-off)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -14,11 +14,11 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- Nothing.
+- Sign off on the [canvas](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o): the 吃饭 icon (Q-37) and the five new WD-37 artboards ([WD-37 record](2026-12-17-wd37-eat-category.md)).
 
 ## Next steps
 
-1. WD-37 ([record](2026-12-17-wd37-eat-category.md)): the 吃饭 icon (Q-37) and the design-draft changes (wheel, 地点来源 setting); then architecture v2 for your review, from the [WD-36 record](2026-12-17-wd36-card-spike.md) (a swappable place-data interface: free sources by default, Google with each user's own key and a Google map as an option; a stricter Overture rule for 耍起). Then build the place service and the first real card; choose the Q-33 haptics.
+1. After your canvas sign-off: architecture v2 for your review, from the [WD-36 record](2026-12-17-wd36-card-spike.md) (a swappable place-data interface: free sources by default, Google with each user's own key and a Google map as an option; a stricter Overture rule for 耍起). Then build the place service and the first real card; choose the Q-33 haptics.
 2. Before the trial: test Supabase from mainland China; record Amap's answer to the owner's ticket (sent 2026-12-11, 商务咨询 → 商用授权: does a free, open-source app shared with friends count as non-commercial?) in architecture v1 section 6.
 3. Run user interviews and manual draws with the WD-02 [interview questions](../research/2026-12-07-interview-attitude-questions.md); results may change R items (especially H2, "one at a time").
 
