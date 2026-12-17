@@ -1,4 +1,5 @@
 {
+  "v": 3,
   "attachments": {},
   "boards": {
     "B-Liked.dc.html": {
@@ -50,6 +51,14 @@
       "x": 3760,
       "y": 300
     },
+    "Card-CategoryFree.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "卡片 · 选类别（免费数据：三个）",
+      "w": 390,
+      "x": 13660,
+      "y": 300
+    },
     "Card-CategoryMore.dc.html": {
       "h": 844,
       "is_interactive": true,
@@ -63,6 +72,20 @@
       "title": "卡片 · 第一张往右划",
       "w": 390,
       "x": 1880,
+      "y": 300
+    },
+    "Card-Google.dc.html": {
+      "h": 844,
+      "title": "卡片 · Google 来源",
+      "w": 390,
+      "x": 14130,
+      "y": 300
+    },
+    "Card-KeyFailed.dc.html": {
+      "h": 844,
+      "title": "卡片 · Google key 用不了",
+      "w": 390,
+      "x": 14600,
       "y": 300
     },
     "Card-Liked.dc.html": {
@@ -340,11 +363,18 @@
       "x": 470,
       "y": 2908
     },
-    "Me-Sources.dc.html": {
+    "Me-PlaceSource-Key.dc.html": {
       "h": 844,
-      "title": "我的 · 来源",
+      "title": "我的 · 地点来源 · 填 Google key",
       "w": 390,
-      "x": 3290,
+      "x": 4230,
+      "y": 2908
+    },
+    "Me-PlaceSource.dc.html": {
+      "h": 844,
+      "title": "我的 · 地点来源",
+      "w": 390,
+      "x": 3760,
       "y": 2908
     },
     "Me-Visited.dc.html": {
@@ -381,42 +411,6 @@
       "w": 1224,
       "x": 1304,
       "y": 4212
-    },
-    "Card-CategoryFree.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "卡片 · 选类别（免费数据：三个）",
-      "w": 390,
-      "x": 13660,
-      "y": 300
-    },
-    "Card-Google.dc.html": {
-      "h": 844,
-      "title": "卡片 · Google 来源",
-      "w": 390,
-      "x": 14130,
-      "y": 300
-    },
-    "Card-KeyFailed.dc.html": {
-      "h": 844,
-      "title": "卡片 · Google key 用不了",
-      "w": 390,
-      "x": 14600,
-      "y": 300
-    },
-    "Me-PlaceSource.dc.html": {
-      "h": 844,
-      "title": "我的 · 地点来源",
-      "w": 390,
-      "x": 3760,
-      "y": 2908
-    },
-    "Me-PlaceSource-Key.dc.html": {
-      "h": 844,
-      "title": "我的 · 地点来源 · 填 Google key",
-      "w": 390,
-      "x": 4230,
-      "y": 2908
     }
   },
   "createdOnFiles": {
@@ -505,15 +499,16 @@
       "kind": "title1",
       "maxW": 1800,
       "text": "配色 B · 复古旅行海报：关键页面",
+      "w": 240,
       "x": 0,
       "y": 5280
     },
     "wd37": {
       "fill": "blue",
+      "text": "WD-37：免费数据只有三个类别（吃饭、耍起、全部），吃饭的卡片按现在的时间用早餐/午餐/晚餐插画；地点来源选 Google 时是五个（早餐、午餐、晚餐、耍起、全部），地图也换成 Google。\n新图标「吃饭」在「图标 · 第二版」的类别一行，蓝框标出，待签字（Q-37）。",
       "w": 380,
       "x": 15070,
-      "y": 300,
-      "text": "WD-37：免费数据只有三个类别（吃饭、耍起、全部），吃饭的卡片按现在的时间用早餐/午餐/晚餐插画；地点来源选 Google 时是五个（早餐、午餐、晚餐、耍起、全部），地图也换成 Google。\n新图标「吃饭」在「图标 · 第二版」的类别一行，蓝框标出，待签字（Q-37）。"
+      "y": 300
     }
   },
   "order": [
@@ -558,7 +553,6 @@
     "Card-Abroad-NoPhoto.dc.html",
     "Map-Abroad.dc.html",
     "Me-DisplayBottom.dc.html",
-    "Me-Sources.dc.html",
     "Illus-Breakfast-1.dc.html",
     "Illus-Breakfast-2.dc.html",
     "Illus-Breakfast-3.dc.html",
@@ -578,6 +572,5 @@
     "Me-PlaceSource-Key.dc.html"
   ],
   "pages": [],
-  "title": "Wandice v1 wireframes",
-  "v": 3
+  "title": "Wandice v1 wireframes"
 }
