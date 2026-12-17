@@ -1,7 +1,8 @@
 # WD-37 · R-07 吃饭 category and switchable place source
 
 - Date: 2026-12-17
-- Status: in progress.
+- Status: done.
+- Owner sign-off: "WD-37 完成" (2026-12-17).
 
 ## What was done
 
@@ -37,4 +38,4 @@
 
 ## Next step
 
-Architecture v2 for the owner's review.
+Architecture v2 for the owner's review, as a new task.
