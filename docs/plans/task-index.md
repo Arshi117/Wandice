@@ -41,3 +41,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-34 | Keep experiment code out of git | `claude/wd-34-untrack-prototypes` | 2026-12-15 | done |
 | WD-35 | Market research v2: redo step 0 and its validation plan | `claude/wd-35-market-research-v2` | 2026-12-15 | in progress |
 | WD-36 | Spike: card page with current data sources | `claude/wd-36-card-spike` | 2026-12-17 | done |
+| WD-37 | R-07 吃饭 category and switchable place source | `claude/wd-37-eat-category` | 2026-12-17 | in progress |
