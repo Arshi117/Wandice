@@ -14,7 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- WD-41 (in progress, [record](2026-12-18-wd41-doc-drift-fix.md)): approve the R-25 draft (drops the map clauses D-08 overruled) and confirm R-25; then say whether WD-41 is done.
+- WD-41 (in progress, [record](2026-12-18-wd41-doc-drift-fix.md)): R-25 reworded to match D-08 and confirmed; say whether WD-41 is done.
 
 ## Next steps
 
