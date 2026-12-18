@@ -1,7 +1,8 @@
 # WD-38 · Architecture v2: swappable place source, Google option
 
 - Date: 2026-12-17
-- Status: in progress.
+- Status: done (closed at the owner's word before review ended; the draft architecture v2 was not written to `docs/`, and Q-43 to Q-46 stay unanswered; the no-map decision is D-08 in the decision log).
+- Owner sign-off: "把这些任务标记成完成，合并到main，并且删除分支"; "WD-38 和 WD-39 都完成" (2026-12-18, WD-40 session).
 
 ## What was done
 
