@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-18 (WD-30, 31, 32, 35, 38, 39 and 40 done; owner decisions now go to `main` the same day in the [decision log](../plans/decision-log.md); stale Amap (D-06) and map (D-08) facts flagged)
+Updated: 2026-12-18 (WD-41 done: R-25 matches D-08 (no map); profile and status drift fixed)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -14,7 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- WD-41 (in progress, [record](2026-12-18-wd41-doc-drift-fix.md)): R-25 reworded to match D-08 and confirmed; say whether WD-41 is done.
+- Nothing: no task is in progress (at most 3 may be open at a time).
 
 ## Next steps
 
@@ -26,8 +26,8 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 At most 5, newest first; the full list is in the task index.
 
+- [WD-41 Fix doc drift: R-25 map, profile and status](2026-12-18-wd41-doc-drift-fix.md)
 - [WD-40 Decisions on main the same day, and truth checks](2026-12-18-wd40-decision-truth-checks.md)
 - [WD-39 Skills from the instructor's refactor](2026-12-18-wd39-instructor-skills.md)
 - [WD-38 Architecture v2 (closed with the draft unwritten)](2026-12-17-wd38-architecture-v2.md)
 - [WD-32 Multi-source place and photo test](2026-12-11-wd32-multi-source-test.md)
-- [WD-31 Replace Amap in mainland China (D-06)](2026-12-11-wd31-replace-amap.md)

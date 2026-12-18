@@ -45,4 +45,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-38 | Architecture v2: swappable place source, Google option | `claude/wd-38-architecture-v2` | 2026-12-17 | done |
 | WD-39 | Skills from the instructor's refactor | `claude/wd-39-instructor-skills` | 2026-12-18 | done |
 | WD-40 | Decisions on main the same day, and truth checks | `claude/wd-40-decision-truth-checks` | 2026-12-18 | done |
-| WD-41 | Fix doc drift: R-25 map, profile and status | `claude/wd-41-doc-drift-fix` | 2026-12-18 | in progress |
+| WD-41 | Fix doc drift: R-25 map, profile and status | `claude/wd-41-doc-drift-fix` | 2026-12-18 | done |

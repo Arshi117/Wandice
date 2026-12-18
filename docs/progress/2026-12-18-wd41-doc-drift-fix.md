@@ -1,7 +1,8 @@
 # WD-41 · Fix doc drift: R-25 map, profile and status
 
 - Date: 2026-12-18
-- Status: in progress.
+- Status: done.
+- Owner sign-off: "WD-41 完成" (2026-12-18).
 
 ## What was done
 
@@ -31,4 +32,4 @@
 
 ## Next step
 
-- The owner's sign-off on WD-41.
+- None for this task; project next steps are in current status.
