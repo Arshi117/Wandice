@@ -7,7 +7,7 @@ verified: 2026-12-11 (WD-24); Stack, Commands and Unknowns rechecked 2026-12-18 
 - Requirements: R-01…R-22, confirmed 2026-12-08 (R-08 and R-12 reconfirmed 2026-12-09, WD-15); product facts live there, not here (source: docs/intent/2026-12-08-intent-v2.md header)
 
 ## Stack
-- Chosen, no app code yet: Android only, Kotlin with Jetpack Compose; place data from OpenStreetMap with Wikimedia Commons photos, and Google as an option with each user's own key (R-25); no map in the app (D-08); login, sync and the place service on Supabase, Singapore; free services only, no budget. Amap and Tencent are ruled out (D-06, D-07). [Architecture v1](../architecture/2026-12-10-architecture-v1.md) is being revised in WD-38; open decisions in the [decision log](../plans/decision-log.md) win over it (source: WD-24, decision log, 2026-12-18)
+- Chosen, no app code yet: Android only, Kotlin with Jetpack Compose; place data from OpenStreetMap with Wikimedia Commons photos, and Google as an option with each user's own key (R-25); no map in the app (D-08); login, sync and the place service on Supabase, Singapore; free services only, no budget. Amap and Tencent are ruled out (D-06, D-07). [Architecture v1](../architecture/2026-12-10-architecture-v1.md) still waits for its v2 revision (WD-38 closed without writing it); open decisions in the [decision log](../plans/decision-log.md) win over it (source: WD-24, decision log, 2026-12-18)
 - The WD-26 Amap test app (Amap since ruled out, D-06) is a throwaway Android test (Kotlin, Compose, Amap SDK), not the app; it lives only on the owner's machine in the git-ignored prototypes folder (source: WD-26, WD-34)
 - Local tools: Node.js 24 and Java 24 installed; Android Studio 2026.2 installed at `C:\Program Files\Android\Android Studio` with its own Java 25; the Android SDK is in its default folder after the first-run setup (source: WD-24, WD-26, checked 2026-12-11)
 - App package name (Android application ID): `app.wandice` (source: owner, "可以", 2026-12-11)
@@ -39,7 +39,7 @@ verified: 2026-12-11 (WD-24); Stack, Commands and Unknowns rechecked 2026-12-18 
 - local-only refs `refs/backup/pre-email-rewrite/*` and `refs/original/*` still hold the old school email: never push them (source: WD-11)
 
 ## Unknowns
-- still to check: OpenStreetMap tag lists, photo share and Chinese names in Kuala Lumpur, same places in Chinese and local language, which OpenStreetMap-based place-name search to use (source: architecture v1 sections 3 and 5)
+- OpenStreetMap tag lists, photo share, Chinese names and place-name search were measured in WD-30 (Kuala Lumpur and Berlin samples); open: the owner's choices listed in [its record](../progress/2026-12-11-wd30-osm-checks.md), and Overpass speed from Singapore (source: WD-30)
 - Supabase reachability from mainland China (source: architecture v1 section 6)
 - interaction details Q-10…Q-15, Q-18, Q-19, Q-23, Q-24: for the product doc (source: intent v2 section 7)
 - whether our place service (Supabase, Singapore) is reachable abroad on a Chinese SIM (source: research Appendix D, architecture v1 A-05)

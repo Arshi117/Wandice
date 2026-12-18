@@ -34,14 +34,14 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-27 | Privacy policy, user agreement and in-app privacy notice | `claude/wd-27-privacy-docs` | 2026-12-11 | done |
 | WD-28 | Defer privacy-text placeholders until launch | `claude/wd-28-defer-privacy-placeholders` | 2026-12-11 | done |
 | WD-29 | Private repo Wandice-private for weekly reports and private material | `claude/wd-29-private-repo` | 2026-12-11 | done |
-| WD-30 | OpenStreetMap data checks | `claude/wd-30-osm-checks` | 2026-12-11 | in progress |
-| WD-31 | Replace Amap in mainland China | `claude/wd-31-replace-amap` | 2026-12-11 | in progress |
-| WD-32 | Multi-source place and photo test | `claude/wd-32-multi-source-test` | 2026-12-11 | in progress |
+| WD-30 | OpenStreetMap data checks | `claude/wd-30-osm-checks` | 2026-12-11 | done |
+| WD-31 | Replace Amap in mainland China | `claude/wd-31-replace-amap` | 2026-12-11 | done |
+| WD-32 | Multi-source place and photo test | `claude/wd-32-multi-source-test` | 2026-12-11 | done |
 | WD-33 | init-project skill | `claude/wd-33-init-project-skill` | 2026-12-12 | done |
 | WD-34 | Keep experiment code out of git | `claude/wd-34-untrack-prototypes` | 2026-12-15 | done |
-| WD-35 | Market research v2: redo step 0 and its validation plan | `claude/wd-35-market-research-v2` | 2026-12-15 | in progress |
+| WD-35 | Market research v2: redo step 0 and its validation plan | `claude/wd-35-market-research-v2` | 2026-12-15 | done |
 | WD-36 | Spike: card page with current data sources | `claude/wd-36-card-spike` | 2026-12-17 | done |
 | WD-37 | R-07 吃饭 category and switchable place source | `claude/wd-37-eat-category` | 2026-12-17 | done |
-| WD-38 | Architecture v2: swappable place source, Google option | `claude/wd-38-architecture-v2` | 2026-12-17 | in progress |
-| WD-39 | Skills from the instructor's refactor | `claude/wd-39-instructor-skills` | 2026-12-18 | in progress |
-| WD-40 | Decisions on main the same day, and truth checks | `claude/wd-40-decision-truth-checks` | 2026-12-18 | in progress |
+| WD-38 | Architecture v2: swappable place source, Google option | `claude/wd-38-architecture-v2` | 2026-12-17 | done |
+| WD-39 | Skills from the instructor's refactor | `claude/wd-39-instructor-skills` | 2026-12-18 | done |
+| WD-40 | Decisions on main the same day, and truth checks | `claude/wd-40-decision-truth-checks` | 2026-12-18 | done |
