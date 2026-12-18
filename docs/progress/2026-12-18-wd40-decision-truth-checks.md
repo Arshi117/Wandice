@@ -1,7 +1,8 @@
 # WD-40 · Decisions on main the same day, and truth checks
 
 - Date: 2026-12-18
-- Status: in progress (waiting for the owner's sign-off).
+- Status: done.
+- Owner sign-off: "之后WD-40完成" (2026-12-18).
 
 ## What was done
 
