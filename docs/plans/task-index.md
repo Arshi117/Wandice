@@ -43,3 +43,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-36 | Spike: card page with current data sources | `claude/wd-36-card-spike` | 2026-12-17 | done |
 | WD-37 | R-07 吃饭 category and switchable place source | `claude/wd-37-eat-category` | 2026-12-17 | done |
 | WD-38 | Architecture v2: swappable place source, Google option | `claude/wd-38-architecture-v2` | 2026-12-17 | in progress |
+| WD-39 | Skills from the instructor's refactor | `claude/wd-39-instructor-skills` | 2026-12-18 | in progress |
