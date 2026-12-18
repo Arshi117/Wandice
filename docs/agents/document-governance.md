@@ -14,6 +14,7 @@ Document types, locations, metadata, lifecycle, and one owner per rule. AGENTS.m
 | Design canvas source copy | `docs/design/canvas/` | the canvas's own file names, unchanged; registered in [asset-management.md](asset-management.md) |
 | Architecture decisions | `docs/architecture/` | `YYYY-MM-DD-architecture-vN.md`; decisions carry stable IDs A-01, A-02, …; a new version supersedes the old one and keeps its A-IDs |
 | Task plans and the task register | `docs/plans/`; register is `docs/plans/task-index.md` | fixed register |
+| Owner decisions | `docs/plans/decision-log.md` (D-06 on; D-01…D-05 in the market research) | register written by `scripts/decision_log.py` ([planning.md](planning.md), Owner decisions) |
 | Evidence | `docs/evidence/` | not set yet |
 | Experiments (throwaway test apps and spikes) | code: a subfolder of the prototypes folder at the repo root, which git ignores, so it stays on the machine that ran it; conclusion: the progress record of the task that ran it, linked from the decision it served | code is never committed and product code never imports it (owner, "听讲师的", 2026-12-15, WD-34) |
 | User-facing legal texts (privacy policy, user agreement, in-app notices) | `docs/legal/` | kebab-case `.md`; text shown to users in Chinese (R-11) |
@@ -49,6 +50,7 @@ Language follows the owner's global CLAUDE.md (in ~/.claude) (English for docs; 
 
 ## When two documents disagree
 
+1. An open decision in the decision log wins over the items it changes, until the canonical rewrite applies it.
 1. The owner of that kind of fact (list above) wins; fix the other document in the same task, or link to the owner instead of repeating it.
 2. Between two documents of the same kind, the newer confirmed one wins; mark the older one superseded.
 3. If the project profile disagrees with the repo, trust the repo, fix the profile in the same task and mention the drift in the progress record.
@@ -75,7 +77,7 @@ An owner-facing document is shown to the owner as a draft first and written into
 (source: owner decision, 2026-12-08, WD-06)
 
 - Covers: creating or changing an owner-facing document in `docs/intent/`, `docs/product/`, `docs/plans/` or `docs/research/`, or any other document under `docs/` written for the owner.
-- Does not cover: progress records and `current-status.md` (written directly at the end of a task), `docs/plans/task-index.md` (maintained by `scripts/task_id.py`), agent-facing docs (`AGENTS.md`, `docs/agents/`, folder READMEs), code, and weekly reports, which keep their own Claude Doc draft route ([weekly-report.md](weekly-report.md)).
+- Does not cover: progress records and `current-status.md` (written directly at the end of a task), `docs/plans/task-index.md` (maintained by `scripts/task_id.py`), `docs/plans/decision-log.md` (maintained by `scripts/decision_log.py`; the owner's words are the approval), agent-facing docs (`AGENTS.md`, `docs/agents/`, folder READMEs), code, and weekly reports, which keep their own Claude Doc draft route ([weekly-report.md](weekly-report.md)).
 - Steps:
   1. Write the draft to the session's scratchpad directory under the file name it will have in `docs/`. For a change to an existing document, the draft is the whole new version, not a fragment.
   2. Open the draft in the Claude Code app's file pane for the owner (`mcp__ccd_view__show_pane`). For a change, also list in chat which sections changed.

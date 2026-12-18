@@ -1,5 +1,7 @@
 # Wandice 用户协议（试用版）
 
+> ⚠ Changed by D-06 (2026-12-11): Amap (高德) is not used anywhere in v1: its free personal quota covers only personal research and coursework, and calls from outside mainland China are paid. Lines here that name Amap, 高德, gaode are out of date; revision: WD-31.
+
 > WD-27, approved by the owner on 2026-12-11 ("确认，存吧"). Placeholders in 【】 must be filled in before the trial. Text in Chinese because it is shown to users in the app (R-11). Not checked by a lawyer.
 
 更新日期：【YYYY-MM-DD】　生效日期：【YYYY-MM-DD】

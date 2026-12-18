@@ -1,0 +1,25 @@
+# Decision log
+
+Every owner decision that changes or rules out something `main` already says, recorded on `main` the day it is made, whether or not its task is done. Written by `scripts/decision_log.py add`; rules in [planning.md](../agents/planning.md), Owner decisions. D-01 to D-05 (market research, 2026-12-05 and 06) are in the [market research decision log](../research/2026-12-05-market-research.md).
+
+Status: `open` until the canonical documents are rewritten to match (the items it changes carry "⚠ Changed by D-NN" until then); `applied` once they are.
+
+## Decisions
+
+| ID | Date | Owner's words | Decision | Changes | Task | Status |
+|---|---|---|---|---|---|---|
+| D-06 | 2026-12-11 | "不能用高德" | Amap (高德) is not used anywhere in v1: its free personal quota covers only personal research and coursework, and calls from outside mainland China are paid. | A-03, A-08, A-09 | WD-31 | open |
+| D-07 | 2026-12-12 | "这个就不问了，我们不用腾讯" | Tencent (腾讯位置服务) is not used either; mainland China has no licensed Chinese map source in v1, only OpenStreetMap and the free sources tested in WD-32. | — | WD-31 | open |
+| D-08 | 2026-12-17 | "我们不显示地图了，直接换成一个拉条，上面可以拉动调整距离；两种来源都不要地图；保留搜地名换起点；就在卡片下方，同一个页面，地图页就不要了" | No map in the app, for both place sources: the map page goes; a slider below the card on the same page sets the distance; the start point can still be changed by searching a place name. | P-07, P-08, P-09, P-11, A-08, A-09 | WD-38 | open |
+
+## Ruled out
+
+Terms no checked document may name without naming the decision (or carrying its banner).
+
+| Term | Decision |
+|---|---|
+| Amap | D-06 |
+| 高德 | D-06 |
+| gaode | D-06 |
+| Tencent | D-07 |
+| 腾讯 | D-07 |
