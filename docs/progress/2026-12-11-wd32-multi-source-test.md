@@ -1,7 +1,8 @@
 # WD-32 · Test of extra place, photo and text sources
 
 - Date: 2026-12-11
-- Status: in progress (waiting for the owner's sign-off).
+- Status: done (closed at the owner's word; open items below stay open).
+- Owner sign-off: "把这些任务标记成完成，合并到main，并且删除分支" (2026-12-18, WD-40 session).
 
 ## What was done
 
