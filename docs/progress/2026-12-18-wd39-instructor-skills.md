@@ -1,7 +1,8 @@
 # WD-39 · Skills from the instructor's refactor
 
 - Date: 2026-12-18
-- Status: in progress (skills installed; waiting for the owner's sign-off).
+- Status: done.
+- Owner sign-off: "把这些任务标记成完成，合并到main，并且删除分支"; "WD-38 和 WD-39 都完成" (2026-12-18, WD-40 session).
 
 ## What was done
 
