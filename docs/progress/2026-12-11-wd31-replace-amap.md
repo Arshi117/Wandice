@@ -1,7 +1,8 @@
 # WD-31 · Replace Amap in mainland China
 
 - Date: 2026-12-11
-- Status: in progress (the replacement is not chosen yet).
+- Status: done (closed at the owner's word; the mainland replacement stays open: decision log D-06, D-07).
+- Owner sign-off: "把这些任务标记成完成，合并到main，并且删除分支" (2026-12-18, WD-40 session).
 
 ## What was done
 
