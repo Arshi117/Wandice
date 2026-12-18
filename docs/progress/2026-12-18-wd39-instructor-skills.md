@@ -1,7 +1,7 @@
 # WD-39 · Skills from the instructor's refactor
 
 - Date: 2026-12-18
-- Status: in progress (drafts shown to the owner; nothing installed).
+- Status: in progress (skills installed; waiting for the owner's sign-off).
 
 ## What was done
 
@@ -11,6 +11,7 @@
   - `agents-md`: product invariants as their own section, a rule a machine can check becomes that check with a pointer, and a process-weight step.
   - `system-architecture`: trust boundaries first, a reference project with a "not copied" list, Guarantee and an accepted-cost Consequences in every decision, an optional one-file-per-decision layout, and Invariants and Seams in the blueprint and its check; the hand-off names build-core.
   - `init-project` template `document-governance.md`: documents marked canonical, historical or generated; a fact kept twice is derived or checked; process weight follows risk.
+- 2026-12-18, the owner approved installing them ("可以，装上"): copied to `~/.claude/skills/` (new `build-core`; changed `agents-md`, `system-architecture`, `init-project`). The previous versions of the three changed skills are backed up in `~/.claude/skill-backups/wd39-2026-12-18/`, outside the skills folder so they are not loaded twice. The app lists the new and changed skills.
 
 ## Problems met
 
@@ -21,14 +22,14 @@
 
 ## Evidence / checks
 
-- Drafts are in the session scratchpad under `skills-draft/`; nothing is installed and no skill file was changed.
-- `python3 scripts/verify_ai_document_authority.py`: run before commit (see the commit).
+- Installed files compared byte for byte with the drafts: all 14 match.
+- `python3 scripts/verify_ai_document_authority.py`: passed.
+- Not checked: whether the new skill triggers on the phrases in its MAINTAINING.md (no trigger test was run).
 
 ## Still open
 
-- The owner's review of the drafts, and their word to install them.
 - `docs/progress/current-status.md` still lists Amap in the stack; flagged to the owner, left to WD-38 (architecture v2).
 
 ## Next step
 
-- Revise the drafts with the owner, install on approval, then ask whether WD-39 is done.
+- The owner's sign-off on WD-39. After it, use build-core for Wandice's first module, starting with its product invariants for the owner to confirm.
