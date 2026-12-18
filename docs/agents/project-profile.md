@@ -1,10 +1,10 @@
 # Project profile
 
-verified: 2026-12-11 (WD-24); Stack, Commands and Unknowns rechecked 2026-12-18 (WD-40) · owner rules: AGENTS.md
+verified: 2026-12-11 (WD-24); Stack, Commands and Unknowns rechecked 2026-12-18 (WD-40); Identity and Skill applicability 2026-12-18 (WD-41) · owner rules: AGENTS.md
 
 ## Identity
 - Wandice (wander + dice, read "WAN-dice"): a mobile app; roll a dice, get one random nearby place as a photo card, swipe for the next (source: docs/research/2026-12-05-market-research.md D-01, D-05)
-- Requirements: R-01…R-22, confirmed 2026-12-08 (R-08 and R-12 reconfirmed 2026-12-09, WD-15); product facts live there, not here (source: docs/intent/2026-12-08-intent-v2.md header)
+- Requirements: R-01…R-25 confirmed (R-23 and R-24 added 2026-12-10, R-25 added 2026-12-17 in WD-37); product facts live there, not here (source: docs/intent/2026-12-08-intent-v2.md header)
 
 ## Stack
 - Chosen, no app code yet: Android only, Kotlin with Jetpack Compose; place data from OpenStreetMap with Wikimedia Commons photos, and Google as an option with each user's own key (R-25); no map in the app (D-08); login, sync and the place service on Supabase, Singapore; free services only, no budget. Amap and Tencent are ruled out (D-06, D-07). [Architecture v1](../architecture/2026-12-10-architecture-v1.md) still waits for its v2 revision (WD-38 closed without writing it); open decisions in the [decision log](../plans/decision-log.md) win over it (source: WD-24, decision log, 2026-12-18)
@@ -32,7 +32,7 @@ verified: 2026-12-11 (WD-24); Stack, Commands and Unknowns rechecked 2026-12-18 
 - license, CI, release, deploy: none yet; do not add CI without the owner asking (source: repo tree; AGENTS.md)
 
 ## Skill applicability
-- clarify-intent (user level, in ~/.claude/skills, not in git): apply to the product doc and to new or large features; not for small changes (source: WD-09)
+- User-level skills live in ~/.claude/skills, not in git. Chain: clarify-intent (new or large features; not small changes) → product-design → system-architecture → build-core (first real code and refactors); beside them prototype, fix-prompts, agents-md, git-workflow and init-project (source: WD-09, WD-33, WD-39)
 
 ## Boundaries
 - repo folder `A:\Frank\AI\Wandice`, renamed from `travel-app` on 2026-12-06; records before that use the old path (source: WD-01)
