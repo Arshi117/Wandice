@@ -14,7 +14,9 @@ Each check is listed as: name, command, what it proves, when to run it.
   - `CLAUDE.md` only imports AGENTS.md;
   - every `docs/agents/*.md` and `docs/design/*.md` file is reachable from AGENTS.md by following links through those files (it need not be linked from AGENTS.md directly);
   - AGENTS.md stays within its size cap (4500 bytes), so detailed rules move down instead of piling up in the root;
-  - `docs/progress/current-status.md` stays a short snapshot (sections in order, line and item limits, links exist; rules in [planning.md](planning.md), Current status).
+  - `docs/progress/current-status.md` stays a short snapshot (sections in order, line and item limits, links exist; rules in [planning.md](planning.md), Current status);
+  - truth against the [decision log](../plans/decision-log.md): its rows parse; every item an open decision changes is marked "Changed by D-NN" where the newest canonical doc defines it; no intent, product, architecture, design or legal doc, DESIGN.md, the project profile or current status names a ruled-out term unless the line names the decision or the file carries its banner ([planning.md](planning.md), Owner decisions);
+  - every task the index lists as in progress appears under Waiting on you in current status, and every index status is in progress, parked or done.
 - Static discovery evidence only: it does not prove that a host loads these files.
 - Run: after creating, moving, renaming or deleting a doc, after editing AGENTS.md, DESIGN.md, `docs/agents/` or `docs/design/`, and after updating `docs/progress/current-status.md`.
 

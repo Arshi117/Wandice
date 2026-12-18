@@ -1,5 +1,9 @@
 # Wandice architecture · v1
 
+> ⚠ Changed by D-07 (2026-12-12): Tencent (腾讯位置服务) is not used either; mainland China has no licensed Chinese map source in v1, only OpenStreetMap and the free sources tested in WD-32. Lines here that name Tencent, 腾讯 are out of date; revision: WD-31.
+
+> ⚠ Changed by D-06 (2026-12-11): Amap (高德) is not used anywhere in v1: its free personal quota covers only personal research and coursework, and calls from outside mainland China are paid. Lines here that name Amap, 高德, gaode are out of date; revision: WD-31.
+
 - Date: 2026-12-10 · Task: WD-24 · Builds on [intent v2](../intent/2026-12-08-intent-v2.md) (R-01…R-24) and [product v1](../product/2026-12-10-product-v1.md) (P-01…P-21).
 - Status: **confirmed** A-01…A-09, each by the owner on 2026-12-11 (words quoted under each decision). Revised the same day: outside mainland China, place data now comes from OpenStreetMap, with photos from Wikimedia Commons where a place links to one, and the map from MapLibre with OpenFreeMap. Google's billing asks for a prepayment the owner cannot make, and Tripadvisor's free API has ended ("先用这个吧"). A-03, A-04, A-05, A-06, A-08 and A-09 carry the change.
 - Done so far: Android Studio installed; Amap personal developer account certified; a Google Cloud project exists with no billing and is not used in v1. No paid API has been called.
@@ -57,6 +61,7 @@ Each decision: context, options, decision, consequences.
   - Two languages: Kotlin for the app, TypeScript for the small place service on Supabase (A-05).
 
 ### A-03 · Place data: screened sources, one main source per region (Q-17)
+> ⚠ Changed by D-06 (2026-12-11): Amap (高德) is not used anywhere in v1: its free personal quota covers only personal research and coursework, and calls from outside mainland China are paid. Revision: WD-31.
 
 - Context: R-01, R-02, R-04, R-07 and R-10 need nearby places with a photo, and ideally rating, cost and opening hours, in both Guilin and Kuala Lumpur. "Map" here means two separate things: the **place data** behind the cards, and the **map display** on the map page (A-08). This decision is about place data.
 
@@ -151,6 +156,8 @@ Kuala Lumpur sample: one Overpass count on 2026-12-11 over the city centre (lati
 - Owner: accepted 2026-12-11 ("就用 Supabase"), for both login and sync and the place service (A-05). Login by email code only (Q-39, "可以", 2026-12-11).
 
 ### A-08 · Maps on the map page and navigation (P-06, P-08, P-09)
+> ⚠ Changed by D-08 (2026-12-17): No map in the app, for both place sources: the map page goes; a slider below the card on the same page sets the distance; the start point can still be changed by searching a place name. Revision: WD-38.
+> ⚠ Changed by D-06 (2026-12-11): Amap (高德) is not used anywhere in v1: its free personal quota covers only personal research and coursework, and calls from outside mainland China are paid. Revision: WD-31.
 
 - Decision: the map page uses Amap's map inside mainland China and **MapLibre with OpenFreeMap** elsewhere (free, no key, no sign-up). Google's map was the first choice abroad; it needs a billing account, which asks for a prepayment (A-03). Place-name search abroad uses an OpenStreetMap search through the place service: Nominatim's public server allows at most 1 request a second in total and asks apps to be able to switch servers without an update; Photon's public server asks for fair use. Which one is settled in the test app. Navigation (P-06) hands the place to map apps installed on the phone, with no API cost.
 - Consequences: two map components behind one map page; the pin and circle (P-09) are drawn by us on top, so they look the same on both. The map abroad shows "© OpenStreetMap contributors" in a corner.
@@ -159,6 +166,8 @@ Kuala Lumpur sample: one Overpass count on 2026-12-11 over the city centre (lati
 - Owner: accepted 2026-12-11 ("先接谷歌和高德"), with MapLibre and OpenStreetMap as the fallback abroad; the fallback became the main map abroad the same day ("先用这个吧").
 
 ### A-09 · Built to switch providers
+> ⚠ Changed by D-08 (2026-12-17): No map in the app, for both place sources: the map page goes; a slider below the card on the same page sets the distance; the start point can still be changed by searching a place name. Revision: WD-38.
+> ⚠ Changed by D-06 (2026-12-11): Amap (高德) is not used anywhere in v1: its free personal quota covers only personal research and coursework, and calls from outside mainland China are paid. Revision: WD-31.
 
 - Context: v1 starts on Amap, OpenStreetMap, MapLibre and Supabase, with paid sources (Google, Tripadvisor) named in A-03 and A-08 for when there is a budget. Switching should touch one layer, not the whole app.
 - Decision:

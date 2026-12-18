@@ -1,26 +1,26 @@
 # Project profile
 
-verified: 2026-12-11 (WD-24) · owner rules: AGENTS.md
+verified: 2026-12-11 (WD-24); Stack, Commands and Unknowns rechecked 2026-12-18 (WD-40) · owner rules: AGENTS.md
 
 ## Identity
 - Wandice (wander + dice, read "WAN-dice"): a mobile app; roll a dice, get one random nearby place as a photo card, swipe for the next (source: docs/research/2026-12-05-market-research.md D-01, D-05)
 - Requirements: R-01…R-22, confirmed 2026-12-08 (R-08 and R-12 reconfirmed 2026-12-09, WD-15); product facts live there, not here (source: docs/intent/2026-12-08-intent-v2.md header)
 
 ## Stack
-- Chosen, no app code yet: Android only, Kotlin with Jetpack Compose; place data from Amap (mainland China) and OpenStreetMap with Wikimedia Commons photos (elsewhere); maps from Amap (mainland China) and MapLibre with OpenFreeMap (elsewhere); login, sync and the place service on Supabase, Singapore; free services only, no budget. Details and reasons in [architecture v1](../architecture/2026-12-10-architecture-v1.md) (source: WD-24, owner 2026-12-11)
-- The WD-26 Amap test app is a throwaway Android test (Kotlin, Compose, Amap SDK), not the app; it lives only on the owner's machine in the git-ignored prototypes folder (source: WD-26, WD-34)
+- Chosen, no app code yet: Android only, Kotlin with Jetpack Compose; place data from OpenStreetMap with Wikimedia Commons photos, and Google as an option with each user's own key (R-25); no map in the app (D-08); login, sync and the place service on Supabase, Singapore; free services only, no budget. Amap and Tencent are ruled out (D-06, D-07). [Architecture v1](../architecture/2026-12-10-architecture-v1.md) is being revised in WD-38; open decisions in the [decision log](../plans/decision-log.md) win over it (source: WD-24, decision log, 2026-12-18)
+- The WD-26 Amap test app (Amap since ruled out, D-06) is a throwaway Android test (Kotlin, Compose, Amap SDK), not the app; it lives only on the owner's machine in the git-ignored prototypes folder (source: WD-26, WD-34)
 - Local tools: Node.js 24 and Java 24 installed; Android Studio 2026.2 installed at `C:\Program Files\Android\Android Studio` with its own Java 25; the Android SDK is in its default folder after the first-run setup (source: WD-24, WD-26, checked 2026-12-11)
 - App package name (Android application ID): `app.wandice` (source: owner, "可以", 2026-12-11)
-- Accounts: Amap personal developer (certified); Google Cloud project `wandice` without billing, unused in v1; Supabase organization `Wandice` (Free) with project `wandice` in Singapore, signed in with the owner's GitHub; RLS on new tables on, automatic API access for new tables off; database password kept by the owner only; OpenStreetMap needs no account (source: WD-24, 2026-12-11)
+- Accounts: Amap personal developer (certified, unused since D-06); Google Cloud project `wandice` without billing, unused in v1; Supabase organization `Wandice` (Free) with project `wandice` in Singapore, signed in with the owner's GitHub; RLS on new tables on, automatic API access for new tables off; database password kept by the owner only; OpenStreetMap needs no account (source: WD-24, 2026-12-11)
 - Repo tools are Python 3 scripts; `python3` is C:\msys64\mingw64\bin\python3.exe, Python 3.12 (source: checked 2026-12-07)
 
 ## Commands
 - check (the gate): `python3 scripts/verify_ai_document_authority.py` (source: docs/agents/validation.md)
-- claim a task ID: `python3 scripts/task_id.py claim --title … --slug … [--prefix …]` (source: scripts/task_id.py)
+- claim, park or resume a task: `python3 scripts/task_id.py claim --title … --slug … [--prefix …]`, `… park WD-NN`, `… resume WD-NN` (source: scripts/task_id.py)
+- record an owner decision on `main`: `python3 scripts/decision_log.py add --task WD-NN --words "…" --decision "…" [--supersedes …] [--rule-out …]` (source: scripts/decision_log.py)
 - weekly report PNG pages: `python3 scripts/weekly_report_png.py A:/Frank/AI/Wandice-private/reports/weekly/<date>-weekly-report.md` (reports live in the private repo since WD-29); uses Edge at C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe (source: scripts/weekly_report_png.py, checked 2026-12-09)
 - build and test: none until app code exists (source: repo tree 2026-12-11)
-- test app build (WD-26): in the app's folder under the git-ignored prototypes folder (amap-test-app), set `JAVA_HOME` to `C:\Program Files\Android\Android Studio\jbr`, run `gradlew.bat assembleDebug`; the Amap key goes in its git-ignored `local.properties` as `AMAP_KEY=` (source: WD-26)
-- test app on the emulator (WD-26): Amap's map library is ARM-only, so the APK keeps only `arm64-v8a` and the x86_64 emulator translates it; with only Android API 37.0 installed, Compose BOM 2026.12.00 does not build, 2026.09.00 does (source: WD-26, checked 2026-12-11)
+- the WD-26 test app's build and emulator notes (Amap, ruled out by D-06): in the [WD-26 record](../progress/2026-12-11-wd26-amap-test-app.md)
 
 ## Conventions
 - language, commits, branches: owned by [document-governance.md](document-governance.md) (language) and [planning.md](planning.md) (commits, branches); base branch `main`
@@ -39,8 +39,8 @@ verified: 2026-12-11 (WD-24) · owner rules: AGENTS.md
 - local-only refs `refs/backup/pre-email-rewrite/*` and `refs/original/*` still hold the old school email: never push them (source: WD-11)
 
 ## Unknowns
-- to check in the first test app: Amap's official SDK with our own pin and circle, OpenStreetMap tag lists, photo share and Chinese names in Kuala Lumpur, same places in Chinese and local language, which OpenStreetMap-based place-name search to use (source: architecture v1 sections 3 and 5)
-- whether Amap's free personal key may be used in a free trial app; Supabase reachability from mainland China (source: architecture v1 section 6)
+- still to check: OpenStreetMap tag lists, photo share and Chinese names in Kuala Lumpur, same places in Chinese and local language, which OpenStreetMap-based place-name search to use (source: architecture v1 sections 3 and 5)
+- Supabase reachability from mainland China (source: architecture v1 section 6)
 - interaction details Q-10…Q-15, Q-18, Q-19, Q-23, Q-24: for the product doc (source: intent v2 section 7)
 - whether our place service (Supabase, Singapore) is reachable abroad on a Chinese SIM (source: research Appendix D, architecture v1 A-05)
 - Wandice trademark: a trademark agent search is needed before filing (source: intent v2 section 6)

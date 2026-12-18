@@ -1,5 +1,7 @@
 # Wandice in-app privacy notices (trial)
 
+> ⚠ Changed by D-06 (2026-12-11): Amap (高德) is not used anywhere in v1: its free personal quota covers only personal research and coursework, and calls from outside mainland China are paid. Lines here that name Amap, 高德, gaode are out of date; revision: WD-31.
+
 > WD-27, approved by the owner on 2026-12-11 ("确认，存吧"). Placeholders in 【】 must be filled in before the trial. The notice text is in Chinese because it is shown in the app (R-11). Its look follows DESIGN.md when the real app is built; this file fixes only the wording and the rules for when each notice appears.
 
 ## Rules

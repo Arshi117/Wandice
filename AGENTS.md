@@ -15,6 +15,7 @@ This file holds only red lines and routes. Every detailed rule has one owner bel
 - An R item is confirmed only when the owner says "confirm R-xx to R-yy" / "确认 R-xx 到 R-yy" or names the IDs; build nothing on a draft item.
 - Owner-facing docs (intent, product, plans, research) are shown as drafts and written only after approval ([draft review](docs/agents/document-governance.md)).
 - Chat history from other sessions is not a handoff source.
+- An owner decision that changes something on `main` goes to `main` the same day ([owner decisions](docs/agents/planning.md)).
 
 ## Routes
 
@@ -28,7 +29,7 @@ This file holds only red lines and routes. Every detailed rule has one owner bel
 | The owner mentions 周报 or a weekly report | [weekly-report.md](docs/agents/weekly-report.md) | Date range, sources, sections, PDF route, privacy |
 | Continuing work or finding history | [current status](docs/progress/current-status.md), then [task index](docs/plans/task-index.md) | Where the project stands now; every task and its record |
 | Product, design or code work | `docs/intent/` | Confirmed R-items |
-| Anything an owner decision D-01… covers | `docs/research/2026-12-05-market-research.md`, Decision log | Owner decisions; ask before contradicting one |
+| Anything an owner decision covers | [decision log](docs/plans/decision-log.md) | Owner decisions D-01…; ask before contradicting one |
 | Choosing a language, framework, platform or service | `docs/architecture/` | Accepted choices: [architecture v1](docs/architecture/2026-12-10-architecture-v1.md) |
 
 Validate doc changes with `python3 scripts/verify_ai_document_authority.py`.

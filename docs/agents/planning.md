@@ -16,13 +16,16 @@ How a task runs: its ID, branch, commits, progress record and the current-status
 - What it does: appends a row to `docs/plans/task-index.md` (ID, title, branch, date, status `in progress`), commits only that file on `main` with message `WD-NN: Claim task ID (<slug>)`, then creates the branch `<prefix>/wd-NN-<slug>` in a new worktree at `.claude/worktrees/wd-NN-<slug>` (ignored by git). The main checkout stays on `main`.
 - `--prefix` defaults to `claude`. Slugs are lowercase words joined by hyphens.
 - The index is the only source of task numbers. A row's status changes only as Task lifecycle below says; never edit its ID or branch.
+- At most 3 tasks are in progress at a time (`MAX_OPEN` in the script): claim refuses a fourth. Finish one, park one (Task lifecycle), or claim with `--over-limit "<owner's words>"` when the owner says to go over. Each open branch is a private copy of the truth; fewer of them keep `main` close to it.
+(source: owner decision, 2026-12-18, WD-40)
 
 ## Task lifecycle
 
 A task is done only when the owner says so; saying so also approves merging it into `main` and pushing `main`.
 (source: owner decision, 2026-12-09, WD-15)
 
-- Statuses: `in progress` and `done`. Approving a draft, confirming R items, approving a merge or a commit is not sign-off.
+- Statuses: `in progress`, `parked` and `done`. Approving a draft, confirming R items, approving a merge or a commit is not sign-off.
+- Parking: on the owner's word ("暂停 WD-NN", "park WD-NN"), run `python3 scripts/task_id.py park WD-NN --words "<owner's words>"` from the main checkout on `main`; `resume WD-NN` sets it back, within the limit. A parked task keeps its branch and worktree; its owner decisions are already on `main` (Owner decisions).
 - When the requested work is finished: commit locally, then ask the owner one question with two answers: keep changing, or the task is done. Do not mark it done, merge it or push it before the answer.
 - On "done" (for example "完成", "WD-NN 完成", "done"), in order:
   1. Set the status to `done` in the task index, the progress record (add an "Owner sign-off" line quoting the owner's words) and current status; commit.
@@ -33,6 +36,17 @@ A task is done only when the owner says so; saying so also approves merging it i
 - Stop and ask instead of going on when a merge conflicts outside the task index and current status, a check fails, or the push is rejected.
 - Do not commit after the push only to record it; the remote is the evidence.
 - Every other push (a task branch, deleting a remote branch, force push) still needs the owner's explicit approval each time.
+
+## Owner decisions
+
+An owner decision that changes or rules out something `main` already says (an accepted or confirmed item, a chosen service, a page, a rule) goes to `main` the day it is made, whether or not its task is done.
+(source: owner decision, 2026-12-18, WD-40: dropping Amap on 2026-12-11 and the map on 2026-12-17 stayed on unfinished task branches while `main`, the legal texts and later tasks kept the old facts)
+
+- From the main checkout on `main`: `python3 scripts/decision_log.py add --task WD-NN --words "<owner's exact words>" --decision "<one or two sentences>" [--supersedes A-03,P-07] [--rule-out "<term>,<term>"]`. It appends D-NN to the [decision log](../plans/decision-log.md), marks each changed item "⚠ Changed by D-NN" in the newest canonical doc that defines it, adds a banner to every checked doc that names a ruled-out term, and commits only those files. If one of them has uncommitted changes it refuses: ask the owner instead of cleaning the main checkout.
+- Then go on in the task branch; quote the decision in the progress record as well. Merge `main` into the branch before building on it.
+- Approving a draft the task itself writes, or confirming its R items, needs no entry: those land with the task.
+- The canonical rewrite (a new intent, product or architecture version) may come later in its own task. When it lands, it sets the entry's status to `applied` and removes the markers and banners it makes obsolete.
+- An open decision wins over the items it changes ([document-governance.md](document-governance.md), When two documents disagree). The document-authority check fails while a changed item is unmarked or a ruled-out term is named unflagged ([validation.md](validation.md)).
 
 ## Branches
 
@@ -48,7 +62,8 @@ A task is done only when the owner says so; saying so also approves merging it i
 `docs/progress/current-status.md` is a snapshot of now, not a log. History lives in `docs/plans/task-index.md` and the progress records.
 (source: owner decision, 2026-12-09, WD-12)
 
-- Sections, in this order: Where we are (stage, key state, active plan), Waiting on you (only items still open: unmerged branches, drafts, pending confirmations), Next steps (at most 3), Recent progress records (at most 5, newest first).
+- Sections, in this order: Where we are (stage, key state, active plan), Waiting on you (only items still open: every task in progress, drafts, pending confirmations), Next steps (at most 3), Recent progress records (at most 5, newest first).
+- Before rewriting it at the end of a task, merge `main` into the task branch, so the snapshot starts from what `main` says now and not from the branch's older copy. (source: WD-40: WD-37 rewrote it from a branch that lacked WD-31's Amap decision and put Amap back)
 - At the end of a task, rewrite the lines the task affects; never append a line per task. Remove an item once it is done and no longer shapes what comes next: its progress record keeps the details.
 - Limits: at most 30 non-blank lines. `scripts/verify_ai_document_authority.py` enforces the line limit and the counts above.
 
