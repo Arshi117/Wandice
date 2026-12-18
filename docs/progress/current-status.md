@@ -14,7 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- Nothing: no task is in progress (at most 3 may be open at a time).
+- WD-42 (in progress, [record](2026-12-18-wd42-no-map-design.md)): review the no-map canvas and the drafts (product P-07…P-22, surface contracts, themes, DESIGN.md); confirm P-07 (dropped), P-08, P-09, P-11, P-13, P-20, P-22.
 
 ## Next steps
 
