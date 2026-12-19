@@ -1,7 +1,8 @@
 # WD-42 · Design for D-08: distance slider, no map page
 
 - Date: 2026-12-19 (started 2026-12-18)
-- Status: in progress.
+- Status: done.
+- Owner sign-off: "WD-42 完成" (2026-12-19).
 
 ## What was done
 
@@ -46,4 +47,4 @@
 
 ## Next step
 
-- The owner's sign-off on WD-42.
+- Architecture v2 as a new task (current status, Next steps).

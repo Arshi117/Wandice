@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-19 (WD-42: product doc, design docs and canvas match D-08, no map)
+Updated: 2026-12-19 (WD-42 done: product doc, design docs and canvas match D-08, no map)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -14,7 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- WD-42 (in progress, [record](2026-12-19-wd42-no-map-design.md)): the no-map design is confirmed and written; say whether WD-42 is done.
+- Nothing: no task is in progress (at most 3 may be open at a time).
 
 ## Next steps
 
@@ -26,8 +26,8 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 At most 5, newest first; the full list is in the task index.
 
+- [WD-42 Design for D-08: distance slider, no map page](2026-12-19-wd42-no-map-design.md)
 - [WD-41 Fix doc drift: R-25 map, profile and status](2026-12-18-wd41-doc-drift-fix.md)
 - [WD-40 Decisions on main the same day, and truth checks](2026-12-18-wd40-decision-truth-checks.md)
 - [WD-39 Skills from the instructor's refactor](2026-12-18-wd39-instructor-skills.md)
 - [WD-38 Architecture v2 (closed with the draft unwritten)](2026-12-17-wd38-architecture-v2.md)
-- [WD-32 Multi-source place and photo test](2026-12-11-wd32-multi-source-test.md)
