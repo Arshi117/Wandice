@@ -14,7 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- WD-43 (architecture v2): the draft is ready for your review, with the approval of A-01…A-13 by ID and answers to Q-43…Q-49 (at most 3 tasks may be open at a time).
+- WD-43 (architecture v2): the second draft is ready for your review (places load live from OpenFreeMap, nothing packed; login per D-09), with the approval of the A items by ID, answers to Q-48, Q-50 and Q-51, and who can test two links from mainland China (at most 3 tasks may be open at a time).
 
 ## Next steps
 
