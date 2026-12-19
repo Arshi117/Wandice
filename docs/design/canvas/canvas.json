@@ -16,13 +16,6 @@
       "x": 0,
       "y": 5400
     },
-    "B-Map.dc.html": {
-      "h": 844,
-      "title": "已撤销（D-08）· 复古海报 · 地图",
-      "w": 390,
-      "x": 470,
-      "y": 5400
-    },
     "B-Me.dc.html": {
       "h": 844,
       "title": "复古海报 · 我的",
@@ -250,13 +243,6 @@
       "x": 0,
       "y": 300
     },
-    "Map-Abroad.dc.html": {
-      "h": 844,
-      "title": "已撤销（D-08）· 地图 · 海外（OSM 署名）",
-      "w": 390,
-      "x": 2820,
-      "y": 1604
-    },
     "Map-Category.dc.html": {
       "h": 844,
       "is_interactive": true,
@@ -271,48 +257,6 @@
       "w": 390,
       "x": 5640,
       "y": 300
-    },
-    "Map-Default.dc.html": {
-      "h": 844,
-      "title": "已撤销（D-08）· 地图 · 默认",
-      "w": 390,
-      "x": 0,
-      "y": 1604
-    },
-    "Map-Locating.dc.html": {
-      "h": 844,
-      "title": "已撤销（D-08）· 地图 · 定位中",
-      "w": 390,
-      "x": 1880,
-      "y": 1604
-    },
-    "Map-NoLocation.dc.html": {
-      "h": 844,
-      "title": "已撤销（D-08）· 地图 · 没有定位权限",
-      "w": 390,
-      "x": 2350,
-      "y": 1604
-    },
-    "Map-Pinch.dc.html": {
-      "h": 844,
-      "title": "已撤销（D-08）· 地图 · 双指改半径",
-      "w": 390,
-      "x": 470,
-      "y": 1604
-    },
-    "Map-Search.dc.html": {
-      "h": 844,
-      "title": "已撤销（D-08）· 地图 · 搜出发点",
-      "w": 390,
-      "x": 940,
-      "y": 1604
-    },
-    "Map-SearchEmpty.dc.html": {
-      "h": 844,
-      "title": "已撤销（D-08）· 地图 · 搜不到",
-      "w": 390,
-      "x": 1410,
-      "y": 1604
     },
     "Me-DisplayBottom.dc.html": {
       "h": 844,
@@ -423,42 +367,42 @@
       "h": 844,
       "title": "卡片 · 拖动距离拉条",
       "w": 390,
-      "x": 3760,
+      "x": 0,
       "y": 1604
     },
     "Band-Searched.dc.html": {
       "h": 844,
       "title": "卡片 · 搜来的起点",
       "w": 390,
-      "x": 4230,
+      "x": 470,
       "y": 1604
     },
     "Start-Search.dc.html": {
       "h": 844,
       "title": "起点 · 搜索（最近的起点）",
       "w": 390,
-      "x": 4700,
+      "x": 940,
       "y": 1604
     },
     "Start-Typing.dc.html": {
       "h": 844,
       "title": "起点 · 输入中",
       "w": 390,
-      "x": 5170,
+      "x": 1410,
       "y": 1604
     },
     "Start-Empty.dc.html": {
       "h": 844,
       "title": "起点 · 没找到",
       "w": 390,
-      "x": 5640,
+      "x": 1880,
       "y": 1604
     },
     "Band-Locating.dc.html": {
       "h": 844,
       "title": "卡片 · 正在定位",
       "w": 390,
-      "x": 6110,
+      "x": 2350,
       "y": 1604
     }
   },
@@ -515,8 +459,8 @@
     },
     "row1": {
       "kind": "title1",
-      "maxW": 6500,
-      "text": "起点和距离（WD-42）：左边旧地图页已撤销，右边是新的",
+      "maxW": 2740,
+      "text": "起点和距离（WD-42）",
       "w": 240,
       "x": 0,
       "y": 1304
@@ -563,9 +507,9 @@
     "wd42": {
       "fill": "blue",
       "w": 380,
-      "x": 3290,
+      "x": 2820,
       "y": 1604,
-      "text": "WD-42（D-08）：App 里不再有地图。卡片下方一条：起点图标 · 距离拉条 · 距离（一直显示）。\n左边 7 张旧地图页和「复古海报 · 地图」已撤销，等你说删再删。\n旧的卡片稿多数没画这一条，以「卡片 · 默认」为准。\n震动和声音待 Q-33。"
+      "text": "WD-42（D-08）：App 里不再有地图。卡片下方一条：起点图标 · 距离拉条 · 距离（一直显示）。\n旧的卡片稿多数没画这一条，以「卡片 · 默认」为准。\n震动和声音待 Q-33。"
     }
   },
   "order": [
@@ -583,12 +527,6 @@
     "Map-Category.dc.html",
     "Map-CategoryWheel.dc.html",
     "Card-CategoryMore.dc.html",
-    "Map-Default.dc.html",
-    "Map-Pinch.dc.html",
-    "Map-Search.dc.html",
-    "Map-SearchEmpty.dc.html",
-    "Map-Locating.dc.html",
-    "Map-NoLocation.dc.html",
     "Me.dc.html",
     "Me-Liked.dc.html",
     "Me-LikedFolder.dc.html",
@@ -599,7 +537,6 @@
     "Style-B.dc.html",
     "Icons-v2.dc.html",
     "B-Main.dc.html",
-    "B-Map.dc.html",
     "B-Me.dc.html",
     "B-Liked.dc.html",
     "Card-Visited.dc.html",
@@ -608,7 +545,6 @@
     "Me-VisitedEmpty.dc.html",
     "Card-Abroad-Photo.dc.html",
     "Card-Abroad-NoPhoto.dc.html",
-    "Map-Abroad.dc.html",
     "Me-DisplayBottom.dc.html",
     "Illus-Breakfast-1.dc.html",
     "Illus-Breakfast-2.dc.html",

@@ -14,7 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- WD-42 (in progress, [record](2026-12-19-wd42-no-map-design.md)): the no-map design is confirmed and written; say whether WD-42 is done, and whether to delete the eight retired map artboards.
+- WD-42 (in progress, [record](2026-12-19-wd42-no-map-design.md)): the no-map design is confirmed and written; say whether WD-42 is done.
 
 ## Next steps
 

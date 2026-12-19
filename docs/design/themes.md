@@ -2,7 +2,7 @@
 
 v1 has two colour styles. The user switches between them on the Me page's "显示" page; switching changes the whole style at once on every page. The direction is "a travel magazine feel" (owner, WD-22). Every surface is designed in both styles.
 
-- Status: **draft**. Drawn on the [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) canvas as "配色 A" and "配色 B" (WD-22). Every v1 artboard is drawn in style A; style B has its key screens (card, map, Me, liked; the map screen is retired by D-08) in the row "配色 B · 复古旅行海报：关键页面" and the "显示" page. (source: owner decisions, 2026-12-10, WD-22; R-24, P-21)
+- Status: **draft**. Drawn on the [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) canvas as "配色 A" and "配色 B" (WD-22). Every v1 artboard is drawn in style A; style B has its key screens (card, Me, liked) in the row "配色 B · 复古旅行海报：关键页面" and the "显示" page. (source: owner decisions, 2026-12-10, WD-22; R-24, P-21)
 
 ## What a style changes
 

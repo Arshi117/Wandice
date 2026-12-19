@@ -15,7 +15,7 @@
 - Canvas [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) updated from version `1797475043-c759` to `1797589454-0d9d`; the repo copy was refreshed on 2026-12-19 ([asset-management.md](../agents/asset-management.md)):
   - New, in the 地图页 row (renamed "起点和距离（WD-42）"): 卡片 · 拖动距离拉条, 卡片 · 搜来的起点, 起点 · 搜索（最近的起点）, 起点 · 输入中, 起点 · 没找到, 卡片 · 正在定位.
   - Changed: 卡片 · 默认 (the band; the swipe-strip note removed), 卡片 · 范围内没有地方 and 卡片 · 都滑完了 ("扩大范围" pulses the slider), 卡片 · 没有定位 (only the outlined start point icon), 卡片 · 海外 · 有照片 (its Amap note), 我的 · 地点来源 and its Google version (no map wording), and three stickies.
-  - Retired, not deleted: the seven 地图 artboards and 复古海报 · 地图, titled "已撤销（D-08）".
+  - Deleted at the owner's word ("删", 2026-12-19, canvas version `1797670567-e574`): the seven 地图 artboards and 复古海报 · 地图, first titled "已撤销（D-08）"; the new row moved into their place. Git history (before this commit) and the canvas's older versions still hold them.
 - Sample start points on the canvas (西湖, 外滩, 鼓浪屿, 双子塔, 宽窄巷子) are public places chosen as examples, not anyone's real history.
 
 ## Problems met
@@ -35,13 +35,12 @@
 
 ## Evidence / checks
 
-- All 66 files of the repo's canvas copy match the live canvas (sha256, 2026-12-19). The live version had moved to `1797670123-2dc9` with every project file unchanged: only the canvas type's own files differ.
+- Before the deletion, all 66 files of the repo's canvas copy matched the live canvas (sha256, 2026-12-19); after it both hold 58 files, and the new `canvas.json` is the file sent to the canvas. The live version had moved to `1797670123-2dc9` with every project file unchanged: only the canvas type's own files differ.
 - Local preview of the 13 changed or new artboards, 2026-12-19: no clipped or overlapping text in the app's own UI. Not checked: how they look on the live canvas.
 - `python3 scripts/verify_ai_document_authority.py`: passed.
 
 ## Still open
 
-- Whether to delete the retired map artboards (needs the owner's word).
 - The privacy policy, user agreement and in-app notice in `docs/legal/` still describe a map page, Amap and OpenFreeMap. They carry the D-06 banner but nothing for D-08; rewrite them once architecture v2 settles the list of services.
 - Most card artboards drawn before WD-42 lack the band.
 
