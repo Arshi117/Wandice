@@ -2,11 +2,11 @@
 
 v1 has two colour styles. The user switches between them on the Me page's "显示" page; switching changes the whole style at once on every page. The direction is "a travel magazine feel" (owner, WD-22). Every surface is designed in both styles.
 
-- Status: **draft**. Drawn on the [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) canvas as "配色 A" and "配色 B" (WD-22). Every v1 artboard is drawn in style A; style B has its key screens (card, map, Me, liked) in the row "配色 B · 复古旅行海报：关键页面" and the "显示" page. (source: owner decisions, 2026-12-10, WD-22; R-24, P-21)
+- Status: **draft**. Drawn on the [Wandice v1 wireframes](https://claude.ai/artifact/Kt9QHPNDzHkE8sT3of2D4o) canvas as "配色 A" and "配色 B" (WD-22). Every v1 artboard is drawn in style A; style B has its key screens (card, map, Me, liked; the map screen is retired by D-08) in the row "配色 B · 复古旅行海报：关键页面" and the "显示" page. (source: owner decisions, 2026-12-10, WD-22; R-24, P-21)
 
 ## What a style changes
 
-Colours, the font for place names and titles, the card's corners and frame, and the look of the map. Layout, gestures, text, the icons and the photo itself do not change. Body text is Noto Sans SC (思源黑体) in both styles. (source: owner, WD-22: "整套风格")
+Colours, the font for place names and titles, and the card's corners and frame (there is no map, D-08). Layout, gestures, text, the icons and the photo itself do not change. Body text is Noto Sans SC (思源黑体) in both styles. (source: owner, WD-22: "整套风格")
 
 ## A · 地中海 (default)
 
@@ -14,10 +14,10 @@ A summer travel magazine cover: limewash white walls, Aegean blue, terracotta ro
 
 | Role | Name | Value | Used for |
 |---|---|---|---|
-| Ground | 石灰白 | `#F5EFE3` | page background, map land |
-| Ink | 海军蓝 | `#14264A` | text, map buttons |
-| Sea | 爱琴海蓝 | `#1F5AA6` | links; map water uses the lighter `#8FB8E0` |
-| Accent | 陶土橙 | `#C9562F` | range circle, the pin's centre, like |
+| Ground | 石灰白 | `#F5EFE3` | page background |
+| Ink | 海军蓝 | `#14264A` | text, page icons, the distance slider's line |
+| Sea | 爱琴海蓝 | `#1F5AA6` | links |
+| Accent | 陶土橙 | `#C9562F` | the distance slider's thumb, like |
 | Touch | 柠檬黄 | `#F2C641` | small accents only |
 
 - Place names and titles: Playfair Display 800 for Latin, Noto Serif SC 800 (思源宋体) for Chinese.
@@ -29,10 +29,10 @@ An old railway-station travel poster: paper beige, flat teal and coral; the phot
 
 | Role | Name | Value | Used for |
 |---|---|---|---|
-| Ground | 海报纸 | `#EBDCC2` | page background; map land uses `#EFE3CB` |
+| Ground | 海报纸 | `#EBDCC2` | page background |
 | Ink | 墨蓝 | `#1C2B3A` | text |
-| Main | 青绿 | `#2C7D83` | map buttons; map water uses `#7FB5B5` |
-| Accent | 珊瑚橙 | `#E4643F` | range circle, the pin's centre, like |
+| Main | 青绿 | `#2C7D83` | page icons, the distance slider's line |
+| Accent | 珊瑚橙 | `#E4643F` | the distance slider's thumb, like |
 | Touch | 芥末黄 | `#DDA236` | small accents only |
 | Margin | 纸白 | `#FFF8EC` | the photo's 8 px frame |
 
@@ -42,7 +42,7 @@ An old railway-station travel poster: paper beige, flat teal and coral; the phot
 ## Rules for both
 
 - Text on photos stays white with a soft shadow, and icons on photos stay see-through, in both styles (DESIGN.md, text on pictures).
-- Icons on the page and map have no filled background in either style: the line drawing alone, with a soft halo in the style's ground colour where needed (DESIGN.md, backgrounds blend in). (source: owner, 2026-12-10, WD-22)
+- Icons on the page have no filled background in either style: the line drawing alone, with a soft halo in the style's ground colour where needed (DESIGN.md, backgrounds blend in). (source: owner, 2026-12-10, WD-22)
 - The like heart is solid red `#E5484D` in both styles; un-liking shows a dashed white heart. (source: owner, 2026-12-10, WD-22; P-17)
 - Place names follow DESIGN.md's name rule; Abril Fatface runs wide, so B's default name size is 1 px smaller than A's.
 - All fonts above are from Google Fonts under the SIL Open Font License; they are bundled with the app and registered as assets when the platform is chosen (Q-16).
