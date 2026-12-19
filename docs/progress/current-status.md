@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-19 (WD-42 done: product doc, design docs and canvas match D-08, no map)
+Updated: 2026-12-19 (WD-43: architecture v2 drafted, waiting for review)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -14,7 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- Nothing: no task is in progress (at most 3 may be open at a time).
+- WD-43 (architecture v2): the draft is ready for your review, with the approval of A-01…A-13 by ID and answers to Q-43…Q-49 (at most 3 tasks may be open at a time).
 
 ## Next steps
 
