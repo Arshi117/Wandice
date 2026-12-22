@@ -2,15 +2,16 @@ package app.wandice.places
 
 import app.wandice.core.BrokenTileException
 import app.wandice.core.CardPageState
+import app.wandice.core.Deck
 import app.wandice.core.GeoPoint
 import app.wandice.core.Kind
 import app.wandice.core.MapSquare
+import app.wandice.core.Page
 import app.wandice.core.Place
 import app.wandice.core.StartPoint
 import app.wandice.core.TileAddress
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.currentTime
@@ -24,7 +25,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class FirstCardTest {
+class PlaceLoaderTest {
     private val start = StartPoint(GeoPoint(3.1478, 101.6953))
     private val online = MutableStateFlow(true)
 
@@ -51,40 +52,56 @@ class FirstCardTest {
         }
     }
 
-    private fun near(tiles: TileSource) = FirstCard(tiles, online, Random(46)).near(start, 3_000.0)
+    private val states = mutableListOf<CardPageState>()
+    private val deck = Deck(start, 3_000.0, Random(46), changed = { states += it })
+
+    private suspend fun load(tiles: TileSource) = PlaceLoader(tiles, online, Random(46)).load(start, 3_000.0, deck)
+
+    private val squares = start.squaresWithin(3_000.0)
 
     @Test
-    fun `the first card comes from the first four squares`() =
+    fun `the first card comes after four squares, the others follow behind it`() =
         runTest {
-            val tiles = FakeTiles()
-            val states = near(tiles).toList()
-            assertEquals(CardPageState.Loading, states.first())
-            assertIs<CardPageState.Showing>(states.last())
-            assertEquals(2, states.size)
-            assertEquals(4, tiles.asked.size)
+            var askedAtFirstCard = 0
+            lateinit var tiles: FakeTiles
+            tiles =
+                FakeTiles { _, square ->
+                    if (states.isNotEmpty() && askedAtFirstCard == 0) askedAtFirstCard = tiles.asked.size - 1
+                    listOf(cafeIn(square))
+                }
+            load(tiles)
+            assertEquals(4, askedAtFirstCard)
+            assertIs<Page.Found>(states.first().current)
+            assertEquals(squares.toSet(), tiles.asked.toSet())
+            assertEquals(squares.size, tiles.asked.size)
         }
 
     @Test
-    fun `missing and broken squares are skipped`() =
+    fun `squares are read in another order each time`() =
+        runTest {
+            val orders =
+                (1..5).map { seed ->
+                    FakeTiles().also { PlaceLoader(it, online, Random(seed)).load(start, 3_000.0, deck) }.asked.toList()
+                }
+            assertTrue(orders.toSet().size > 1)
+        }
+
+    @Test
+    fun `a broken square is skipped, a lost one is asked for again`() =
         runTest {
             val tiles =
                 FakeTiles { nth, square ->
                     when (nth) {
-                        1, 2 -> throw IOException("lost")
-                        3 -> throw BrokenTileException(IOException("cut short"))
+                        1 -> throw IOException("lost")
+                        2 -> throw BrokenTileException(IOException("cut short"))
                         else -> listOf(cafeIn(square))
                     }
                 }
-            assertIs<CardPageState.Showing>(near(tiles).toList().last())
-            assertEquals(4, tiles.asked.size)
-        }
-
-    @Test
-    fun `when the first four squares are empty the next ones are read`() =
-        runTest {
-            val tiles = FakeTiles { nth, square -> if (nth <= 4) emptyList() else listOf(cafeIn(square)) }
-            assertIs<CardPageState.Showing>(near(tiles).toList().last())
-            assertTrue(tiles.asked.size > 4)
+            load(tiles)
+            assertEquals(squares.size + 1, tiles.asked.size)
+            assertEquals(2, tiles.asked.count { it == tiles.asked.first() })
+            assertTrue(states.none { it.current == Page.Offline })
+            assertEquals(squares.size - 1, cardsToTheEnd())
         }
 
     @Test
@@ -92,27 +109,31 @@ class FirstCardTest {
         runTest {
             online.value = false
             val tiles = FakeTiles(reachable = false)
-            val states = mutableListOf<CardPageState>()
-            backgroundScope.launch { near(tiles).collect(states::add) }
+            backgroundScope.launch { load(tiles) }
             advanceTimeBy(600_000)
-            assertEquals(CardPageState.Offline, states.last())
+            assertEquals(Page.Offline, deck.state.current)
             assertEquals(1, tiles.addressRequests, "it must not keep asking without a network")
 
             tiles.reachable = true
             online.value = true
             runCurrent()
-            assertIs<CardPageState.Showing>(states.last())
+            assertIs<Page.Found>(deck.state.current)
+            assertEquals(squares.size, cardsToTheEnd())
         }
 
     @Test
     fun `with a network but no answer it asks again, less and less often`() =
         runTest {
             val tiles = FakeTiles(reachable = false)
-            backgroundScope.launch { near(tiles).collect {} }
+            backgroundScope.launch { load(tiles) }
             advanceTimeBy(60_000)
             assertEquals(60_000, currentTime)
             assertTrue(tiles.addressRequests in 4..7, "${tiles.addressRequests} requests in a minute")
         }
+
+    /** Swipes up to the end card. */
+    private fun cardsToTheEnd(): Int =
+        generateSequence { deck.state.takeIf { it.current is Page.Found }?.also { deck.next() } }.count()
 
     private companion object {
         fun cafeIn(square: MapSquare): Place =

@@ -7,7 +7,6 @@ import app.wandice.core.PlacePool
 import app.wandice.core.StartPoint
 import app.wandice.core.TileAddress
 import app.wandice.core.cardFor
-import app.wandice.core.loadingOrder
 import app.wandice.core.readPlaces
 import java.io.File
 import java.net.URI
@@ -51,7 +50,7 @@ fun main(args: Array<String>) {
     for ((city, centre) in cities) {
         val start = StartPoint(centre)
         val places =
-            loadingOrder(start.squaresWithin(RANGE_METRES), random).flatten().flatMap { square ->
+            start.squaresWithin(RANGE_METRES).flatMap { square ->
                 readPlaces(square, get(address.of(square)))
             }
         for (category in Category.entries) {

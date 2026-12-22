@@ -48,14 +48,4 @@ class GeographyTest {
     fun `three kilometres around Kuala Lumpur is at most nine squares`() {
         assertTrue(StartPoint(kualaLumpur).squaresWithin(3_000.0).size in 5..9)
     }
-
-    @Test
-    fun `squares load in random groups of four, each once`() {
-        val squares = StartPoint(kualaLumpur).squaresWithin(3_000.0)
-        val order = loadingOrder(squares, Random(1))
-        assertEquals(squares.toSet(), order.flatten().toSet())
-        assertEquals(squares.size, order.flatten().size)
-        assertTrue(order.all { it.size <= 4 } && order.first().size == 4)
-        assertTrue((2..20).any { loadingOrder(squares, Random(it)) != order })
-    }
 }

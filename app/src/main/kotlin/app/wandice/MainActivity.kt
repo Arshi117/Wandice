@@ -8,9 +8,7 @@ import androidx.activity.compose.ReportDrawnWhen
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import app.wandice.core.CardPageState
+import app.wandice.core.Page
 import app.wandice.ui.CardPage
 
 class MainActivity : ComponentActivity() {
@@ -22,10 +20,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
         super.onCreate(savedInstanceState)
         setContent {
-            val state by model.state.collectAsState()
-            CardPage(state)
+            CardPage(model.state, model.deck::next, model.deck::back, model.deck::restart)
             // Lets Android measure the time from the tap on the icon to the first card.
-            ReportDrawnWhen { state is CardPageState.Showing }
+            ReportDrawnWhen { model.state.current is Page.Found }
         }
     }
 }

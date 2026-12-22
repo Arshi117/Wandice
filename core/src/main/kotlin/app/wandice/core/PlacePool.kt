@@ -5,15 +5,6 @@ import kotlin.random.Random
 /** Two records of one name this close are one place mapped twice, for example a park and its gate (WD-36). */
 private const val SAME_PLACE_METRES = 60.0
 
-/** How many squares load at a time: the provider's limit (A-04). */
-private const val SQUARES_AT_A_TIME = 4
-
-/** The squares of the range in a random order, in the groups they load in, so no direction is favoured. */
-fun loadingOrder(
-    squares: List<MapSquare>,
-    random: Random,
-): List<List<MapSquare>> = squares.shuffled(random).chunked(SQUARES_AT_A_TIME)
-
 /**
  * The places a card can be drawn from. Every place in it has the same chance: nothing here knows
  * which ones are popular (A-04).
@@ -25,6 +16,7 @@ class PlacePool(
 ) {
     private val byName = HashMap<String, MutableList<Place>>()
     private val unseen = mutableListOf<Place>()
+    private var notNext: Place? = null
 
     val size: Int get() = unseen.size
 
@@ -49,10 +41,19 @@ class PlacePool(
     /** Takes one place out at random, or null when none is left. */
     fun draw(): Place? {
         if (unseen.isEmpty()) return null
-        val index = random.nextInt(unseen.size)
+        var index = random.nextInt(unseen.size)
+        if (unseen[index] == notNext) index = (index + 1) % unseen.size
+        notNext = null
         val place = unseen[index]
         unseen[index] = unseen.last()
         unseen.removeAt(unseen.lastIndex)
         return place
+    }
+
+    /** Puts every place back. The one [justSeen] does not come first again, unless it is the only one. */
+    fun restart(justSeen: Place) {
+        unseen.clear()
+        byName.values.forEach(unseen::addAll)
+        notNext = justSeen
     }
 }

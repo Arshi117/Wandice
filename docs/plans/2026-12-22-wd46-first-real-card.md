@@ -75,7 +75,7 @@ flowchart LR
 
 ### Step 3 · Swipe to the next, back to the last
 
-- [ ] **Now:** not started
+- [x] **Now:** done 2026-12-22; checked on the emulator only, vibration not felt yet
 - **Waits for:** step 2
 - **Files:** `core/` (draw history, end of range), `app/` (card gesture, end card, haptics)
 - **What changes:** left for the next card, right for the previous one with no limit; the first card gives a little and springs back; no repeats until every place in range was shown; then the end card with 重来. 扩大范围 joins it in step 5, when there is a slider to point at.
@@ -124,3 +124,6 @@ flowchart LR
 - Step 2, counts within 3 km: Kuala Lumpur 2,112 food places and 147 to go out to, Guilin 92 and 48. With the same chance for every place (A-04), about 93 of 100 cards in Kuala Lumpur are food until the category wheel exists.
 - Step 2, left out of 耍起 besides places of worship (D-15): artwork (mostly single statues), castles (in cities mostly mansions nobody can enter), playgrounds, sports centres, libraries. The list is `Kind` in `core`.
 - Step 2: the 7-day cache of recent squares (A-05) is not built, so every start loads its tiles again; it belongs with the remembered start point of step 4.
+- Step 3, smoothness: on the emulator 15 to 18% of the frames of a swipe come late, about the same as scrolling Android's own Settings there (15%); a real phone has to settle it.
+- Step 3, 重来: the end card leaves to the left and a new round starts; the cards seen before stay behind it, and the new round does not begin with the place just seen. Its light tap is our proposal, not in D-14 (surface contracts, Feedback).
+- Step 3: map squares the network loses are now asked for again, so the end card comes only when every square in range was read. A range with no place at all still shows the loading card; step 4 draws its own.

@@ -1,14 +1,28 @@
 package app.wandice.core
 
-/** What the card page shows. Each state has its artboard in docs/design/canvas. */
-sealed interface CardPageState {
-    /** No card yet: the empty card (Card-Loading), with no dice and no text. */
-    data object Loading : CardPageState
+/** What one card-sized place on the page can hold. Each has its artboard in docs/design/canvas. */
+sealed interface Page {
+    /** Places are on their way: the empty card (Card-Loading), with no dice and no text. */
+    data object Loading : Page
 
-    /** No network and no card to show; goes on by itself once connected (Card-Offline). */
-    data object Offline : CardPageState
+    /** Nothing to show without a network; goes on by itself once connected (Card-Offline). */
+    data object Offline : Page
 
-    data class Showing(
+    data class Found(
         val card: Card,
-    ) : CardPageState
+    ) : Page
+
+    /** Every place in range was shown (Card-AllSeen, P-20). */
+    data object AllSeen : Page
 }
+
+/** What the card page shows, and what lies beneath the card when it is swiped away. */
+data class CardPageState(
+    /** Counts the pages since the app was opened, so the same place met twice is still two cards. */
+    val index: Int,
+    val current: Page,
+    /** Beneath a swipe to the left; null when there is nothing further on. */
+    val next: Page?,
+    /** Beneath a swipe to the right; null on the first card, which springs back (P-04). */
+    val previous: Page?,
+)

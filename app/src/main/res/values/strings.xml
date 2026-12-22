@@ -4,5 +4,9 @@
     <string name="card_loading">正在找地方</string>
     <string name="offline_title">网络未连接</string>
     <string name="offline_hint">连上后自动继续</string>
+    <string name="all_seen_title">这一带都看过了</string>
+    <string name="restart">重来</string>
+    <string name="next_card">下一张</string>
+    <string name="previous_card">上一张</string>
     <string name="illustration_breakfast_sign">早餐</string>
 </resources>

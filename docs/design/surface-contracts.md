@@ -63,5 +63,7 @@ Drawn on the canvas in the "以后版本" row, kept for when the visited mark re
 ## Feedback (standing rule)
 
 - Proposed, deferred until the platform choice (Q-16, Q-33): light haptic tap on next and previous (none on the first-card spring-back); firmer tap for the like; one vibration when every place in range has been seen; on the category wheel, a very light tick each time the finger moves onto another category and a light tap on release; sound off by default.
+- Decided for the card page and slider (D-14): next, back, the first card's spring-back, the end card and the slider's ticks; built so far (WD-46): next, back, spring-back, end card. They use Android's own touch feedback, so the phone's setting for it applies.
+- Proposed (WD-46): 重来 on the end card gives the same light tap as the next card, because it brings one.
 - Proposed for the place source (WD-37, same deferral): a light tap when a key is saved and the source switches; a double light tap when a key is refused; no vibration for the failed-key line on the card page, which appears without the user acting.
 - Proposed for the slider and start point (WD-42, same deferral): a very light tick at each whole kilometre below 10 km and every 5 km above while dragging, a firmer tick at either end; a light tap when a start point is picked; none for the "扩大范围" pulse beyond the motion.

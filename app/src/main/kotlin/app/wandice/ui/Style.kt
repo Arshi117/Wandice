@@ -18,8 +18,8 @@ data class Style(
     /** The empty card and its bars while a place loads; drawn on Card-Loading, not named in themes.md. */
     val placeholder: Color,
     val placeholderBar: Color,
-    /** The card without a network, and its quiet text; drawn on Card-Offline. */
-    val offline: Color,
+    /** The cards that hold a message, and their quiet text; drawn on Card-Offline and Card-AllSeen. */
+    val message: Color,
     val quietInk: Color,
     val cardCorner: Dp,
     /** For Latin names; Chinese falls back to the phone's own font (D-13). */
@@ -44,7 +44,7 @@ val Mediterranean =
         accent = Color(0xFFC9562F),
         placeholder = Color(0xFFE8DECB),
         placeholderBar = Color(0xFFD9CDB6),
-        offline = Color(0xFFEAE1CF),
+        message = Color(0xFFEAE1CF),
         quietInk = Color(0xFF55607A),
         cardCorner = 20.dp,
         nameFont = playfairDisplay,

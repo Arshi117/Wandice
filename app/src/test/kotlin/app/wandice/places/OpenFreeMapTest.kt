@@ -1,8 +1,9 @@
 package app.wandice.places
 
 import app.wandice.core.BrokenTileException
-import app.wandice.core.CardPageState
+import app.wandice.core.Deck
 import app.wandice.core.MapSquare
+import app.wandice.core.Page
 import app.wandice.core.StartPoint
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -10,7 +11,6 @@ import io.ktor.client.engine.mock.respondError
 import io.ktor.client.engine.mock.toByteArray
 import io.ktor.client.request.HttpRequestData
 import io.ktor.http.HttpStatusCode
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import java.io.File
@@ -20,6 +20,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
 class OpenFreeMapTest {
@@ -48,8 +49,10 @@ class OpenFreeMapTest {
     @Test
     fun `no request carries the start point, only the squares around it (I-1)`() =
         runTest {
-            val states = FirstCard(server(), flowOf(true), Random(46)).near(StartPoint(centre), 3_000.0)
-            states.first { it is CardPageState.Showing }
+            val start = StartPoint(centre)
+            val deck = Deck(start, 3_000.0, Random(46))
+            PlaceLoader(server(), flowOf(true), Random(46)).load(start, 3_000.0, deck)
+            assertIs<Page.Found>(deck.state.current)
 
             assertTrue(requests.size > 1)
             val allowed = Regex("""https://tiles\.openfreemap\.org/planet(/20261220_080001_pt/14/\d+/\d+\.pbf)?""")

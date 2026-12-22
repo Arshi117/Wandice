@@ -2,6 +2,7 @@ package app.wandice.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -23,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -36,6 +38,7 @@ import androidx.compose.ui.unit.sp
 import app.wandice.R
 import app.wandice.core.Card
 import app.wandice.core.CardPageState
+import app.wandice.core.Page
 
 private val cardShadow = Shadow(radius = 24.dp, color = Color.Black.copy(alpha = 0.14f), offset = DpOffset(0.dp, 6.dp))
 
@@ -43,6 +46,9 @@ private val cardShadow = Shadow(radius = 24.dp, color = Color.Black.copy(alpha =
 @Composable
 fun CardPage(
     state: CardPageState,
+    onNext: () -> Unit,
+    onBack: () -> Unit,
+    onRestart: () -> Unit,
     style: Style = Mediterranean,
 ) {
     // Distances from the 390 x 844 artboards, less their status bar (47) and gesture bar (34).
@@ -53,10 +59,13 @@ fun CardPage(
             .safeDrawingPadding()
             .padding(start = 28.dp, end = 28.dp, top = 25.dp, bottom = 134.dp),
     ) {
-        when (state) {
-            CardPageState.Loading -> LoadingCard(style)
-            CardPageState.Offline -> OfflineCard(style)
-            is CardPageState.Showing -> PlaceCard(state.card, style)
+        SwipeDeck(state, onNext, onBack, onRestart) { page, restart ->
+            when (page) {
+                Page.Loading -> LoadingCard(style)
+                Page.Offline -> OfflineCard(style)
+                Page.AllSeen -> AllSeenCard(style, restart)
+                is Page.Found -> PlaceCard(page.card, style)
+            }
         }
     }
 }
@@ -85,7 +94,7 @@ private fun PlaceCard(
     card: Card,
     style: Style,
 ) {
-    CardSurface(style, illustrationPaper, Modifier.semantics(mergeDescendants = true) {}) {
+    CardSurface(style, illustrationPaper) {
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                 IllustrationImage(card.illustration, style)
@@ -144,9 +153,42 @@ private fun PlaceName(
     }
 }
 
+/** Every place in range was shown (P-20). 扩大范围 joins 重来 when there is a distance slider to point at. */
+@Composable
+private fun AllSeenCard(
+    style: Style,
+    onRestart: () -> Unit,
+) {
+    CardSurface(style, style.message) {
+        Column(
+            Modifier.align(Alignment.Center).padding(32.dp),
+            verticalArrangement = Arrangement.spacedBy(28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            BasicText(
+                stringResource(R.string.all_seen_title),
+                style = TextStyle(style.ink, fontSize = 18.sp, lineHeight = 26.sp, fontWeight = FontWeight.Medium),
+            )
+            Column(
+                Modifier.clickable(
+                    interactionSource = null,
+                    indication = null,
+                    role = Role.Button,
+                    onClick = onRestart,
+                ),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Image(painterResource(R.drawable.ic_restart), contentDescription = null, Modifier.padding(14.dp))
+                BasicText(stringResource(R.string.restart), style = TextStyle(style.quietInk, fontSize = 13.sp))
+            }
+        }
+    }
+}
+
 @Composable
 private fun OfflineCard(style: Style) {
-    CardSurface(style, style.offline) {
+    CardSurface(style, style.message) {
         Column(
             Modifier.align(Alignment.Center).padding(32.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
