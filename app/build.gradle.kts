@@ -45,8 +45,11 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)
     implementation(libs.activity.compose)
+    implementation(libs.ktor.client.okhttp)
 
     testImplementation(libs.kotlin.test.junit)
+    testImplementation(libs.coroutines.test)
+    testImplementation(libs.ktor.client.mock)
 }
 
 tasks.withType<Test>().configureEach {
@@ -54,4 +57,8 @@ tasks.withType<Test>().configureEach {
     val themes = rootProject.file("docs/design/themes.md")
     inputs.file(themes)
     systemProperty("wandice.themes", themes.path)
+    // Saved map tiles, so no test reaches the public server.
+    val tiles = rootProject.file("contracts/tiles")
+    inputs.dir(tiles)
+    systemProperty("wandice.tiles", tiles.path)
 }

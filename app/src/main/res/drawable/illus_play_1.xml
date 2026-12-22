@@ -1,0 +1,105 @@
+<!-- Made by scripts/illustrations.py from docs/design/canvas/Illus-Play-1.dc.html; do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="151.82dp"
+    android:height="200dp"
+    android:viewportWidth="334"
+    android:viewportHeight="440">
+    <path
+        android:pathData="M30 330 V200 H110 V170 H210 V214 H304 V330"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M46 228 H94 V268 H46 Z M62 330 V292 H84 V330"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M134 184 H186 V200 H134 Z"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M110 214 H210 M114 214 L114 230 C118 240 130 240 134 230 C138 240 150 240 154 230 C158 240 170 240 174 230 C178 240 190 240 194 230 C198 240 210 240 214 230"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M126 254 H194 V314 H126 Z"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M224 236 H290 V270 H224 Z M242 330 V292 H264 V330"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M14 330 H320"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M14 356 H320"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M227 272 A9 9 0 1 1 245 272 A9 9 0 1 1 227 272 Z"
+        android:fillColor="#F3ECDF"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="2.4" />
+    <path
+        android:pathData="M236 282 C234 294 233 306 232 318"
+        android:strokeColor="#F3ECDF"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M236 282 C234 294 233 306 232 318"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M232 318 L220 352 M232 318 L248 350"
+        android:strokeColor="#F3ECDF"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M232 318 L220 352 M232 318 L248 350"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M235 290 L222 310 M235 290 L250 304"
+        android:strokeColor="#F3ECDF"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M235 290 L222 310 M235 290 L250 304"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M244 312 C244 304 256 304 256 312"
+        android:strokeColor="#C9562F"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M240 312 H260 L262 336 H238 Z"
+        android:fillColor="#C9562F" />
+</vector>

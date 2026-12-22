@@ -56,7 +56,7 @@ flowchart LR
 
 ### Step 2 · A real card from live map tiles (most risk)
 
-- [ ] **Now:** not started
+- [x] **Now:** done 2026-12-22; checked on the emulator only
 - **Waits for:** step 1
 - **Files:** `core/` (place format, map squares, tile reader, category lists, draw), `app/` (tile adapter, `CardPage`, illustrations), three saved tiles as test samples in `contracts/`; docs: `docs/agents/asset-management.md` (illustrations, samples)
 - **What changes:**
@@ -119,3 +119,8 @@ flowchart LR
 
 - Step 1: a cold start of the debug app took 3.0 s on the emulator before any network call. Step 2's one second counts from the start point to the card (A-05), so app start is measured apart from it.
 - Step 1: installing the app replaced the WD-26 test app on the emulator (same package name). Its code is still in the prototypes folder.
+- Step 2, speed: from start point to card, ten starts of the release build on the emulator took 0.70 to 1.14 s, median 0.82 s (from the tap on the icon: about 1.1 s). The debug build, which Android does not optimise, took a median of about 1.4 s. No real phone and no mobile data yet.
+- Step 2, places: of 60 cards per city (30 吃饭, 30 耍起), judged by name only, 2 in Kuala Lumpur and 1 in Guilin are doubtful (such as "Sunlight Plaza", a garden); the line is 10%.
+- Step 2, counts within 3 km: Kuala Lumpur 2,112 food places and 147 to go out to, Guilin 92 and 48. With the same chance for every place (A-04), about 93 of 100 cards in Kuala Lumpur are food until the category wheel exists.
+- Step 2, left out of 耍起 besides places of worship (D-15): artwork (mostly single statues), castles (in cities mostly mansions nobody can enter), playgrounds, sports centres, libraries. The list is `Kind` in `core`.
+- Step 2: the 7-day cache of recent squares (A-05) is not built, so every start loads its tiles again; it belongs with the remembered start point of step 4.

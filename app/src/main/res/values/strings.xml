@@ -2,4 +2,7 @@
 <resources>
     <string name="app_name" translatable="false">Wandice</string>
     <string name="card_loading">正在找地方</string>
+    <string name="offline_title">网络未连接</string>
+    <string name="offline_hint">连上后自动继续</string>
+    <string name="illustration_breakfast_sign">早餐</string>
 </resources>

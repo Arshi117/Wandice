@@ -13,10 +13,18 @@ Each check is listed as: name, command, what it proves, when to run it.
   - documents: document-authority below passes;
   - format: every Kotlin file follows ktlint's rules (`.editorconfig`); `gradlew.bat ktlintFormat` repairs most of them;
   - lint: Android lint finds nothing in `app`, warnings included; the switched-off rules and why are in `app/build.gradle.kts`;
-  - tests: the `core` and `app` unit tests pass. Style A's colours and card corners in code equal those in [themes.md](../design/themes.md).
+  - tests: the `core` and `app` unit tests pass, without reaching any server: cards stay in range and in the two lists of kinds (I-5), none repeats (I-6), no request carries the start point (I-1), a broken or missing map tile is skipped, and a lost network recovers by itself. Style A's colours and card corners in code equal those in [themes.md](../design/themes.md).
 - Does not prove: how a page looks or feels, or anything on a device.
 - Run: before every commit that touches code. A failing check blocks the commit. For documents alone, document-authority is enough.
-(source: architecture v2 section 5; WD-46 step 1, 2026-12-22)
+(source: architecture v2 section 5; WD-46 steps 1 and 2, 2026-12-22)
+
+### live tiles (by hand)
+
+- Command: `gradlew.bat :core:liveTiles`, with the shell set as for the build in the project profile (exit 0 = pass; about 20 s)
+- Proves: OpenFreeMap's tiles can still be read, and no count of places for Kuala Lumpur or Guilin fell by more than 30% below `contracts/tiles/live-counts.properties`. It also prints 30 random cards per city and category, to be judged by eye.
+- Does not prove: that a place still exists, or how fast a phone loads it.
+- Run: after changing the lists of kinds or the tile reader, and when cards look wrong. Not part of the gate: it loads about 18 tiles from a public server.
+(source: WD-46 step 2, 2026-12-22)
 
 ### document-authority
 

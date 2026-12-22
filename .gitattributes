@@ -6,3 +6,6 @@ gradlew text eol=lf
 *.bat text eol=crlf
 *.jar binary
 *.ttf binary
+
+# Saved map tiles
+*.pbf binary

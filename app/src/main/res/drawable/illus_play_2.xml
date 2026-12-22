@@ -1,0 +1,28 @@
+<!-- Made by scripts/illustrations.py from docs/design/canvas/Illus-Play-2.dc.html; do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="151.82dp"
+    android:height="200dp"
+    android:viewportWidth="334"
+    android:viewportHeight="440">
+    <path
+        android:pathData="M40 202 L120 180 L200 202 L292 180 L292 330 L200 352 L120 330 L40 352 Z M120 180 V330 M200 202 V352"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M70.5 319.4 L70.9 318.9 L71.4 318.3 M78.3 311.1 L78.8 310.6 L79.3 310.2 M87.0 304.4 L87.5 304.1 L88.0 303.8 M96.4 299.4 L96.9 299.1 L97.4 298.9 L97.9 298.7 M106.4 295.5 L106.9 295.3 L107.4 295.2 L107.9 295.0 M117.3 292.2 L117.8 292.0 L118.3 291.9 L118.8 291.8 M127.4 289.1 L127.9 288.9 L128.3 288.8 L128.8 288.6 M137.8 284.8 L138.3 284.5 L138.7 284.3 L139.2 284.1 M147.0 278.8 L147.4 278.5 L147.8 278.1 L148.2 277.8 M154.5 271.0 L154.8 270.5 L155.2 270.0 L155.5 269.6 M160.0 262.0 L160.2 261.6 L160.5 261.1 L160.7 260.7 L161.0 260.3 M167.0 252.9 L167.3 252.6 L167.6 252.4 L167.9 252.1 L168.2 251.8 M176.3 247.1 L176.6 247.0 L177.0 246.8 L177.4 246.7 L177.8 246.5 M186.9 244.2 L187.3 244.1 L187.7 244.0 L188.2 244.0 M197.9 242.8 L198.3 242.7 L198.8 242.7 L199.2 242.7 M208.6 241.6 L209.1 241.6 L209.5 241.5 L209.9 241.4 L210.4 241.4 M219.6 239.4 L220.0 239.3 L220.4 239.2 L220.8 239.0 M229.3 235.2 L229.7 235.0 L230.1 234.8 L230.4 234.5 L230.8 234.3"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M214 222 A26 22 0 1 0 266 222 A26 22 0 1 0 214 222"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M240 204 C230 204 225 214 230 222 L240 238 L250 222 C255 214 250 204 240 204 Z"
+        android:fillColor="#C9562F" />
+</vector>

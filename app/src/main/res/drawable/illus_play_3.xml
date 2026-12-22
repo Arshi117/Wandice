@@ -1,0 +1,43 @@
+<!-- Made by scripts/illustrations.py from docs/design/canvas/Illus-Play-3.dc.html; do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="151.82dp"
+    android:height="200dp"
+    android:viewportWidth="334"
+    android:viewportHeight="440">
+    <path
+        android:pathData="M20 232 C120 228 220 236 314 230"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M66 152 C62 138 82 130 92 140 C98 126 122 128 122 144 C134 144 136 160 122 160 H72 C60 160 58 152 66 152 Z"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M206 118 C204 108 218 102 224 110 C230 100 246 104 244 114 C254 116 252 126 244 126 H212 C202 126 200 118 206 118 Z"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M78.0 352 A6.0 9.0 0 1 0 90.0 352 A6.0 9.0 0 1 0 78.0 352 M106.48 338 A5.5200000000000005 8.280000000000001 0 1 0 117.52 338 A5.5200000000000005 8.280000000000001 0 1 0 106.48 338 M118.96 318 A5.04 7.56 0 1 0 129.04 318 A5.04 7.56 0 1 0 118.96 318 M143.44 306 A4.5600000000000005 6.84 0 1 0 152.56 306 A4.5600000000000005 6.84 0 1 0 143.44 306 M151.92 290 A4.08 6.12 0 1 0 160.08 290 A4.08 6.12 0 1 0 151.92 290 M172.4 280 A3.5999999999999996 5.3999999999999995 0 1 0 179.6 280 A3.5999999999999996 5.3999999999999995 0 1 0 172.4 280 M178.88 266 A3.12 4.68 0 1 0 185.12 266 A3.12 4.68 0 1 0 178.88 266 M197.24 258 A2.7600000000000002 4.140000000000001 0 1 0 202.76 258 A2.7600000000000002 4.140000000000001 0 1 0 197.24 258 M201.6 246 A2.4000000000000004 3.6 0 1 0 206.4 246 A2.4000000000000004 3.6 0 1 0 201.6 246"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M252 232 V196"
+        android:strokeColor="#1B2A3F"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M252 196 L274 204 L252 212"
+        android:strokeColor="#C9562F"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

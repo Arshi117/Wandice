@@ -16,6 +16,32 @@ kotlin {
     }
 }
 
+// Run by hand against the live map tiles, never by scripts/check.py: gradlew.bat :core:liveTiles
+val live: SourceSet by sourceSets.creating {
+    compileClasspath += sourceSets.main.get().output
+    runtimeClasspath += sourceSets.main.get().output
+}
+
+configurations[live.implementationConfigurationName].extendsFrom(configurations.implementation.get())
+
 dependencies {
+    // Only its reader for the wire format map tiles use; no generated code.
+    implementation(libs.protobuf.javalite)
+
     testImplementation(libs.kotlin.test.junit)
+}
+
+tasks.test {
+    val samples = rootProject.layout.projectDirectory.dir("contracts/tiles")
+    inputs.dir(samples)
+    systemProperty("wandice.tiles", samples.asFile.path)
+}
+
+tasks.register<JavaExec>("liveTiles") {
+    group = "verification"
+    description = "Loads live tiles for Kuala Lumpur and Guilin, compares the counts and prints 30 draws of each."
+    classpath = live.runtimeClasspath
+    mainClass.set("app.wandice.live.LiveTilesKt")
+    jvmArgs("-Dstdout.encoding=UTF-8")
+    args(rootProject.file("contracts/tiles/live-counts.properties").path)
 }
