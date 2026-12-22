@@ -28,7 +28,7 @@ private val cities =
 
 private val http = HttpClient.newHttpClient()
 
-private fun get(address: String): ByteArray {
+internal fun get(address: String): ByteArray {
     val request =
         HttpRequest
             .newBuilder(URI(address))
@@ -63,8 +63,10 @@ fun main(args: Array<String>) {
             println("\n== $key=${pool.size} (accepted: ${before ?: "none yet"})${if (fell) "  FELL" else ""}")
             repeat(DRAWS) {
                 val place = pool.draw() ?: return@repeat
-                val card = cardFor(place, start, Illustration(Illustration.Set.PLAY, 1))
-                println("${it + 1}. ${card.name} ${card.chineseName.orEmpty()} | ${place.kind.osm} | ${card.facts}")
+                val card = cardFor(place, Illustration(Illustration.Set.PLAY, 1))
+                println(
+                    "${it + 1}. ${card.name} ${card.chineseName.orEmpty()} | ${place.place.kind.osm} | ${card.facts}",
+                )
             }
         }
     }

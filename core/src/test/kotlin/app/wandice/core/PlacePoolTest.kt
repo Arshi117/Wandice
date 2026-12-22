@@ -20,7 +20,7 @@ class PlacePoolTest {
 
     private fun pool(seed: Int = 1) = PlacePool(start, 3_000.0, Random(seed))
 
-    private fun PlacePool.drawAll() = generateSequence { draw() }.toList()
+    private fun PlacePool.drawAll() = generateSequence { draw()?.place }.toList()
 
     @Test
     fun `a place beyond the range is never drawn (I-5)`() {
@@ -57,13 +57,26 @@ class PlacePoolTest {
     }
 
     @Test
+    fun `it ends differently when nothing was in range and when all were drawn`() {
+        val empty = pool()
+        empty.add(listOf(place("far", 5_000.0)))
+        assertNull(empty.end)
+        empty.allRead = true
+        assertEquals(Page.NoneInRange("3 公里"), empty.end)
+        val some = pool()
+        some.add(listOf(place("a")))
+        some.allRead = true
+        assertEquals(Page.AllSeen, some.end)
+    }
+
+    @Test
     fun `every place has the same chance`() {
         val counts = HashMap<String, Int>()
         val random = Random(46)
         repeat(10_000) {
             val pool = PlacePool(start, 3_000.0, random)
             pool.add((1..10).map { place("p$it", it * 100.0) })
-            counts.merge(pool.draw()!!.name, 1, Int::plus)
+            counts.merge(pool.draw()!!.place.name, 1, Int::plus)
         }
         assertEquals(10, counts.size)
         assertTrue(counts.values.all { it in 850..1150 }, "$counts")
@@ -77,7 +90,7 @@ class PlacePoolTest {
 
     @Test
     fun `what the source does not know shows as a dash`() {
-        val card = cardFor(place("Kopi", 600.0), start, Illustration(Illustration.Set.LUNCH, 1))
+        val card = cardFor(Drawn(place("Kopi"), "600 米"), Illustration(Illustration.Set.LUNCH, 1))
         assertEquals("一家咖啡馆", card.introduction)
         assertEquals("600 米 · ★ — · 人均 —", card.facts)
     }

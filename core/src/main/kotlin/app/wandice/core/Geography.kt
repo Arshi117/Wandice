@@ -45,6 +45,8 @@ class StartPoint(
 ) {
     fun metresTo(place: Place): Double = point.metresTo(place.location)
 
+    fun metresTo(other: StartPoint): Double = point.metresTo(other.point)
+
     /** Every map square that a circle of [rangeMetres] touches. */
     fun squaresWithin(rangeMetres: Double): List<MapSquare> {
         val dLat = rangeMetres / METRES_PER_DEGREE

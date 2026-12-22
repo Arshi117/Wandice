@@ -11,22 +11,25 @@ import kotlin.random.Random
  * Not safe to use from several threads.
  */
 class Deck(
-    private val start: StartPoint,
-    rangeMetres: Double,
     random: Random,
     private val now: () -> LocalTime = LocalTime::now,
     private val changed: (CardPageState) -> Unit = {},
 ) {
-    private val pool = PlacePool(start, rangeMetres, random)
     private val illustrations = IllustrationPicker(random)
+    private var supply: Supply? = null
 
     /** Every card so far, and the one drawn ahead. */
-    private val drawn = mutableListOf<Drawn>()
+    private val cards = mutableListOf<Dealt>()
     private var index = 0
-    private var allRead = false
+
+    /** The furthest card the user got to; one beyond it was only drawn ahead. */
+    private var furthest = 0
+
+    /** The places shown in this round, also those from an earlier start point. */
+    private val seen = HashSet<String>()
     private var whileWaiting: Page = Page.Loading
 
-    private class Drawn(
+    private class Dealt(
         val place: Place,
         val page: Page.Found,
     )
@@ -36,32 +39,38 @@ class Deck(
             CardPageState(
                 index = index,
                 current = pageAt(index),
-                next = if (index < drawn.size) pageAt(index + 1) else null,
-                previous = drawn.getOrNull(index - 1)?.page,
+                next = if (index < cards.size) pageAt(index + 1) else null,
+                previous = cards.getOrNull(index - 1)?.page,
             )
 
-    /** Places from map squares just read; those out of range are dropped. */
-    fun add(places: List<Place>) {
+    /** Draws from somewhere else, from the next card on: the one on screen stays (P-08, P-09). */
+    fun drawFrom(new: Supply) {
+        supply = new
         whileWaiting = Page.Loading
-        pool.add(places)
+        while (cards.size > index + 1) {
+            val dropped = cards.removeAt(cards.lastIndex)
+            if (cards.size > furthest) seen -= dropped.place.id
+        }
+        furthest = index
         update()
     }
 
-    /** The map squares cannot be reached for now. */
-    fun disconnected() {
-        whileWaiting = Page.Offline
+    /** The supply has something new, or has come to its end. */
+    fun supplied() {
+        whileWaiting = Page.Loading
         update()
     }
 
-    /** Every map square in range was read: when the places run out now, they were all shown. */
-    fun allRead() {
-        allRead = true
+    /** What to show while there is no card to draw. */
+    fun waitWith(page: Page) {
+        whileWaiting = page
         update()
     }
 
     fun next() {
         if (state.next == null) return
         index++
+        furthest = maxOf(furthest, index)
         update()
     }
 
@@ -74,25 +83,20 @@ class Deck(
     /** From the end card: shuffles every place in range and draws again. The cards before stay behind it. */
     fun restart() {
         if (state.current != Page.AllSeen) return
-        pool.restart(justSeen = drawn.last().place)
+        seen.clear()
+        supply?.restart(justSeen = cards.last().place)
         update()
     }
 
     private fun update() {
-        while (drawn.size < index + 2) {
-            val place = pool.draw() ?: break
-            drawn += Drawn(place, Page.Found(cardFor(place, start, illustrations.pick(place.kind.category, now()))))
+        while (cards.size < index + 2) {
+            val drawn = supply?.draw() ?: break
+            if (!seen.add(drawn.place.id)) continue
+            val illustration = illustrations.pick(drawn.place.kind.category, now())
+            cards += Dealt(drawn.place, Page.Found(cardFor(drawn, illustration)))
         }
         changed(state)
     }
 
-    private fun pageAt(index: Int): Page =
-        when {
-            index < drawn.size -> drawn[index].page
-
-            // With nothing at all in range it keeps waiting; its own card comes with step 4 (Card-NoResult).
-            allRead && drawn.isNotEmpty() -> Page.AllSeen
-
-            else -> whileWaiting
-        }
+    private fun pageAt(index: Int): Page = cards.getOrNull(index)?.page ?: supply?.end ?: whileWaiting
 }

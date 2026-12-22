@@ -43,6 +43,7 @@ Replaces the map page (D-08; owner's choices, WD-42).
   - Start point icon: filled for the current location, outlined for a searched place. Tap: a sheet rises over the lower part of the page with one search field, a first row "当前位置", then the last five start points, kept only on this phone; tapping the field brings up the keyboard, and typing replaces the list with results. Picking a row closes the sheet and the next card uses that start point. A swipe down, or a tap above the sheet, closes it with no change. (source: P-08)
   - "扩大范围" (end card and no-result card): tapping it makes the slider's thumb pulse once, growing and settling in about half a second; the user then drags. (source: P-20)
 - States drawn (WD-42, row "起点和距离"): default ("卡片 · 默认"); dragging ("卡片 · 拖动距离拉条", the thumb grows); searched start point ("卡片 · 搜来的起点"); the search sheet ("起点 · 搜索（最近的起点）"); typing ("起点 · 输入中"); no result ("起点 · 没找到"); locating ("卡片 · 正在定位": the icon pulses, slider and number grey); no location permission ("卡片 · 没有定位": slider and number hidden, only the outlined icon); the "扩大范围" pulse ("卡片 · 范围内没有地方" and "卡片 · 都滑完了"). Card artboards drawn before WD-42 mostly lack the band; "卡片 · 默认" is the reference. The old map artboards were deleted at the owner's word (2026-12-19).
+- Built without the band so far (WD-46): the location notice N-2 is a message card in the look of "网络未连接", with 暂不 and 继续 as plain words, 继续 in the accent colour. It has no artboard yet. While the phone looks for its position the loading card shows, at most 5 seconds; without any position the app goes around the world until one is found.
 - Open: none beyond feedback (below).
 
 ## Me page
@@ -64,6 +65,7 @@ Drawn on the canvas in the "以后版本" row, kept for when the visited mark re
 
 - Proposed, deferred until the platform choice (Q-16, Q-33): light haptic tap on next and previous (none on the first-card spring-back); firmer tap for the like; one vibration when every place in range has been seen; on the category wheel, a very light tick each time the finger moves onto another category and a light tap on release; sound off by default.
 - Decided for the card page and slider (D-14): next, back, the first card's spring-back, the end card and the slider's ticks; built so far (WD-46): next, back, spring-back, end card. They use Android's own touch feedback, so the phone's setting for it applies.
+- Proposed (WD-46): 暂不 and 继续 on the location card give no vibration; what follows, a card or Android's own dialog, is the answer.
 - Proposed (WD-46): 重来 on the end card gives the same light tap as the next card, because it brings one.
 - Proposed for the place source (WD-37, same deferral): a light tap when a key is saved and the source switches; a double light tap when a key is refused; no vibration for the failed-key line on the card page, which appears without the user acting.
 - Proposed for the slider and start point (WD-42, same deferral): a very light tick at each whole kilometre below 10 km and every 5 km above while dragging, a firmer tick at either end; a light tap when a start point is picked; none for the "扩大范围" pulse beyond the motion.

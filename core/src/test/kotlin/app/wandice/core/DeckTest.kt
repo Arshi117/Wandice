@@ -7,6 +7,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class DeckTest {
     private val centre = GeoPoint(3.1478, 101.6953)
@@ -15,9 +16,15 @@ class DeckTest {
         places: Int,
         allRead: Boolean = true,
         seed: Int = 46,
-    ) = Deck(StartPoint(centre), 3_000.0, Random(seed), { LocalTime.NOON }).apply {
-        add(places(1..places))
-        if (allRead) allRead()
+    ) = Deck(Random(seed), { LocalTime.NOON }).apply { drawFrom(pool(1..places, allRead, seed)) }
+
+    private fun pool(
+        numbers: IntRange,
+        allRead: Boolean = true,
+        seed: Int = 46,
+    ) = PlacePool(StartPoint(centre), 3_000.0, Random(seed)).also {
+        it.add(places(numbers))
+        it.allRead = allRead
     }
 
     private fun places(numbers: IntRange) =
@@ -121,23 +128,97 @@ class DeckTest {
 
     @Test
     fun `when squares are still coming it waits instead of saying all were seen`() {
-        val deck = deck(1, allRead = false)
+        val pool = pool(1..1, allRead = false)
+        val deck = Deck(Random(46)).apply { drawFrom(pool) }
         deck.next()
         assertEquals(Page.Loading, deck.state.current)
-        deck.disconnected()
+        deck.waitWith(Page.Offline)
         assertEquals(Page.Offline, deck.state.current)
         assertEquals("p1", deck.state.previous.name)
-        deck.add(places(2..2))
+        pool.add(places(2..2))
+        deck.supplied()
         assertEquals("p2", deck.state.current.name)
-        deck.allRead()
+        pool.allRead = true
+        deck.supplied()
         assertEquals(Page.AllSeen, deck.state.next)
     }
 
     @Test
     fun `the same card is not redrawn when more places arrive`() {
-        val deck = deck(5, allRead = false)
+        val pool = pool(1..5, allRead = false)
+        val deck = Deck(Random(46)).apply { drawFrom(pool) }
         val before = deck.state
-        deck.add(places(6..200))
+        pool.add(places(6..200))
+        deck.supplied()
         assertEquals(before, deck.state)
+    }
+
+    @Test
+    fun `a new start point counts from the next card, and the card on screen stays (P-08)`() {
+        val deck = deck(20)
+        repeat(3) { deck.next() }
+        val before = deck.state
+        deck.drawFrom(pool(101..120))
+        assertEquals(before.current, deck.state.current)
+        assertEquals(before.previous, deck.state.previous)
+        val then = deck.toTheEnd().drop(1)
+        assertEquals((101..120).map { "p$it" }.toSet(), then.toSet())
+    }
+
+    @Test
+    fun `places seen from the last start point do not come again from the new one (I-6)`() {
+        val deck = deck(20)
+        val seen =
+            List(5) {
+                deck.state.current.name
+                    .also { deck.next() }
+            } + deck.state.current.name
+        deck.drawFrom(pool(1..20))
+        val then = deck.toTheEnd().drop(1)
+        assertEquals((1..20).map { "p$it" }.toSet() - seen.toSet(), then.toSet())
+        assertEquals(14, then.size)
+        deck.restart()
+        assertEquals(20, deck.toTheEnd().size)
+    }
+
+    @Test
+    fun `before there is anywhere to draw from it shows what it is told`() {
+        val deck = Deck(Random(46))
+        assertEquals(Page.Loading, deck.state.current)
+        deck.waitWith(Page.AskLocation)
+        assertEquals(CardPageState(0, Page.AskLocation, null, null), deck.state)
+        deck.drawFrom(pool(1..3))
+        assertIs<Page.Found>(deck.state.current)
+    }
+
+    @Test
+    fun `with nothing in range it says so, and a card before it can still be reached`() {
+        val deck = deck(3)
+        deck.drawFrom(pool(1..0))
+        assertEquals(Page.NoneInRange("3 公里"), deck.state.next)
+        deck.next()
+        assertNull(deck.state.next)
+        assertIs<Page.Found>(deck.state.previous)
+    }
+
+    @Test
+    fun `around the world each card names its city instead of a distance (P-13)`() {
+        val pool = WorldPool(Random(46))
+        pool.add(City("吉隆坡", "马来西亚", 3.1478, 101.6953), places(1..9))
+        pool.add(City("空城", "无", 0.0, 0.0), emptyList())
+        pool.add(City("新加坡", "新加坡", 1.2897, 103.8501), places(11..19))
+        val deck = Deck(Random(46)).apply { drawFrom(pool) }
+        assertEquals("吉隆坡 · 马来西亚 · ★ — · 人均 —", assertIs<Page.Found>(deck.state.current).card.facts)
+        deck.next()
+        assertEquals("新加坡 · ★ — · 人均 —", assertIs<Page.Found>(deck.state.current).card.facts)
+        deck.next()
+        assertEquals(Page.Loading, deck.state.current)
+    }
+
+    @Test
+    fun `the cities are many, each once, in many countries`() {
+        assertTrue(worldCities.size >= 100)
+        assertEquals(worldCities.size, worldCities.map { it.name }.toSet().size)
+        assertTrue(worldCities.map { it.country }.toSet().size >= 50)
     }
 }

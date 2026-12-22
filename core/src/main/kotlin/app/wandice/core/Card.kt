@@ -10,21 +10,20 @@ data class Card(
     val name: String,
     val chineseName: String?,
     val introduction: String,
-    /** Distance, rating and cost; what a source does not know is "—" (P-03). */
+    /** Distance or city, rating and cost; what a source does not know is "—" (P-03). */
     val facts: String,
     val illustration: Illustration,
 )
 
 fun cardFor(
-    place: Place,
-    start: StartPoint,
+    drawn: Drawn,
     illustration: Illustration,
 ): Card =
     Card(
-        name = place.name,
-        chineseName = place.chineseName,
-        introduction = place.kind.introduction,
-        facts = "${distanceInWords(start.metresTo(place))} · ★ — · 人均 —",
+        name = drawn.place.name,
+        chineseName = drawn.place.chineseName,
+        introduction = drawn.place.kind.introduction,
+        facts = "${drawn.whereabouts} · ★ — · 人均 —",
         illustration = illustration,
     )
 

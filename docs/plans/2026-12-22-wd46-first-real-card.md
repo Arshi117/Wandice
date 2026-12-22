@@ -85,7 +85,7 @@ flowchart LR
 
 ### Step 4 · Where I am, or anywhere in the world
 
-- [ ] **Now:** not started
+- [x] **Now:** done 2026-12-22; checked on the emulator with set positions only, no real location yet
 - **Waits for:** step 3
 - **Files:** `core/` (start point, world mode), `app/` (location permission and adapter, `CardPage` states, a list of about 100 cities)
 - **What changes:** Android's own location service, not Google's (A-08). The draw starts from the last known position while the exact one is being found. Refused: a random city, then a place there, with "吉隆坡 · 马来西亚" where the distance was. Nothing in range: 3 公里内没有合适的地方.
@@ -127,3 +127,8 @@ flowchart LR
 - Step 3, smoothness: on the emulator 15 to 18% of the frames of a swipe come late, about the same as scrolling Android's own Settings there (15%); a real phone has to settle it.
 - Step 3, 重来: the end card leaves to the left and a new round starts; the cards seen before stay behind it, and the new round does not begin with the place just seen. Its light tap is our proposal, not in D-14 (surface contracts, Feedback).
 - Step 3: map squares the network loses are now asked for again, so the end card comes only when every square in range was read. A range with no place at all still shows the loading card; step 4 draws its own.
+- Step 4, speed (release build, emulator, from opening the app's page to the first card, five starts each): a familiar place, from the saved squares, 0.29 to 0.36 s; around the world 0.99 to 1.34 s, median 1.07 s.
+- Step 4, first start: the approved location notice (N-2) comes before Android's dialog, once. After 暂不 only the phone's settings can allow the location, until the start point icon is built.
+- Step 4, our choices where the documents are silent: a last known position is used at once when it is at most an hour old, otherwise the exact one gets 5 seconds; moving less than 100 m changes nothing; with location switched off the app goes around the world.
+- Step 4: the 7-day cache of recent squares (A-05) is built, at most 100 MB; the world mode's squares are not kept.
+- Before step 5: 50 km around a point is well over a thousand map squares. The slider needs a limit on how many are loaded; see what A-04 says and measure first.

@@ -12,6 +12,14 @@ sealed interface Page {
         val card: Card,
     ) : Page
 
+    /** Before Android asks for the location: why we want it, and that no is fine too (N-2). */
+    data object AskLocation : Page
+
+    /** Not one place in range (Card-NoResult). */
+    data class NoneInRange(
+        val range: String,
+    ) : Page
+
     /** Every place in range was shown (Card-AllSeen, P-20). */
     data object AllSeen : Page
 }

@@ -13,12 +13,23 @@ class PlacePool(
     private val start: StartPoint,
     private val rangeMetres: Double,
     private val random: Random,
-) {
+) : Supply {
     private val byName = HashMap<String, MutableList<Place>>()
     private val unseen = mutableListOf<Place>()
     private var notNext: Place? = null
 
     val size: Int get() = unseen.size
+
+    /** Set once every map square in range was read. */
+    var allRead = false
+
+    override val end: Page?
+        get() =
+            when {
+                !allRead -> null
+                byName.isEmpty() -> Page.NoneInRange(distanceInWords(rangeMetres))
+                else -> Page.AllSeen
+            }
 
     /** Keeps the places in range that are not here yet. */
     fun add(places: List<Place>) {
@@ -39,7 +50,7 @@ class PlacePool(
     }
 
     /** Takes one place out at random, or null when none is left. */
-    fun draw(): Place? {
+    override fun draw(): Drawn? {
         if (unseen.isEmpty()) return null
         var index = random.nextInt(unseen.size)
         if (unseen[index] == notNext) index = (index + 1) % unseen.size
@@ -47,11 +58,10 @@ class PlacePool(
         val place = unseen[index]
         unseen[index] = unseen.last()
         unseen.removeAt(unseen.lastIndex)
-        return place
+        return Drawn(place, distanceInWords(start.metresTo(place)))
     }
 
-    /** Puts every place back. The one [justSeen] does not come first again, unless it is the only one. */
-    fun restart(justSeen: Place) {
+    override fun restart(justSeen: Place) {
         unseen.clear()
         byName.values.forEach(unseen::addAll)
         notNext = justSeen

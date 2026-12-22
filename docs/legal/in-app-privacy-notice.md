@@ -47,6 +47,8 @@
 
 按钮：「暂不」　「继续」（然后弹出系统的定位权限对话框）
 
+(WD-46, 2026-12-22: the app shows this text without "，你也可以在地图上手动选起点", because D-08 removed the map; the clause can return as a search by name once that is built.)
+
 ## N-3 Before logging in
 
 > **登录前请确认**

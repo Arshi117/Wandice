@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -42,13 +44,20 @@ import app.wandice.core.Page
 
 private val cardShadow = Shadow(radius = 24.dp, color = Color.Black.copy(alpha = 0.14f), offset = DpOffset(0.dp, 6.dp))
 
+/** What the user can do on the card page. */
+class CardPageActions(
+    val next: () -> Unit,
+    val back: () -> Unit,
+    val restart: () -> Unit,
+    val allowLocation: () -> Unit,
+    val refuseLocation: () -> Unit,
+)
+
 /** The home page: one card, with room below it for the distance band and the two corner icons. */
 @Composable
 fun CardPage(
     state: CardPageState,
-    onNext: () -> Unit,
-    onBack: () -> Unit,
-    onRestart: () -> Unit,
+    actions: CardPageActions,
     style: Style = Mediterranean,
 ) {
     // Distances from the 390 x 844 artboards, less their status bar (47) and gesture bar (34).
@@ -59,10 +68,12 @@ fun CardPage(
             .safeDrawingPadding()
             .padding(start = 28.dp, end = 28.dp, top = 25.dp, bottom = 134.dp),
     ) {
-        SwipeDeck(state, onNext, onBack, onRestart) { page, restart ->
+        SwipeDeck(state, actions.next, actions.back, actions.restart) { page, restart ->
             when (page) {
                 Page.Loading -> LoadingCard(style)
                 Page.Offline -> OfflineCard(style)
+                Page.AskLocation -> AskLocationCard(style, actions)
+                is Page.NoneInRange -> NoneInRangeCard(page.range, style)
                 Page.AllSeen -> AllSeenCard(style, restart)
                 is Page.Found -> PlaceCard(page.card, style)
             }
@@ -153,6 +164,66 @@ private fun PlaceName(
     }
 }
 
+/** N-2: comes before Android's own dialog, once. */
+@Composable
+private fun AskLocationCard(
+    style: Style,
+    actions: CardPageActions,
+) {
+    CardSurface(style, style.message) {
+        Column(
+            Modifier.align(Alignment.Center).padding(32.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            MessageTitle(stringResource(R.string.location_title), style)
+            val body = TextStyle(style.quietInk, fontSize = 15.sp, lineHeight = 24.sp)
+            BasicText(stringResource(R.string.location_why), style = body)
+            BasicText(stringResource(R.string.location_or_not), style = body)
+            Row(Modifier.fillMaxWidth().padding(top = 8.dp), Arrangement.SpaceEvenly) {
+                TextButton(stringResource(R.string.location_refuse), style.quietInk, actions.refuseLocation)
+                TextButton(stringResource(R.string.location_allow), style.accent, actions.allowLocation)
+            }
+        }
+    }
+}
+
+@Composable
+private fun TextButton(
+    text: String,
+    colour: Color,
+    onClick: () -> Unit,
+) {
+    Box(
+        Modifier
+            .defaultMinSize(minWidth = 88.dp, minHeight = 48.dp)
+            .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        BasicText(text, style = TextStyle(colour, fontSize = 16.sp, fontWeight = FontWeight.Medium))
+    }
+}
+
+@Composable
+private fun MessageTitle(
+    text: String,
+    style: Style,
+) {
+    BasicText(text, style = TextStyle(style.ink, fontSize = 18.sp, lineHeight = 26.sp, fontWeight = FontWeight.Medium))
+}
+
+/** Not one place in range (P-20). 扩大范围 joins it when there is a distance slider to point at. */
+@Composable
+private fun NoneInRangeCard(
+    range: String,
+    style: Style,
+) {
+    CardSurface(style, style.message) {
+        Box(Modifier.align(Alignment.Center).padding(32.dp)) {
+            MessageTitle(stringResource(R.string.none_in_range, range), style)
+        }
+    }
+}
+
 /** Every place in range was shown (P-20). 扩大范围 joins 重来 when there is a distance slider to point at. */
 @Composable
 private fun AllSeenCard(
@@ -165,10 +236,7 @@ private fun AllSeenCard(
             verticalArrangement = Arrangement.spacedBy(28.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            BasicText(
-                stringResource(R.string.all_seen_title),
-                style = TextStyle(style.ink, fontSize = 18.sp, lineHeight = 26.sp, fontWeight = FontWeight.Medium),
-            )
+            MessageTitle(stringResource(R.string.all_seen_title), style)
             Column(
                 Modifier.clickable(
                     interactionSource = null,
@@ -195,10 +263,7 @@ private fun OfflineCard(style: Style) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Image(painterResource(R.drawable.ic_offline), contentDescription = null)
-            BasicText(
-                stringResource(R.string.offline_title),
-                style = TextStyle(style.ink, fontSize = 18.sp, lineHeight = 26.sp, fontWeight = FontWeight.Medium),
-            )
+            MessageTitle(stringResource(R.string.offline_title), style)
             BasicText(
                 stringResource(R.string.offline_hint),
                 style = TextStyle(style.quietInk, fontSize = 14.sp, lineHeight = 20.sp),

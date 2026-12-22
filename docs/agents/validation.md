@@ -13,10 +13,10 @@ Each check is listed as: name, command, what it proves, when to run it.
   - documents: document-authority below passes;
   - format: every Kotlin file follows ktlint's rules (`.editorconfig`); `gradlew.bat ktlintFormat` repairs most of them;
   - lint: Android lint finds nothing in `app`, warnings included; the switched-off rules and why are in `app/build.gradle.kts`;
-  - tests: the `core` and `app` unit tests pass, without reaching any server: cards stay in range and in the two lists of kinds (I-5), none repeats before all were shown (I-6), going back shows the same cards in reverse, no request carries the start point (I-1), a broken map tile is skipped, a lost one is asked for again, a slow drag and a short flick each move one card, and a lost network recovers by itself. Style A's colours and card corners in code equal those in [themes.md](../design/themes.md).
+  - tests: the `core` and `app` unit tests pass, without reaching any server: cards stay in range and in the two lists of kinds (I-5), none repeats before all were shown (I-6), going back shows the same cards in reverse, a new start point counts from the next card, refusing the location gives cards from around the world and nothing loads before the first answer, saved map tiles are used and then deleted after 7 days, no request carries the start point (I-1), a broken map tile is skipped, a lost one is asked for again, a slow drag and a short flick each move one card, and a lost network recovers by itself. Style A's colours and card corners in code equal those in [themes.md](../design/themes.md).
 - Does not prove: how a page looks or feels, or anything on a device.
 - Run: before every commit that touches code. A failing check blocks the commit. For documents alone, document-authority is enough.
-(source: architecture v2 section 5; WD-46 steps 1 to 3, 2026-12-22)
+(source: architecture v2 section 5; WD-46 steps 1 to 4, 2026-12-22)
 
 ### live tiles (by hand)
 
@@ -25,6 +25,13 @@ Each check is listed as: name, command, what it proves, when to run it.
 - Does not prove: that a place still exists, or how fast a phone loads it.
 - Run: after changing the lists of kinds or the tile reader, and when cards look wrong. Not part of the gate: it loads about 18 tiles from a public server.
 (source: WD-46 step 2, 2026-12-22)
+
+### live cities (by hand)
+
+- Command: `gradlew.bat :core:liveCities`, set up like live tiles (exit 0 = pass; about a minute)
+- Proves: the centre of each of the 119 cities of the world mode has at least 20 places in the live tiles.
+- Run: after changing the list of cities or the lists of kinds. Not part of the gate: it loads several hundred tiles from a public server.
+(source: WD-46 step 4, 2026-12-22)
 
 ### document-authority
 

@@ -15,26 +15,24 @@ import io.ktor.client.statement.bodyAsBytes
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.isSuccess
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.IOException
 
 /** Where places come from. Tests use a fake, so they never reach the public server. */
 interface TileSource {
-    /** @throws IOException when the server cannot be reached or gives no usable address */
-    suspend fun address(): TileAddress
-
     /**
      * @throws IOException when the server cannot be reached
      * @throws BrokenTileException when what it sent is not a tile
      */
-    suspend fun places(
-        address: TileAddress,
-        square: MapSquare,
-    ): List<Place>
+    suspend fun places(square: MapSquare): List<Place>
 }
 
 class OpenFreeMap(
     engine: HttpClientEngine,
+    /** Keeps the tiles for next time, or null when they are not worth keeping. */
+    private val saved: SavedTiles? = null,
 ) : TileSource {
     private val client =
         HttpClient(engine) {
@@ -45,15 +43,43 @@ class OpenFreeMap(
             }
         }
 
-    override suspend fun address(): TileAddress =
-        TileAddress.from(fetch(TileAddress.DESCRIPTION).bodyAsText()) ?: throw IOException("no usable tile address")
+    private val asking = Mutex()
+    private var known: TileAddress? = null
+    private var failures = 0
 
-    override suspend fun places(
-        address: TileAddress,
+    override suspend fun places(square: MapSquare): List<Place> {
+        saved?.read(square)?.let { return parse(square, it) }
+        val tile =
+            try {
+                fetch(address().of(square)).bodyAsBytes()
+            } catch (e: IOException) {
+                // The address changes about once a week; ask for it again before the next try.
+                known = null
+                throw e
+            }
+        return parse(square, tile).also { saved?.write(square, tile) }
+    }
+
+    private suspend fun parse(
         square: MapSquare,
-    ): List<Place> {
-        val tile = fetch(address.of(square)).bodyAsBytes()
-        return withContext(Dispatchers.Default) { readPlaces(square, tile) }
+        tile: ByteArray,
+    ): List<Place> = withContext(Dispatchers.Default) { readPlaces(square, tile) }
+
+    /** Four squares load at a time, but only one of them asks for the address, and one failure counts for all. */
+    private suspend fun address(): TileAddress {
+        val before = failures
+        return asking.withLock {
+            known ?: run {
+                if (failures != before) throw IOException("the tile address could not be read just now")
+                try {
+                    TileAddress.from(fetch(TileAddress.DESCRIPTION).bodyAsText())?.also { known = it }
+                        ?: throw IOException("no usable tile address")
+                } catch (e: IOException) {
+                    failures++
+                    throw e
+                }
+            }
+        }
     }
 
     private suspend fun fetch(address: String): HttpResponse {

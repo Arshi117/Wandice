@@ -46,6 +46,7 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.activity.compose)
     implementation(libs.ktor.client.okhttp)
+    implementation(libs.datastore.preferences)
 
     testImplementation(libs.kotlin.test.junit)
     testImplementation(libs.coroutines.test)

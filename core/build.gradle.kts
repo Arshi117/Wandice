@@ -16,7 +16,7 @@ kotlin {
     }
 }
 
-// Run by hand against the live map tiles, never by scripts/check.py: gradlew.bat :core:liveTiles
+// Run by hand against the live map tiles, never by scripts/check.py: gradlew.bat :core:liveTiles, :core:liveCities
 val live: SourceSet by sourceSets.creating {
     compileClasspath += sourceSets.main.get().output
     runtimeClasspath += sourceSets.main.get().output
@@ -35,6 +35,14 @@ tasks.test {
     val samples = rootProject.layout.projectDirectory.dir("contracts/tiles")
     inputs.dir(samples)
     systemProperty("wandice.tiles", samples.asFile.path)
+}
+
+tasks.register<JavaExec>("liveCities") {
+    group = "verification"
+    description = "Counts the live places in the centre of every city of the world mode."
+    classpath = live.runtimeClasspath
+    mainClass.set("app.wandice.live.LiveCitiesKt")
+    jvmArgs("-Dstdout.encoding=UTF-8")
 }
 
 tasks.register<JavaExec>("liveTiles") {

@@ -21,6 +21,7 @@ verified: 2026-12-11 (WD-24); Stack, Commands and Unknowns rechecked 2026-12-18 
 - weekly report PNG pages: `python3 scripts/weekly_report_png.py A:/Frank/AI/Wandice-private/reports/weekly/<date>-weekly-report.md` (reports live in the private repo since WD-29); uses Edge at C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe (source: scripts/weekly_report_png.py, checked 2026-12-09)
 - build: `gradlew.bat :app:assembleDebug` with `JAVA_HOME` set to Android Studio's `jbr` and `ANDROID_HOME` to the SDK folder; the app file is `app/build/outputs/apk/debug/app-debug.apk`. Android 8.0 (API 26) or newer; library versions in `gradle/libs.versions.toml`, held to those that build against SDK 37.0 (source: WD-46 step 1, 2026-12-22)
 - run: the `Medium_Phone_API_37.0` emulator; Wandice and the WD-26 test app share the package name, so installing one replaces the other (source: WD-46 step 1)
+- set the emulator's position: `adb emu geo fix <longitude> <latitude>`, then wait about 10 s, because Android reuses a position younger than that; with only the approximate position allowed it updates about every 10 minutes (source: WD-46 step 4)
 - time from start point to card: `adb logcat -s Wandice` after a start; measure the release build (`gradlew.bat :app:assembleRelease`, then signed with the local debug certificate), as the debug build is about half a second slower (source: WD-46 step 2)
 - the WD-26 test app's build and emulator notes (Amap, ruled out by D-06): in the [WD-26 record](../progress/2026-12-11-wd26-amap-test-app.md)
 

@@ -9,7 +9,6 @@ import app.wandice.core.MapSquare
 import app.wandice.core.Page
 import app.wandice.core.Place
 import app.wandice.core.StartPoint
-import app.wandice.core.TileAddress
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -35,25 +34,16 @@ class PlaceLoaderTest {
         val answer: (nth: Int, square: MapSquare) -> List<Place> = { _, square -> listOf(cafeIn(square)) },
     ) : TileSource {
         val asked = mutableListOf<MapSquare>()
-        var addressRequests = 0
 
-        override suspend fun address(): TileAddress {
-            addressRequests++
-            if (!reachable) throw IOException("no network")
-            return checkNotNull(TileAddress.from("""{"tiles":["https://tiles.openfreemap.org/t/{z}/{x}/{y}.pbf"]}"""))
-        }
-
-        override suspend fun places(
-            address: TileAddress,
-            square: MapSquare,
-        ): List<Place> {
+        override suspend fun places(square: MapSquare): List<Place> {
             asked += square
+            if (!reachable) throw IOException("no network")
             return answer(asked.size, square)
         }
     }
 
     private val states = mutableListOf<CardPageState>()
-    private val deck = Deck(start, 3_000.0, Random(46), changed = { states += it })
+    private val deck = Deck(Random(46), changed = { states += it })
 
     private suspend fun load(tiles: TileSource) = PlaceLoader(tiles, online, Random(46)).load(start, 3_000.0, deck)
 
@@ -66,12 +56,15 @@ class PlaceLoaderTest {
             lateinit var tiles: FakeTiles
             tiles =
                 FakeTiles { _, square ->
-                    if (states.isNotEmpty() && askedAtFirstCard == 0) askedAtFirstCard = tiles.asked.size - 1
+                    if (states.any { it.current is Page.Found } &&
+                        askedAtFirstCard == 0
+                    ) {
+                        askedAtFirstCard = tiles.asked.size - 1
+                    }
                     listOf(cafeIn(square))
                 }
             load(tiles)
             assertEquals(4, askedAtFirstCard)
-            assertIs<Page.Found>(states.first().current)
             assertEquals(squares.toSet(), tiles.asked.toSet())
             assertEquals(squares.size, tiles.asked.size)
         }
@@ -112,7 +105,7 @@ class PlaceLoaderTest {
             backgroundScope.launch { load(tiles) }
             advanceTimeBy(600_000)
             assertEquals(Page.Offline, deck.state.current)
-            assertEquals(1, tiles.addressRequests, "it must not keep asking without a network")
+            assertEquals(4, tiles.asked.size, "it must not keep asking without a network")
 
             tiles.reachable = true
             online.value = true
@@ -128,7 +121,7 @@ class PlaceLoaderTest {
             backgroundScope.launch { load(tiles) }
             advanceTimeBy(60_000)
             assertEquals(60_000, currentTime)
-            assertTrue(tiles.addressRequests in 4..7, "${tiles.addressRequests} requests in a minute")
+            assertTrue(tiles.asked.size / 4 in 4..7, "${tiles.asked.size} requests in a minute")
         }
 
     /** Swipes up to the end card. */
