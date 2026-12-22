@@ -1,0 +1,120 @@
+# WD-46 plan · First real card: app scaffold, draw engine, map tiles
+
+- Date: 2026-12-22 · Task: WD-46 · Status: **approved** by the owner on 2026-12-22 ("批准，开始")
+- Branch: `claude/wd-46-first-real-card`, one worktree, one session, one commit or more per step.
+- Builds on [architecture v2](../architecture/2026-12-19-architecture-v2.md) (build order 1 and 2), [product v1](../product/2026-12-10-product-v1.md) and the card page in [surface contracts](../design/surface-contracts.md).
+
+## Goal
+
+Open the app and swipe through real nearby places, anywhere, with no server of ours.
+
+**In this plan:** the card page in colour style A, the free source from OpenFreeMap's tiles, category fixed to 全部, swiping, current location, world mode, the distance slider.
+
+**Not in this plan (each comes later):** category wheel, start point search, navigation icon, 我的 page, likes, colour style B, photos, opening hours, Overture, Google source, login, giving the app to friends. Icons whose feature is not built are not shown.
+
+## Is everything decided?
+
+| Needed | Where | State |
+|---|---|---|
+| What the page promises | P-01…P-04, P-09, P-13, P-14, P-20 | confirmed |
+| How each state looks | canvas: 默认, 没有照片, 加载中, 没有网络, 都滑完了, 范围内没有地方, 没有定位, 正在定位, 拖动距离拉条 | drawn |
+| How it is built | A-01…A-05, A-09, invariants I-1, I-5, I-6 | accepted |
+| Haptics | Q-33 | decided 2026-12-22, decision 1 |
+| Places of worship in 耍起 | A-03 leaves the OpenStreetMap list to `core/` | decided 2026-12-22, decision 2 |
+| Name font for Chinese | themes.md | decided 2026-12-22, decision 3 |
+| Test and format tools, oldest Android version | not named in v2 | decided 2026-12-22, decision 4 |
+
+### Decisions (owner, 2026-12-22)
+
+1. **Haptics (Q-33), for what this plan builds:** a light tap on next and on back; nothing on the first card's spring-back; one vibration when the end card appears; while dragging the slider, a very light tick at each whole km below 10 km and every 5 km above, a firmer one at either end; no sound. ("可以"; D-14)
+2. **Places of worship do not count as 耍起 for now.** In the nine squares around central Kuala Lumpur the tiles hold about 340 named ones against about 270 museums, parks, gardens and attractions. A-03's Overture list names temples; whether they return is asked again when Overture is built. ("先不算"; D-15)
+3. **Name font:** Playfair Display is bundled for Latin names; Chinese names use the phone's own font until a size limit for the app is set, then Noto Serif SC. ("可以"; D-13)
+4. **Tools:** Android 8.0 (API 26) or newer; `kotlin.test` with JUnit for tests; ktlint for format; all downloaded into the project by Gradle, no global install. ("可以")
+
+## Order
+
+```mermaid
+flowchart LR
+  s1[1 Scaffold and check] --> s2[2 First real card] --> s3[3 Swipe] --> s4[4 Current location] --> s5[5 Distance slider]
+```
+
+- Every step ends with something to see on the screen, passes the check command, and can be reverted on its own while nothing after it is built.
+- **Step 2 carries the most risk** (reading live tiles on a phone, fast enough, with real places in them), so it comes as early as it can.
+- The steps share `CardPage` and the draw engine, so they run one after another, not in parallel sessions.
+
+## Steps
+
+### Step 1 · App scaffold and one check command
+
+- [ ] **Now:** not started
+- **Waits for:** nothing
+- **Files:** `settings.gradle.kts`, `gradle/`, `gradlew`, `gradlew.bat`, `core/`, `app/`, `scripts/check.py`; docs: `docs/agents/validation.md`, `docs/agents/project-profile.md`, `docs/agents/asset-management.md` (font)
+- **What changes:** an Android project `app.wandice` with two modules, `core` (plain Kotlin, no Android) and `app` (Compose); the card page with the loading state, in style A colours. `scripts/check.py` runs the document check, format, lint and tests in one go.
+- **Done when:** the app opens on the emulator and shows the empty loading card from the canvas, on the 石灰白 ground, with no dice and no text. `python3 scripts/check.py` passes, and fails when a test is broken on purpose.
+- **Checked with:** `python3 scripts/check.py`; a screenshot beside the canvas artboard 卡片 · 加载中.
+- **In parallel:** no, everything waits for it.
+
+### Step 2 · A real card from live map tiles (most risk)
+
+- [ ] **Now:** not started
+- **Waits for:** step 1
+- **Files:** `core/` (place format, map squares, tile reader, category lists, draw), `app/` (tile adapter, `CardPage`, illustrations), three saved tiles as test samples in `contracts/`; docs: `docs/agents/asset-management.md` (illustrations, samples)
+- **What changes:**
+  - Fixed start point, central Kuala Lumpur, 3 km. The app reads OpenFreeMap's current tile address at start (it carries the build date and changes weekly), shuffles the nine squares, loads four at a time and draws from the first four (A-04).
+  - Unnamed places, kinds outside the two lists, and places beyond 3 km are dropped.
+  - The card shows the name, with the Chinese one beside it when the tile has it; the category in words; the distance; "★ — · 人均 —"; one of the twelve illustrations, never the same twice in a row.
+  - Without a network: the 没有网络 state, which goes on by itself once connected.
+- **Done when:**
+  - Opening the app shows a real place; opening it again usually shows another.
+  - The median of 10 starts on the emulator is at most 1 second from start point to card (A-05).
+  - Of 30 cards each for Kuala Lumpur and Guilin, at most 10% are not places (the WD-36 line).
+  - Flight mode shows 没有网络; turning it off brings a card without a tap.
+- **Checked with:** tests on saved tiles: range (I-5), category lists, no request carries the start point (I-1), a broken tile is skipped; a by-hand command that loads live tiles for both cities and prints counts and 30 draws; timings from the app's log, which never holds the start point.
+- **If it fails:** slower than 3 seconds, or more than 10% non-places after one round of fixing the lists: stop and bring the numbers to the owner before step 3.
+- **In parallel:** no.
+
+### Step 3 · Swipe to the next, back to the last
+
+- [ ] **Now:** not started
+- **Waits for:** step 2
+- **Files:** `core/` (draw history, end of range), `app/` (card gesture, end card, haptics)
+- **What changes:** left for the next card, right for the previous one with no limit; the first card gives a little and springs back; no repeats until every place in range was shown; then the end card with 重来. 扩大范围 joins it in step 5, when there is a slider to point at.
+- **Done when:** ten swipes left and ten right show the same ten cards in reverse; slow and fast drags both move exactly one card; with a small saved sample, the end card appears after the last place, and 重来 starts a new shuffle.
+- **Checked with:** tests: no repeat (I-6), back order, end card, reshuffle, with a fixed seed; on the emulator, slow and fast drags (WD-26 found slow ones broken); haptics can only be felt on a real phone.
+- **In parallel:** no.
+
+### Step 4 · Where I am, or anywhere in the world
+
+- [ ] **Now:** not started
+- **Waits for:** step 3
+- **Files:** `core/` (start point, world mode), `app/` (location permission and adapter, `CardPage` states, a list of about 100 cities)
+- **What changes:** Android's own location service, not Google's (A-08). The draw starts from the last known position while the exact one is being found. Refused: a random city, then a place there, with "吉隆坡 · 马来西亚" where the distance was. Nothing in range: 3 公里内没有合适的地方.
+- **Done when:** allowing location shows places near the position set in the emulator; refusing shows five swipes with places from at least three countries; allowing it later in the phone's settings brings nearby cards back.
+- **Checked with:** tests with a fake location and a fixed seed; the emulator with a set position, reported as mocked; a by-hand command that checks every city in the list has at least 20 places.
+- **In parallel:** no.
+
+### Step 5 · The distance slider
+
+- [ ] **Now:** not started
+- **Waits for:** step 4
+- **Files:** `core/` (slider scale, loading for large ranges), `app/` (band below the card, saved distance, end card and no-result card)
+- **What changes:** the band with the start point icon (it shows the state but opens nothing yet), slider and number; 0.5–50 km, default 3, more room for short distances; applies from the next card; remembered. Large ranges stop loading once 50 unseen places are waiting (A-04). 扩大范围 on the end card and the no-result card pulses the slider's thumb. Hidden in world mode, grey while locating.
+- **Done when:** at 1 km the next ten cards are all within 1 km; at 50 km the next card still comes within about a second; the distance is the same after closing and reopening the app; 扩大范围 makes the thumb pulse once.
+- **Checked with:** tests: scale both ways, range after a change (I-5), the 50-place stop; on the emulator, the states beside their artboards.
+- **In parallel:** no.
+
+## What this plan does not prove
+
+- Speed and swipe feel on a real phone. If the owner has an Android phone, steps 2 and 3 are tried on it as well.
+- Whether the tiles load in mainland China without a VPN (architecture v2 section 6). It needs a person there, no code, and can run beside this plan; the result is needed before the service is built.
+
+## Rules while working
+
+- One step at a time: build, check, commit (`WD-46: Step N, …`), tick the box in the same commit, then the next.
+- Another problem found on the way goes under Found below; it is not fixed in passing.
+- No sign-up, paid call, push or merge without the owner's word. The app is not given to anyone else in this task.
+- If a decision changes, the new one is written down with what it replaces; ticked steps stay as they are.
+
+## Found
+
+- None yet.
