@@ -144,6 +144,7 @@ Kuala Lumpur sample: one Overpass count on 2026-12-11 over the city centre (lati
 - Owner: accepted 2026-12-11 ("可以"); machine translation of introductions is reconsidered after the trial.
 
 ### A-07 · Accounts and sync: Supabase in Singapore, email code login (Q-22, R-12, R-22, R-23)
+> ⚠ Changed by D-10 (2026-12-22): Login is by Google account only; QQ and WeChat (named in D-09) are not used. Friends in mainland China, where Google is blocked, use the app without login. Revision: WD-43.
 > ⚠ Changed by D-09 (2026-12-19): Login uses a Google account outside mainland China and WeChat or QQ inside; the code sent by email (A-07, Q-39) is dropped. Whether one person can register for WeChat and QQ login is being checked in WD-43. Revision: WD-43.
 
 - Context: login is optional (R-22); a logged-in user's liked places and folders sync across phones; nobody else may see them (R-12).
