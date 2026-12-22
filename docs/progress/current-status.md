@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-22 (WD-43: third architecture v2 draft, waiting for review)
+Updated: 2026-12-22 (WD-43: fourth architecture v2 draft, waiting for review)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -14,7 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- WD-43 (architecture v2): the third draft is ready for your review (places load live from OpenFreeMap, nothing packed; Google login only, D-10), with the approval of the A items by ID, and who can test two links from mainland China (at most 3 tasks may be open at a time).
+- WD-43 (architecture v2): the fourth draft is ready for your review (OpenStreetMap places load live from OpenFreeMap, Overture joins in the background, nothing packed; Google login only, D-10), with the approval of the A items by ID, and who can test two links from mainland China (at most 3 tasks may be open at a time).
 
 ## Next steps
 
