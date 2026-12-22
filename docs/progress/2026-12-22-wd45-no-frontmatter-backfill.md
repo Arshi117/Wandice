@@ -1,6 +1,6 @@
 ---
 type: progress
-status: in progress
+status: done
 date: 2026-12-22
 task: WD-45
 scope: Record that documents written before WD-44 are not backfilled with frontmatter
@@ -8,6 +8,8 @@ topics: [docs, frontmatter]
 ---
 
 # WD-45 · No frontmatter backfill for finished docs
+
+Owner sign-off: "完成" (2026-12-22).
 
 ## What was done
 
@@ -30,4 +32,4 @@ None
 
 ## Next step
 
-- Owner sign-off; then merge into `main` and push.
+- None for this task.

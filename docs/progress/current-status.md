@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-22 (WD-45: no frontmatter backfill, waiting for your sign-off)
+Updated: 2026-12-22 (WD-45 done: older docs get no frontmatter, D-12)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -14,8 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- WD-43 (architecture v2): in progress on its own branch, whose status says what waits on you.
-- WD-45 (no frontmatter backfill for finished docs, D-12): your sign-off ([record](2026-12-22-wd45-no-frontmatter-backfill.md)). At most 3 tasks may be open at a time.
+- WD-43 (architecture v2): in progress on its own branch, whose status says what waits on you (at most 3 tasks may be open at a time).
 
 ## Next steps
 
@@ -27,8 +26,8 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 At most 5, newest first; the full list is in the task index.
 
+- [WD-45 No frontmatter backfill for finished docs](2026-12-22-wd45-no-frontmatter-backfill.md)
 - [WD-44 Doc frontmatter standard](2026-12-22-wd44-doc-frontmatter.md)
 - [WD-42 Design for D-08: distance slider, no map page](2026-12-19-wd42-no-map-design.md)
 - [WD-41 Fix doc drift: R-25 map, profile and status](2026-12-18-wd41-doc-drift-fix.md)
 - [WD-40 Decisions on main the same day, and truth checks](2026-12-18-wd40-decision-truth-checks.md)
-- [WD-39 Skills from the instructor's refactor](2026-12-18-wd39-instructor-skills.md)
