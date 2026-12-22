@@ -1,2 +1,8 @@
 # Design canvas copy: keep bytes identical to the canvas (sha256 check in docs/agents/asset-management.md)
 docs/design/canvas/** -text
+
+# Gradle wrapper and app binaries
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.ttf binary

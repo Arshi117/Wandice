@@ -6,6 +6,18 @@ Which checks exist, how to run them, what each one proves, and how evidence is c
 
 Each check is listed as: name, command, what it proves, when to run it.
 
+### check (the gate)
+
+- Command: `python3 scripts/check.py` (exit 0 = pass). It uses Android Studio's own Java and the SDK in its default folder, whatever the shell has set.
+- Proves:
+  - documents: document-authority below passes;
+  - format: every Kotlin file follows ktlint's rules (`.editorconfig`); `gradlew.bat ktlintFormat` repairs most of them;
+  - lint: Android lint finds nothing in `app`, warnings included; the switched-off rules and why are in `app/build.gradle.kts`;
+  - tests: the `core` and `app` unit tests pass. Style A's colours and card corners in code equal those in [themes.md](../design/themes.md).
+- Does not prove: how a page looks or feels, or anything on a device.
+- Run: before every commit that touches code. A failing check blocks the commit. For documents alone, document-authority is enough.
+(source: architecture v2 section 5; WD-46 step 1, 2026-12-22)
+
 ### document-authority
 
 - Command: `python3 scripts/verify_ai_document_authority.py` (exit 0 = pass)
@@ -20,9 +32,6 @@ Each check is listed as: name, command, what it proves, when to run it.
   - every decision document and progress record starts with valid frontmatter ([document-governance.md](document-governance.md), Frontmatter): its keys, type, status, date, task and supersedes links; files in the baseline written before WD-44 are skipped.
 - Static discovery evidence only: it does not prove that a host loads these files.
 - Run: after creating, moving, renaming or deleting a doc, after editing AGENTS.md, DESIGN.md, `docs/agents/` or `docs/design/`, and after updating `docs/progress/current-status.md`.
-
-There is no app code, so there is no build, test or lint check yet.
-(source: repo tree, 2026-12-07)
 
 ## Repairing checks
 
@@ -40,9 +49,9 @@ A check your change breaks is repaired in the same branch and PR. Separate repai
 - Monitoring uses explicit waits; stop at the condition, the deadline or the blocker.
 - Use native paths and tools; prefer `rg` for search.
 
-## When app code exists
+## Running the app
 
-These rules came from the project template; they apply once there is an app to run. (moved from AGENTS.md in WD-16)
+(moved from AGENTS.md in WD-16)
 
 - Routine debugging uses structured state (logs, accessibility trees, test output). A screenshot the model looks at needs a named visual question or a shown gap in structured access; screenshots for the owner's review are a separate purpose.
 - Routine work must not create, steal, erase or replace devices or emulators.

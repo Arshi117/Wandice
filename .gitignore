@@ -25,6 +25,7 @@ __pycache__/
 .cache/
 .pytest_cache/
 .gradle/
+.kotlin/
 *.log
 
 # Build output

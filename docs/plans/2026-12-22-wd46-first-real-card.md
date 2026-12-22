@@ -46,7 +46,7 @@ flowchart LR
 
 ### Step 1 · App scaffold and one check command
 
-- [ ] **Now:** not started
+- [x] **Now:** done 2026-12-22; checked on the emulator only
 - **Waits for:** nothing
 - **Files:** `settings.gradle.kts`, `gradle/`, `gradlew`, `gradlew.bat`, `core/`, `app/`, `scripts/check.py`; docs: `docs/agents/validation.md`, `docs/agents/project-profile.md`, `docs/agents/asset-management.md` (font)
 - **What changes:** an Android project `app.wandice` with two modules, `core` (plain Kotlin, no Android) and `app` (Compose); the card page with the loading state, in style A colours. `scripts/check.py` runs the document check, format, lint and tests in one go.
@@ -117,4 +117,5 @@ flowchart LR
 
 ## Found
 
-- None yet.
+- Step 1: a cold start of the debug app took 3.0 s on the emulator before any network call. Step 2's one second counts from the start point to the card (A-05), so app start is measured apart from it.
+- Step 1: installing the app replaced the WD-26 test app on the emulator (same package name). Its code is still in the prototypes folder.

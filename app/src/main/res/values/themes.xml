@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Only the moment before Compose draws: the ground of style A (docs/design/themes.md), so nothing flashes. -->
+    <color name="ground">#F5EFE3</color>
+
+    <style name="Theme.Wandice" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ground</item>
+    </style>
+</resources>
