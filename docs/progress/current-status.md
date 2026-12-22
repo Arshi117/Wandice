@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-22 (WD-43 done: architecture v2 accepted and written)
+Updated: 2026-12-22 (WD-46 claimed: plan for the first real card waiting for approval)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -14,7 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- Nothing.
+- WD-46 First real card (in progress): approve the plan draft (five steps). Its four open choices are decided (2026-12-22; D-13 to D-15 in the [decision log](../plans/decision-log.md)). The draft is not in the repo until approved; no app code yet.
 
 ## Next steps
 
