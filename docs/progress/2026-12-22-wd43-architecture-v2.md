@@ -1,7 +1,8 @@
 # WD-43 · Architecture v2: live places from two sources, Google login
 
 - Date: 2026-12-22 (started 2026-12-19)
-- Status: in progress; waiting for the owner's sign-off.
+- Status: done.
+- Owner sign-off: "WD-43 完成" (2026-12-22).
 
 ## What was done
 

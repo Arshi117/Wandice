@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-22 (WD-43: architecture v2 accepted and written, waiting for your sign-off)
+Updated: 2026-12-22 (WD-43 done: architecture v2 accepted and written)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -14,7 +14,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- WD-43 (architecture v2): [v2](../architecture/2026-12-19-architecture-v2.md) is accepted and written; waiting for your word: keep changing or done ([record](2026-12-22-wd43-architecture-v2.md)).
+- Nothing.
 
 ## Next steps
 
