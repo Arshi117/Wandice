@@ -1,13 +1,13 @@
 # Project profile
 
-verified: 2026-12-11 (WD-24); Stack, Commands and Unknowns rechecked 2026-12-18 (WD-40); Identity and Skill applicability 2026-12-18 (WD-41) · owner rules: AGENTS.md
+verified: 2026-12-11 (WD-24); Stack, Commands and Unknowns rechecked 2026-12-18 (WD-40), Stack and Unknowns again 2026-12-22 (WD-43); Identity and Skill applicability 2026-12-18 (WD-41) · owner rules: AGENTS.md
 
 ## Identity
 - Wandice (wander + dice, read "WAN-dice"): a mobile app; roll a dice, get one random nearby place as a photo card, swipe for the next (source: docs/research/2026-12-05-market-research.md D-01, D-05)
 - Requirements: R-01…R-25 confirmed (R-23 and R-24 added 2026-12-10, R-25 added 2026-12-17 in WD-37); product facts live there, not here (source: docs/intent/2026-12-08-intent-v2.md header)
 
 ## Stack
-- Chosen, no app code yet: Android only, Kotlin with Jetpack Compose; place data from OpenStreetMap with Wikimedia Commons photos, and Google as an option with each user's own key (R-25); no map in the app (D-08); login, sync and the place service on Supabase, Singapore; free services only, no budget. Amap and Tencent are ruled out (D-06, D-07). [Architecture v1](../architecture/2026-12-10-architecture-v1.md) still waits for its v2 revision (WD-38 closed without writing it); open decisions in the [decision log](../plans/decision-log.md) win over it (source: WD-24, decision log, 2026-12-18)
+- Chosen, no app code yet: Android only, Kotlin with Jetpack Compose; free places from OpenStreetMap, read by the phone from OpenFreeMap's public map tiles, with Overture's places added in the background through our service; Wikimedia Commons photos for 耍起; Google as an option with each user's own key (R-25); no map in the app (D-08); a Supabase function in Singapore for Overture, opening hours, photos and place-name search; login by Google account only (D-10) and sync on Supabase; free services only, no budget. Amap and Tencent are ruled out (D-06, D-07). Accepted in [architecture v2](../architecture/2026-12-19-architecture-v2.md) (source: WD-43, 2026-12-22)
 - The WD-26 Amap test app (Amap since ruled out, D-06) is a throwaway Android test (Kotlin, Compose, Amap SDK), not the app; it lives only on the owner's machine in the git-ignored prototypes folder (source: WD-26, WD-34)
 - Local tools: Node.js 24 and Java 24 installed; Android Studio 2026.2 installed at `C:\Program Files\Android\Android Studio` with its own Java 25; the Android SDK is in its default folder after the first-run setup (source: WD-24, WD-26, checked 2026-12-11)
 - App package name (Android application ID): `app.wandice` (source: owner, "可以", 2026-12-11)
@@ -39,9 +39,9 @@ verified: 2026-12-11 (WD-24); Stack, Commands and Unknowns rechecked 2026-12-18 
 - local-only refs `refs/backup/pre-email-rewrite/*` and `refs/original/*` still hold the old school email: never push them (source: WD-11)
 
 ## Unknowns
-- OpenStreetMap tag lists, photo share, Chinese names and place-name search were measured in WD-30 (Kuala Lumpur and Berlin samples); open: the owner's choices listed in [its record](../progress/2026-12-11-wd30-osm-checks.md), and Overpass speed from Singapore (source: WD-30)
-- Supabase reachability from mainland China (source: architecture v1 section 6)
+- OpenStreetMap tag lists, photo share, Chinese names and place-name search were measured in WD-30 (Kuala Lumpur and Berlin samples); Overpass is no longer used (source: WD-30; architecture v2 A-05)
+- whether OpenFreeMap's tiles and Supabase (Singapore) are reachable from mainland China without a VPN; tile speed on a phone and on mobile data; whether Overture's biggest squares fit a Supabase function's 2 s of computing (source: architecture v2 sections 6 and 7)
 - interaction details Q-10…Q-15, Q-18, Q-19, Q-23, Q-24: for the product doc (source: intent v2 section 7)
-- whether our place service (Supabase, Singapore) is reachable abroad on a Chinese SIM (source: research Appendix D, architecture v1 A-05)
+- whether our service (Supabase, Singapore) is reachable abroad on a Chinese SIM (source: research Appendix D, architecture v2 A-05)
 - Wandice trademark: a trademark agent search is needed before filing (source: intent v2 section 6)
 - user validation (interviews, manual draws) has not run; H2 "one at a time" has no evidence (source: research Appendix B, C)

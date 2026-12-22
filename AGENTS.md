@@ -30,6 +30,6 @@ This file holds only red lines and routes. Every detailed rule has one owner bel
 | Continuing work or finding history | [current status](docs/progress/current-status.md), then [task index](docs/plans/task-index.md) | Where the project stands now; every task and its record |
 | Product, design or code work | `docs/intent/` | Confirmed R-items |
 | Anything an owner decision covers | [decision log](docs/plans/decision-log.md) | Owner decisions D-01…; ask before contradicting one |
-| Choosing a language, framework, platform or service | `docs/architecture/` | Accepted choices: [architecture v1](docs/architecture/2026-12-10-architecture-v1.md) |
+| Choosing a language, framework, platform or service | `docs/architecture/` | Accepted choices: [architecture v2](docs/architecture/2026-12-19-architecture-v2.md) |
 
 Validate doc changes with `python3 scripts/verify_ai_document_authority.py`.
