@@ -28,7 +28,7 @@ A task is done only when the owner says so; saying so also approves merging it i
 - Parking: on the owner's word ("暂停 WD-NN", "park WD-NN"), run `python3 scripts/task_id.py park WD-NN --words "<owner's words>"` from the main checkout on `main`; `resume WD-NN` sets it back, within the limit. A parked task keeps its branch and worktree; its owner decisions are already on `main` (Owner decisions).
 - When the requested work is finished: commit locally, then ask the owner one question with two answers: keep changing, or the task is done. Do not mark it done, merge it or push it before the answer.
 - On "done" (for example "完成", "WD-NN 完成", "done"), in order:
-  1. Set the status to `done` in the task index, the progress record (add an "Owner sign-off" line quoting the owner's words) and current status; commit.
+  1. Set the status to `done` in the task index, the progress record (its frontmatter `status`, plus an "Owner sign-off" line quoting the owner's words) and current status; commit.
   2. If `origin/main` has commits `main` lacks, merge it into `main`. Then merge the task branch into `main`, as a merge commit when it cannot fast-forward.
   3. Run the checks in [validation.md](validation.md) on `main`.
   4. Push `main` to `origin`. Push nothing else: not the task branch, never `refs/backup/*` or `refs/original/*`.
@@ -69,7 +69,7 @@ An owner decision that changes or rules out something `main` already says (an ac
 
 ## Progress records
 
-Every task ends with a progress record `docs/progress/YYYY-MM-DD-wdNN-<short-name>.md` (completion date, kebab-case name). Owner-facing. Sections, in this order:
+Every task ends with a progress record `docs/progress/YYYY-MM-DD-wdNN-<short-name>.md` (completion date, kebab-case name). Owner-facing. It starts with the frontmatter and first heading in [document-governance.md](document-governance.md) (Frontmatter); its `status` follows the task index. Sections, in this order:
 
 - What was done — what was done, with links.
 - Problems met — every problem met during the task, even ones solved on the spot. One block each:
@@ -82,7 +82,7 @@ Every task ends with a progress record `docs/progress/YYYY-MM-DD-wdNN-<short-nam
 - Still open — open items.
 - Next step — the next step.
 
-Records written before 2026-12-08 have no Problems met section; do not backfill them from memory.
+Records written before 2026-12-08 have no Problems met section; do not backfill them from memory. Records written before WD-44 have no frontmatter (the check's baseline lists them).
 (source: owner decision, 2026-12-08, WD-05)
 
 ## Recoveries

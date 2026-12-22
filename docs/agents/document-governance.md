@@ -16,7 +16,7 @@ Document types, locations, metadata, lifecycle, and one owner per rule. AGENTS.m
 | Task plans and the task register | `docs/plans/`; register is `docs/plans/task-index.md` | fixed register |
 | Owner decisions | `docs/plans/decision-log.md` (D-06 on; D-01…D-05 in the market research) | register written by `scripts/decision_log.py` ([planning.md](planning.md), Owner decisions) |
 | Evidence | `docs/evidence/` | not set yet |
-| Experiments (throwaway test apps and spikes) | code: a subfolder of the prototypes folder at the repo root, which git ignores, so it stays on the machine that ran it; conclusion: the progress record of the task that ran it, linked from the decision it served | code is never committed and product code never imports it (owner, "听讲师的", 2026-12-15, WD-34) |
+| Experiments (throwaway test apps and spikes) | code: a subfolder of the prototypes folder at the repo root, which git ignores, so it stays on the machine that ran it; conclusion: its own file in docs/architecture/prototype/, made by the first experiment that needs it (not in backticks, so the doc check does not require it before then), linked from the task's progress record and from the decision it served | conclusion `YYYY-MM-DD-<question>.md`; code is never committed and product code never imports it (owner, "听讲师的", 2026-12-15, WD-34; conclusion file: D-11, WD-44) |
 | User-facing legal texts (privacy policy, user agreement, in-app notices) | `docs/legal/` | kebab-case `.md`; text shown to users in Chinese (R-11) |
 | Progress records and current status | `docs/progress/` | `YYYY-MM-DD-wdNN-<short-name>.md`; `current-status.md` |
 | Research (market, user and technical research; technical = tests of services, data sources and their terms) | `docs/research/` | `YYYY-MM-DD-<type>-<name>.md`, type `market`, `user` or `tech` (owner, 2026-12-12, WD-32); files made before then keep their names; findings without names or places only, raw interview notes go to the private repo |
@@ -26,6 +26,42 @@ Document types, locations, metadata, lifecycle, and one owner per rule. AGENTS.m
 
 This table is the one owner of where each kind of document goes. Folder README.md files give one line each for readers browsing the repo; keep them in step with this table.
 (source: owner decision, 2026-12-09, WD-14: project-map.md removed as a duplicate)
+
+### Frontmatter
+
+Every decision document (intent, product, architecture, design, experiment conclusion) and every progress record starts with a frontmatter block, so one search for a task ID or a status finds the documents. The document-authority check enforces it ([validation.md](validation.md)).
+(source: owner request and choices, 2026-12-22, WD-44: the standard's status words; design documents included; partial changes by pointer line)
+
+```yaml
+---
+type: product
+status: proposed
+date: 2026-12-22
+task: WD-44
+scope: What v2 promises, leaves out and shows on each screen
+topics: [cards, place-source]
+supersedes: 2026-12-10-product-v1.md
+---
+```
+
+| type | Folder | status |
+|---|---|---|
+| intent | docs/intent | proposed, confirmed, compiled, superseded |
+| product | docs/product, its subfolders included | proposed, approved, superseded |
+| product-spec | docs/design (surface contracts, colour styles and other per-surface details), and docs/product subfolders | proposed, approved, superseded |
+| architecture | docs/architecture | proposed, accepted, superseded |
+| experiment | docs/architecture/prototype | supports, refutes, inconclusive, not tested (the verdict) |
+| progress | docs/progress, except README.md and current-status.md | in progress, parked, done (as in the task index) |
+
+- Required: `type`, `status`, `date`, `task`, `scope`, `topics`.
+- `date`: the day it was written (a progress record: the day it was completed), as YYYY-MM-DD, the same date as the file name when the name starts with one.
+- `task`: the task that wrote it, exactly as in the task index.
+- `scope`: one line saying what it decides or records. `topics`: at least one short lowercase word.
+- `supersedes`: the document it replaces, if any. `superseded_by`: required once `status` is `superseded`. Both are paths relative to the document's folder.
+- A progress record's first heading is `# <task> · <title as in the task index>`.
+- When a later document changes part of an accepted one without replacing it, the accepted text is not edited and its status stays; add one quoted line right under its frontmatter: `> <task> (<date>): <what changed>; see <link to the document that now holds it>.` An owner decision's "⚠ Changed by D-NN" banner is separate and still follows [planning.md](planning.md) (Owner decisions).
+- Documents written before WD-44 carry no frontmatter and are listed in `FRONTMATTER_BASELINE` in the check script; that list only shrinks. Backfill one only on the owner's word, then remove it from the list.
+- Add another required key only on the owner's word.
 
 ### Public or private
 
@@ -89,5 +125,4 @@ An owner-facing document is shown to the owner as a draft first and written into
 
 ## To fill in
 
-- Metadata each document carries (status, date, owner, supersedes).
-- Lifecycle: draft → confirmed → superseded → archived, and how supersession is marked.
+- Lifecycle after `superseded`: when and how an old document is archived (statuses and supersession are in Frontmatter above).

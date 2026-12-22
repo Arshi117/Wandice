@@ -17,6 +17,7 @@ Each check is listed as: name, command, what it proves, when to run it.
   - `docs/progress/current-status.md` stays a short snapshot (sections in order, line and item limits, links exist; rules in [planning.md](planning.md), Current status);
   - truth against the [decision log](../plans/decision-log.md): its rows parse; every item an open decision changes is marked "Changed by D-NN" where the newest canonical doc defines it; no intent, product, architecture, design or legal doc, DESIGN.md, the project profile or current status names a ruled-out term unless the line names the decision or the file carries its banner ([planning.md](planning.md), Owner decisions);
   - every task the index lists as in progress appears under Waiting on you in current status, and every index status is in progress, parked or done.
+  - every decision document and progress record starts with valid frontmatter ([document-governance.md](document-governance.md), Frontmatter): its keys, type, status, date, task and supersedes links; files in the baseline written before WD-44 are skipped.
 - Static discovery evidence only: it does not prove that a host loads these files.
 - Run: after creating, moving, renaming or deleting a doc, after editing AGENTS.md, DESIGN.md, `docs/agents/` or `docs/design/`, and after updating `docs/progress/current-status.md`.
 

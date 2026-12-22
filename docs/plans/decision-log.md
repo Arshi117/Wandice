@@ -13,7 +13,7 @@ Status: `open` until the canonical documents are rewritten to match (the items i
 | D-08 | 2026-12-17 | "我们不显示地图了，直接换成一个拉条，上面可以拉动调整距离；两种来源都不要地图；保留搜地名换起点；就在卡片下方，同一个页面，地图页就不要了" | No map in the app, for both place sources: the map page goes; a slider below the card on the same page sets the distance; the start point can still be changed by searching a place name. | P-07, P-08, P-09, P-11, A-08, A-09 | WD-38 | open |
 | D-09 | 2026-12-19 | "国外就是google账号，国内就是微信，qq" | Login uses a Google account outside mainland China and WeChat or QQ inside; the code sent by email (A-07, Q-39) is dropped. Whether one person can register for WeChat and QQ login is being checked in WD-43. | A-07 | WD-43 | open |
 | D-10 | 2026-12-22 | "这俩就不用了" | Login is by Google account only; QQ and WeChat (named in D-09) are not used. Friends in mainland China, where Google is blocked, use the app without login. | A-07 | WD-43 | open |
-| D-11 | 2026-12-22 | "另写结论文件" | An experiment's conclusion gets its own file in docs/architecture/prototype/ (frontmatter type experiment, status its verdict), linked from the task's progress record and from the decision it served; the experiment code still stays in the git-ignored prototypes folder. Replaces WD-34's rule that the conclusion lives in the progress record. | — | WD-44 | open |
+| D-11 | 2026-12-22 | "另写结论文件" | An experiment's conclusion gets its own file in docs/architecture/prototype/ (frontmatter type experiment, status its verdict), linked from the task's progress record and from the decision it served; the experiment code still stays in the git-ignored prototypes folder. Replaces WD-34's rule that the conclusion lives in the progress record. | — | WD-44 | applied |
 
 ## Ruled out
 
