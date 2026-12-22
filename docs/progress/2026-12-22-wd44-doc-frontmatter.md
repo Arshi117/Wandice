@@ -1,6 +1,6 @@
 ---
 type: progress
-status: in progress
+status: done
 date: 2026-12-22
 task: WD-44
 scope: Adopt the init-project skill's frontmatter standard for decision documents and progress records, and enforce it in the doc check
@@ -8,6 +8,8 @@ topics: [docs, frontmatter, checks]
 ---
 
 # WD-44 · Doc frontmatter standard
+
+Owner sign-off: "完成" (2026-12-22).
 
 ## What was done
 
@@ -49,4 +51,4 @@ topics: [docs, frontmatter, checks]
 
 ## Next step
 
-- Owner sign-off; then merge into `main` and push as planning.md says.
+- The owner decides whether to backfill frontmatter into the baseline documents (a new task).
