@@ -17,6 +17,7 @@ Status: `open` until the canonical documents are rewritten to match (the items i
 | D-12 | 2026-12-22 | "不补，已经标记为完成的文档我们就不要动了" | The documents written before WD-44 are not backfilled with frontmatter: documents of finished tasks stay as they are, and FRONTMATTER_BASELINE stays the list of them. | — | WD-44 | applied |
 | D-13 | 2026-12-22 | "可以" | Chinese place names use the phone's own Chinese font for now; only Playfair Display is bundled, for Latin names. Noto Serif SC (themes.md, style A) is added once a size limit for the app is set. | — | WD-46 | open |
 | D-14 | 2026-12-22 | "可以" | Haptics (Q-33) for the card page and slider: a light tap on next and back, none on the first card's spring-back, one vibration when the end card appears, very light ticks while dragging the slider (each whole km below 10 km, every 5 km above, firmer at either end), no sound. The like, the category wheel and the place source stay open. | — | WD-46 | open |
+| D-15 | 2026-12-22 | "先不算" | Places of worship (temples, churches, mosques) do not count as 耍起 for now, from any source; asked again when Overture is built, whose list in A-03 names temples. | A-03 | WD-46 | open |
 
 ## Ruled out
 

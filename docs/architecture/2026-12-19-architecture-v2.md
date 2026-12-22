@@ -108,6 +108,7 @@ Reading: the phone loads the few map squares its range touches from OpenFreeMap 
 - Owner: accepted 2026-12-11 ("可以").
 
 ### A-03 · Free place data: OpenStreetMap and Overture together (R-02, R-07, R-10)
+> ⚠ Changed by D-15 (2026-12-22): Places of worship (temples, churches, mosques) do not count as 耍起 for now, from any source; asked again when Overture is built, whose list in A-03 names temples. Revision: WD-46.
 
 - Context: the spike mixed both sources and was judged "够格"; the owner chose to add Overture in WD-32 ("叠加") and kept it in review: "俩个数据源我们都要" (2026-12-22). OpenStreetMap loads in a fraction of a second; Overture has no fast tiles for apps, only large ones made for its preview site.
 - Guarantee: a free card is a real place of its category, as far as the sources know; both sources allow free commercial use; a slow or missing Overture never delays a card.
