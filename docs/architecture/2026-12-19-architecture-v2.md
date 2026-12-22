@@ -1,3 +1,13 @@
+---
+type: architecture
+status: accepted
+date: 2026-12-19
+task: WD-43
+scope: How Wandice is built: live places from OpenStreetMap and Overture, the draw on the phone, a small Supabase service, Google login only
+topics: [place-source, draw, service, login, sync, distribution]
+supersedes: 2026-12-10-architecture-v1.md
+---
+
 # Wandice architecture · v2
 
 - Date: 2026-12-19, revised 2026-12-22 · Task: WD-43 · Builds on [intent v2](../intent/2026-12-08-intent-v2.md) (R-01…R-25) and [product v1](../product/2026-12-10-product-v1.md) (P-01…P-22, P-07 dropped).
@@ -186,7 +196,7 @@ Reading: the phone loads the few map squares its range touches from OpenFreeMap 
 - Context: the owner chose Google abroad and WeChat or QQ at home (D-09), then dropped WeChat and QQ (D-10) after hearing their conditions (a company for WeChat; ID card and face check for QQ). Email codes are gone, and with them the need for a mail service.
 - Guarantee: login is optional, and nobody but the owner of an account can read its likes, even through a bug in the app.
 - Options: (a) **Google sign-in, built into Supabase**; (b) Google sign-in through our own code.
-- Decision: **(a)**. The phone asks Android for the user's Google account and hands Google's signed token to Supabase. The login page is set up in the existing Google Cloud project `wandice`, asking only for name and email, which needs no review by Google and no billing. Login is built last. Every table has row-level security; deleting the account deletes its rows.
+- Decision: **(a)**. The phone asks Android for the user's Google account and hands Google's signed token to Supabase. The login page is set up in the existing Google Cloud project, asking only for name and email, which needs no review by Google and no billing. Login is built last. Every table has row-level security; deleting the account deletes its rows.
 - Why: free, no mail service, no extra server code. Follows T-4, T-5.
 - Rejected: (b) more code for the same result.
 - Revisit when: friends in mainland China want their likes on two phones.

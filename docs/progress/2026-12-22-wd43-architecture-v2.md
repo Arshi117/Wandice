@@ -1,4 +1,13 @@
-# WD-43 · Architecture v2: live places from two sources, Google login
+---
+type: progress
+status: done
+date: 2026-12-22
+task: WD-43
+scope: Architecture v2 written and accepted: live places from OpenStreetMap and Overture, Google login only
+topics: [architecture, place-source, login]
+---
+
+# WD-43 · Architecture v2: swappable place source, no map
 
 - Date: 2026-12-22 (started 2026-12-19)
 - Status: done.
@@ -33,6 +42,11 @@
 - Problem: the document-authority check could not hold D-08 applied in the product doc but open for A-08 and A-09 (from WD-42).
   - Status: solved
   - How it was solved: v2 rewrites A-08 and A-09, so D-08 is applied everywhere and its markers are gone.
+  - Ask the instructor: no
+
+- Problem: merging into `main` after sign-off conflicted with WD-44 and WD-45 (decision log, task index, current status), and their new frontmatter rule failed v2 and this record.
+  - Status: solved
+  - How it was solved: stopped and asked; at the owner's word ("按建议处理", 2026-12-22) merged `main` into the task branch keeping both sides' rows, added frontmatter to both new files, and dropped the Google Cloud project's name from v2 A-07 (asked as possibly private; the project profile still names it, unchanged).
   - Ask the instructor: no
 
 ## Evidence / checks
