@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-22 (WD-44 done: doc frontmatter standard and its check)
+Updated: 2026-12-22 (WD-45: no frontmatter backfill, waiting for your sign-off)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -15,7 +15,7 @@ This records only the present, not history: at the end of a task, rewrite the af
 ## Waiting on you
 
 - WD-43 (architecture v2): in progress on its own branch, whose status says what waits on you.
-- Whether to backfill frontmatter into the 49 older docs the check skips ([WD-44 record](2026-12-22-wd44-doc-frontmatter.md)). At most 3 tasks may be open at a time.
+- WD-45 (no frontmatter backfill for finished docs, D-12): your sign-off ([record](2026-12-22-wd45-no-frontmatter-backfill.md)). At most 3 tasks may be open at a time.
 
 ## Next steps
 

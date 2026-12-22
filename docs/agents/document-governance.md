@@ -60,7 +60,7 @@ supersedes: 2026-12-10-product-v1.md
 - `supersedes`: the document it replaces, if any. `superseded_by`: required once `status` is `superseded`. Both are paths relative to the document's folder.
 - A progress record's first heading is `# <task> · <title as in the task index>`.
 - When a later document changes part of an accepted one without replacing it, the accepted text is not edited and its status stays; add one quoted line right under its frontmatter: `> <task> (<date>): <what changed>; see <link to the document that now holds it>.` An owner decision's "⚠ Changed by D-NN" banner is separate and still follows [planning.md](planning.md) (Owner decisions).
-- Documents written before WD-44 carry no frontmatter and are listed in `FRONTMATTER_BASELINE` in the check script; that list only shrinks. Backfill one only on the owner's word, then remove it from the list.
+- Documents written before WD-44 carry no frontmatter and are listed in `FRONTMATTER_BASELINE` in the check script. They are not backfilled: documents of finished tasks stay as they are, and the list never grows (owner, "不补，已经标记为完成的文档我们就不要动了", 2026-12-22, D-12).
 - Add another required key only on the owner's word.
 
 ### Public or private
