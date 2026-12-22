@@ -50,3 +50,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-43 | Architecture v2: swappable place source, no map | `claude/wd-43-architecture-v2-draft` | 2026-12-19 | done |
 | WD-44 | Doc frontmatter standard | `claude/wd-44-doc-frontmatter` | 2026-12-22 | done |
 | WD-45 | No frontmatter backfill for finished docs | `claude/wd-45-no-frontmatter-backfill` | 2026-12-22 | done |
+| WD-46 | First real card: app scaffold, draw engine, map tiles | `claude/wd-46-first-real-card` | 2026-12-22 | in progress |
