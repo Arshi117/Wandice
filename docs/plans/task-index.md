@@ -48,3 +48,4 @@ New task IDs are claimed with `python3 scripts/task_id.py claim --title … --sl
 | WD-41 | Fix doc drift: R-25 map, profile and status | `claude/wd-41-doc-drift-fix` | 2026-12-18 | done |
 | WD-42 | Design for D-08: distance slider, no map page | `claude/wd-42-no-map-design` | 2026-12-18 | done |
 | WD-43 | Architecture v2: swappable place source, no map | `claude/wd-43-architecture-v2-draft` | 2026-12-19 | in progress |
+| WD-44 | Doc frontmatter standard | `claude/wd-44-doc-frontmatter` | 2026-12-22 | in progress |
