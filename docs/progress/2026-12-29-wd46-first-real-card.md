@@ -1,6 +1,6 @@
 ---
 type: progress
-status: in progress
+status: done
 date: 2026-12-29
 task: WD-46
 scope: "The first working app: real nearby or worldwide places as cards, swiped one by one, with a distance slider"
@@ -10,8 +10,8 @@ topics: [app, cards, map-tiles, location, slider]
 # WD-46 · First real card: app scaffold, draw engine, map tiles
 
 - Date: 2026-12-29 (started 2026-12-22)
-- Status: in progress; all five steps are built, waiting for the owner's sign-off.
-- Owner sign-off: not yet.
+- Status: done.
+- Owner sign-off: "完成了" (2026-12-29).
 
 ## What was done
 
@@ -62,4 +62,4 @@ topics: [app, cards, map-tiles, location, slider]
 
 ## Next step
 
-- The owner tries the app and says "keep changing" or "done". After sign-off: merge into `main` and push.
+- The next piece of the app, chosen by the owner from the architecture's build order; the open points above go with the tasks that touch them.

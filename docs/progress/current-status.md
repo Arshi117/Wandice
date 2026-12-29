@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-29 (WD-46: all five steps built, waiting for your sign-off)
+Updated: 2026-12-29 (WD-46 done)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -14,11 +14,11 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- WD-46 First real card: all five steps are built (app scaffold, real cards from live tiles, swiping, current location or the world, distance slider; [plan](../plans/2026-12-22-wd46-first-real-card.md)). Try it and say whether it is done.
+- No task is in progress. Choose the next piece of the app (Next steps, 1).
 
 ## Next steps
 
-1. First real app code (architecture v2 build order): WD-46 is built and waits for your sign-off. Drafts that follow v2: product v1 (P-08, P-18, P-22), the canvas state "起点 · 输入中", the legal texts.
+1. Next in architecture v2's build order: step 3, our service (Overture's places, opening hours, photos, place-name search). Before friends get the app, the first-launch notice (N-1) has to be rewritten and built. Drafts that follow v2: product v1 (P-08, P-18, P-22), the canvas state "起点 · 输入中", the legal texts.
 2. Before the trial: someone in mainland China opens OpenFreeMap's tile address and our Supabase address on a phone without a VPN (architecture v2 section 6).
 3. Run user interviews and manual draws with the WD-02 [interview questions](../research/2026-12-07-interview-attitude-questions.md); results may change R items (especially H2, "one at a time").
 
@@ -26,8 +26,8 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 At most 5, newest first; the full list is in the task index.
 
+- [WD-46 First real card: app scaffold, draw engine, map tiles](2026-12-29-wd46-first-real-card.md)
 - [WD-43 Architecture v2: swappable place source, no map](2026-12-22-wd43-architecture-v2.md)
 - [WD-45 No frontmatter backfill for finished docs](2026-12-22-wd45-no-frontmatter-backfill.md)
 - [WD-44 Doc frontmatter standard](2026-12-22-wd44-doc-frontmatter.md)
 - [WD-42 Design for D-08: distance slider, no map page](2026-12-19-wd42-no-map-design.md)
-- [WD-41 Fix doc drift: R-25 map, profile and status](2026-12-18-wd41-doc-drift-fix.md)
