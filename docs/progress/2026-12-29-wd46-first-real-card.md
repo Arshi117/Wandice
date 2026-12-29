@@ -46,6 +46,11 @@ topics: [app, cards, map-tiles, location, slider]
   - How it was solved: Android reuses a position a few seconds old; wait about 10 s after setting one. Written into the [project profile](../agents/project-profile.md).
   - Ask the instructor: no
 
+- Problem: after sign-off, the check command failed on `main` although it had passed in the task's worktree: ktlint also read the old experiment code that lies only in the main folder, and the project profile named the built app file, which a fresh folder does not have.
+  - Status: solved
+  - How it was solved: stopped and asked; at the owner's word ("可以，修好推送") ktlint now leaves out the experiments, and the profile describes where the app file lies instead of naming its path.
+  - Ask the instructor: no
+
 ## Evidence / checks
 
 - `python3 scripts/check.py`: ok (2026-12-29): documents, format, lint, tests. The tests hold that the exact start point is never sent, that every card is within the distance, and that no place repeats.

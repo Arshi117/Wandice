@@ -16,7 +16,9 @@ dependencies {
     }
 }
 
-val kotlinFiles = listOf("*.kts", "app/**/*.kt", "app/*.kts", "core/**/*.kt", "core/*.kts", "!**/build/**")
+// ktlint matches these at any depth, so the experiments, which stay out of git (WD-34), are left out by name.
+val kotlinFiles =
+    listOf("*.kts", "app/**/*.kt", "app/*.kts", "core/**/*.kt", "core/*.kts", "!**/build/**", "!prototypes/**")
 
 // ktlint's own Kotlin compiler still uses an old memory call that newer Java versions warn about.
 val newJava = JavaVersion.current() >= JavaVersion.VERSION_23
