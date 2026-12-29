@@ -56,7 +56,7 @@ class OpenFreeMapTest {
         runTest {
             val start = StartPoint(centre)
             val deck = Deck(Random(46))
-            PlaceLoader(server(), flowOf(true), Random(46)).load(start, 3_000.0, deck)
+            PlaceLoader(server(), flowOf(true), Random(46)).load(start, 3_000.0, deck, flowOf(null))
             assertIs<Page.Found>(deck.state.current)
 
             assertTrue(requests.size > 1)

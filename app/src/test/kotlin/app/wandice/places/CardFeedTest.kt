@@ -1,5 +1,6 @@
 package app.wandice.places
 
+import app.wandice.core.Band
 import app.wandice.core.CardPageState
 import app.wandice.core.Deck
 import app.wandice.core.GeoPoint
@@ -7,6 +8,7 @@ import app.wandice.core.Kind
 import app.wandice.core.MapSquare
 import app.wandice.core.Page
 import app.wandice.core.Place
+import app.wandice.core.Start
 import app.wandice.core.worldCities
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -43,13 +45,20 @@ class CardFeedTest {
         override fun fixes() = fixes
     }
 
-    private class FakeNotice(
-        var answered: Boolean,
-    ) : LocationNotice {
-        override suspend fun wasAnswered() = answered
+    private class FakeMemory(
+        var answered: Boolean = true,
+        var range: Double? = null,
+    ) : Memory {
+        override suspend fun locationAnswered() = answered
 
-        override suspend fun markAnswered() {
+        override suspend fun rememberLocationAnswered() {
             answered = true
+        }
+
+        override suspend fun range() = range
+
+        override suspend fun rememberRange(metres: Double) {
+            range = metres
         }
     }
 
@@ -74,12 +83,12 @@ class CardFeedTest {
 
     private fun TestScope.feed(
         locator: Locator,
-        notice: LocationNotice = FakeNotice(answered = true),
+        memory: Memory = FakeMemory(),
     ): CardFeed {
         val scope: CoroutineScope = backgroundScope
         val nearby = PlaceLoader(tiles, online, Random(46))
         val world = WorldLoader(tiles, online, Random(46))
-        return CardFeed(deck, changes, 3_000.0, locator, notice, nearby, world, scope)
+        return CardFeed(deck, changes, locator, memory, nearby, world, scope)
     }
 
     private val facts get() = assertIs<Page.Found>(deck.state.current).card.facts
@@ -99,7 +108,7 @@ class CardFeedTest {
     @Test
     fun `the first start asks before anything is loaded`() =
         runTest {
-            val feed = feed(FakeLocator(allowed = false), FakeNotice(answered = false))
+            val feed = feed(FakeLocator(allowed = false), FakeMemory(answered = false))
             feed.refresh()
             advanceTimeBy(60_000)
             assertEquals(Page.AskLocation, deck.state.current)
@@ -109,8 +118,8 @@ class CardFeedTest {
     @Test
     fun `refused, five swipes show at least three countries, and the question does not come back`() =
         runTest {
-            val notice = FakeNotice(answered = false)
-            val feed = feed(FakeLocator(allowed = false), notice)
+            val memory = FakeMemory(answered = false)
+            val feed = feed(FakeLocator(allowed = false), memory)
             feed.refresh()
             runCurrent()
             feed.locationAnswered()
@@ -123,7 +132,7 @@ class CardFeedTest {
                         runCurrent()
                     }
                 }
-            assertTrue(notice.answered)
+            assertTrue(memory.answered)
             assertEquals(5, seen.toSet().size)
             val countries = worldCities.filter { city -> seen.any { it.startsWith(city.inWords) } }.map { it.country }
             assertTrue(countries.toSet().size >= 3, "$countries")
@@ -232,5 +241,77 @@ class CardFeedTest {
             online.value = true
             runCurrent()
             assertTrue(inWorld)
+        }
+
+    private fun metresShown(): Double {
+        val (number, unit) = facts.split(" ")
+        return number.toDouble() * if (unit == "米") 1.0 else 1_000.0
+    }
+
+    @Test
+    fun `a new distance keeps the card on screen, and the next ten are all within it (I-5, P-09)`() =
+        runTest {
+            val feed = feed(FakeLocator(fixes = flow { emit(guilin) }))
+            feed.refresh()
+            runCurrent()
+            val before = deck.state.current
+            feed.setRange(1_000.0)
+            runCurrent()
+            assertEquals(before, deck.state.current)
+            repeat(10) {
+                deck.next()
+                runCurrent()
+                assertTrue(metresShown() <= 1_000, facts)
+            }
+        }
+
+    @Test
+    fun `the distance is remembered, and is three kilometres before any was chosen`() =
+        runTest {
+            val memory = FakeMemory()
+            val locator = FakeLocator(fixes = flow { emit(guilin) })
+            val feed = feed(locator, memory)
+            feed.refresh()
+            runCurrent()
+            assertEquals(Band(Start.HERE, 3_000.0), feed.band.value)
+            feed.setRange(700.0)
+            runCurrent()
+            val later = feed(locator, memory)
+            later.refresh()
+            runCurrent()
+            assertEquals(Band(Start.HERE, 700.0), later.band.value)
+            deck.next()
+            assertTrue(metresShown() <= 700, facts)
+        }
+
+    @Test
+    fun `the band follows the start point - none, locating, here`() =
+        runTest {
+            val locator = FakeLocator(allowed = false)
+            val feed = feed(locator)
+            feed.refresh()
+            runCurrent()
+            assertEquals(Start.NONE, feed.band.value.start)
+
+            val slow = flow { kotlinx.coroutines.delay(800).also { emit(guilin) } }
+            val fresh = feed(FakeLocator(fixes = slow))
+            fresh.refresh()
+            runCurrent()
+            assertEquals(Start.LOCATING, fresh.band.value.start)
+            advanceTimeBy(1_000)
+            assertEquals(Start.HERE, fresh.band.value.start)
+        }
+
+    @Test
+    fun `around the world a distance changes nothing`() =
+        runTest {
+            val feed = feed(FakeLocator(allowed = false))
+            feed.refresh()
+            runCurrent()
+            val (before, squares) = deck.state to asked.size
+            feed.setRange(1_000.0)
+            runCurrent()
+            assertEquals(before, deck.state)
+            assertEquals(squares, asked.size)
         }
 }

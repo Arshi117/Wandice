@@ -29,6 +29,9 @@ class Deck(
     private val seen = HashSet<String>()
     private var whileWaiting: Page = Page.Loading
 
+    /** An end card still on screen although there is a new supply: the next swipe draws from it (P-20). */
+    private var held: Page? = null
+
     private class Dealt(
         val place: Place,
         val page: Page.Found,
@@ -38,20 +41,34 @@ class Deck(
         get() =
             CardPageState(
                 index = index,
-                current = pageAt(index),
-                next = if (index < cards.size) pageAt(index + 1) else null,
+                current = held ?: pageAt(index),
+                next =
+                    when {
+                        held != null -> pageAt(index)
+                        index < cards.size -> pageAt(index + 1)
+                        else -> null
+                    },
                 previous = cards.getOrNull(index - 1)?.page,
             )
 
-    /** Draws from somewhere else, from the next card on: the one on screen stays (P-08, P-09). */
-    fun drawFrom(new: Supply) {
+    /**
+     * Draws from somewhere else, from the next card on: the one on screen stays (P-08, P-09). An end card
+     * stays only if [keepEndCard]; after a new start point it would speak of the old one.
+     */
+    fun drawFrom(
+        new: Supply,
+        keepEndCard: Boolean = false,
+    ) {
+        val atEnd = held != null || index == cards.size
+        val kept = if (atEnd) index else index + 1
+        held = if (keepEndCard && atEnd) held ?: supply?.end else null
         supply = new
         whileWaiting = Page.Loading
-        while (cards.size > index + 1) {
+        while (cards.size > kept) {
             val dropped = cards.removeAt(cards.lastIndex)
             if (cards.size > furthest) seen -= dropped.place.id
         }
-        furthest = index
+        furthest = if (held == null) index else index - 1
         update()
     }
 
@@ -69,7 +86,7 @@ class Deck(
 
     fun next() {
         if (state.next == null) return
-        index++
+        if (held == null) index++ else held = null
         furthest = maxOf(furthest, index)
         update()
     }
@@ -77,19 +94,24 @@ class Deck(
     fun back() {
         if (index == 0) return
         index--
+        held = null
         update()
     }
 
     /** From the end card: shuffles every place in range and draws again. The cards before stay behind it. */
     fun restart() {
         if (state.current != Page.AllSeen) return
+        held = null
+        while (cards.size > index) cards.removeAt(cards.lastIndex)
+        furthest = index
         seen.clear()
         supply?.restart(justSeen = cards.last().place)
         update()
     }
 
     private fun update() {
-        while (cards.size < index + 2) {
+        val wanted = if (held == null) index + 2 else index + 1
+        while (cards.size < wanted) {
             val drawn = supply?.draw() ?: break
             if (!seen.add(drawn.place.id)) continue
             val illustration = illustrations.pick(drawn.place.kind.category, now())

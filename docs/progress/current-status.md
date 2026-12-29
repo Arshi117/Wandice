@@ -1,6 +1,6 @@
 # Current status
 
-Updated: 2026-12-22 (WD-46: steps 1 to 4 of 5 done)
+Updated: 2026-12-29 (WD-46: all five steps built, waiting for your sign-off)
 
 This records only the present, not history: at the end of a task, rewrite the affected lines instead of appending. Finished tasks are in the [task index](../plans/task-index.md) and their progress records.
 
@@ -14,11 +14,11 @@ This records only the present, not history: at the end of a task, rewrite the af
 
 ## Waiting on you
 
-- Nothing to decide. WD-46 First real card is in progress: steps 1 to 4 of 5 done (app scaffold, real cards from live tiles, swiping, current location or the world), step 5 (distance slider) next, in the [plan](../plans/2026-12-22-wd46-first-real-card.md).
+- WD-46 First real card: all five steps are built (app scaffold, real cards from live tiles, swiping, current location or the world, distance slider; [plan](../plans/2026-12-22-wd46-first-real-card.md)). Try it and say whether it is done.
 
 ## Next steps
 
-1. First real app code (architecture v2 build order): WD-46 step 5, the distance slider. Drafts that follow v2: product v1 (P-08, P-18, P-22), the canvas state "起点 · 输入中", the legal texts.
+1. First real app code (architecture v2 build order): WD-46 is built and waits for your sign-off. Drafts that follow v2: product v1 (P-08, P-18, P-22), the canvas state "起点 · 输入中", the legal texts.
 2. Before the trial: someone in mainland China opens OpenFreeMap's tile address and our Supabase address on a phone without a VPN (architecture v2 section 6).
 3. Run user interviews and manual draws with the WD-02 [interview questions](../research/2026-12-07-interview-attitude-questions.md); results may change R items (especially H2, "one at a time").
 

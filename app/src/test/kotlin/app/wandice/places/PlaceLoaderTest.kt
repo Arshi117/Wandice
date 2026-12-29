@@ -43,9 +43,18 @@ class PlaceLoaderTest {
     }
 
     private val states = mutableListOf<CardPageState>()
-    private val deck = Deck(Random(46), changed = { states += it })
+    private val changes = MutableStateFlow<CardPageState?>(null)
+    private val deck =
+        Deck(
+            Random(46),
+            changed = {
+                states += it
+                changes.value = it
+            },
+        )
 
-    private suspend fun load(tiles: TileSource) = PlaceLoader(tiles, online, Random(46)).load(start, 3_000.0, deck)
+    private suspend fun load(tiles: TileSource) =
+        PlaceLoader(tiles, online, Random(46)).load(start, 3_000.0, deck, changes)
 
     private val squares = start.squaresWithin(3_000.0)
 
@@ -74,7 +83,15 @@ class PlaceLoaderTest {
         runTest {
             val orders =
                 (1..5).map { seed ->
-                    FakeTiles().also { PlaceLoader(it, online, Random(seed)).load(start, 3_000.0, deck) }.asked.toList()
+                    FakeTiles()
+                        .also {
+                            PlaceLoader(
+                                it,
+                                online,
+                                Random(seed),
+                            ).load(start, 3_000.0, deck, changes)
+                        }.asked
+                        .toList()
                 }
             assertTrue(orders.toSet().size > 1)
         }
@@ -122,6 +139,39 @@ class PlaceLoaderTest {
             advanceTimeBy(60_000)
             assertEquals(60_000, currentTime)
             assertTrue(tiles.asked.size / 4 in 4..7, "${tiles.asked.size} requests in a minute")
+        }
+
+    @Test
+    fun `a large range stops at fifty places waiting, and goes on when the cards use them up`() =
+        runTest {
+            val tiles = FakeTiles()
+            val loader = PlaceLoader(tiles, online, Random(46))
+            backgroundScope.launch { loader.load(start, 50_000.0, deck, changes) }
+            runCurrent()
+            val before = tiles.asked.size
+            assertTrue(before in 50..56, "$before squares")
+            repeat(10) {
+                deck.next()
+                runCurrent()
+            }
+            assertTrue(tiles.asked.size - before in 8..12, "${tiles.asked.size - before} squares for ten cards")
+        }
+
+    @Test
+    fun `where places are dense a large range still reads several squares, for cards from different parts`() =
+        runTest {
+            val tiles =
+                FakeTiles {
+                    _,
+                    square,
+                    ->
+                    List(100) { cafeIn(square).copy(id = "$square $it", name = "$it $square") }
+                }
+            val loader = PlaceLoader(tiles, online, Random(46))
+            backgroundScope.launch { loader.load(start, 50_000.0, deck, changes) }
+            runCurrent()
+            assertEquals(24, tiles.asked.size)
+            assertIs<Page.Found>(deck.state.current)
         }
 
     /** Swipes up to the end card. */

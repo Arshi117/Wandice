@@ -24,9 +24,6 @@ import java.io.File
 import kotlin.random.Random
 import kotlin.time.TimeSource
 
-/** Until there is a slider to change it (WD-46, step 5). */
-private const val RANGE_METRES = 3_000.0
-
 /** Keeps the cards while the screen turns or the app is in the background. */
 class CardPageModel(
     application: Application,
@@ -52,7 +49,6 @@ class CardPageModel(
             CardFeed(
                 deck,
                 changes,
-                RANGE_METRES,
                 PhoneLocator(application),
                 Settings(application),
                 PlaceLoader(OpenFreeMap(engine, savedTiles), online, Random.Default),

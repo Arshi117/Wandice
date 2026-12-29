@@ -95,7 +95,7 @@ flowchart LR
 
 ### Step 5 · The distance slider
 
-- [ ] **Now:** not started
+- [x] **Now:** done 2026-12-29; checked on the emulator with set positions only
 - **Waits for:** step 4
 - **Files:** `core/` (slider scale, loading for large ranges), `app/` (band below the card, saved distance, end card and no-result card)
 - **What changes:** the band with the start point icon (it shows the state but opens nothing yet), slider and number; 0.5–50 km, default 3, more room for short distances; applies from the next card; remembered. Large ranges stop loading once 50 unseen places are waiting (A-04). 扩大范围 on the end card and the no-result card pulses the slider's thumb. Hidden in world mode, grey while locating.
@@ -132,3 +132,8 @@ flowchart LR
 - Step 4, our choices where the documents are silent: a last known position is used at once when it is at most an hour old, otherwise the exact one gets 5 seconds; moving less than 100 m changes nothing; with location switched off the app goes around the world.
 - Step 4: the 7-day cache of recent squares (A-05) is built, at most 100 MB; the world mode's squares are not kept.
 - Before step 5: 50 km around a point is well over a thousand map squares. The slider needs a limit on how many are loaded; see what A-04 says and measure first.
+- Step 5, how much is read (live tiles, 2026-12-29): 50 km is 1,402 squares around Kuala Lumpur, 1,702 around Guilin, 2,269 around Lisbon, 7,105 around Reykjavik. With A-04's stop at 50 waiting places alone, one dense square was enough: up to ten of the next ten cards came from the same 2.4 km. So at least 24 squares are read first, about what 5 km has. At 10 km the ten cards then came from 4 to 9 squares; at 50 km mostly from 3 to 5, now and then still from one or two. The first 24 squares were 2.7 to 5.5 MB at 10 km and 0.4 to 1.2 MB at 50 km.
+- Step 5, speed (release build, emulator, from letting go of the slider at 50 km to the next card being ready, five times each): Kuala Lumpur 0.22 to 1.10 s, median 0.23 s; Guilin, mostly mountains, 0.49 to 2.23 s, median 0.92 s. Back to 3 km, from the saved squares: under 0.06 s.
+- Step 5, limit: where 50 km hold no place at all (tried in the Sahara), about 1,560 empty squares are read at some ten a second, so the loading card stays for over two minutes (worked out; watched for about 90 s) before the app can say so.
+- Step 5, end cards: after a new distance the end card stays until the next left swipe (P-20), and is not kept behind the new cards; after a new start point it is replaced at once, because it speaks of the old place.
+- Step 5: the two ways step 4 had not walked on the emulator, tapping 暂不 and allowing the location later on a quick return to the app, both work.

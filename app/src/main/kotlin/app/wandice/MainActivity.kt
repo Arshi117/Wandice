@@ -9,6 +9,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions
 import androidx.activity.viewModels
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import app.wandice.core.Page
 import app.wandice.places.locationPermissions
 import app.wandice.ui.CardPage
@@ -31,9 +33,11 @@ class MainActivity : ComponentActivity() {
                 restart = model.deck::restart,
                 allowLocation = { askLocation.launch(locationPermissions) },
                 refuseLocation = model.feed::locationAnswered,
+                setRange = model.feed::setRange,
             )
         setContent {
-            CardPage(model.state, actions)
+            val band by model.feed.band.collectAsState()
+            CardPage(model.state, band, actions)
             // Lets Android measure the time from the tap on the icon to the first card.
             ReportDrawnWhen { model.state.current is Page.Found }
         }

@@ -24,6 +24,23 @@ sealed interface Page {
     data object AllSeen : Page
 }
 
+/** Where the distances are measured from. */
+enum class Start {
+    /** Nowhere: cards come from around the world. */
+    NONE,
+    LOCATING,
+
+    /** The current location. */
+    HERE,
+}
+
+/** What the band below the card shows (P-08, P-09). */
+data class Band(
+    val start: Start = Start.NONE,
+    /** In metres; null until the remembered one was read. */
+    val range: Double? = null,
+)
+
 /** What the card page shows, and what lies beneath the card when it is swiped away. */
 data class CardPageState(
     /** Counts the pages since the app was opened, so the same place met twice is still two cards. */

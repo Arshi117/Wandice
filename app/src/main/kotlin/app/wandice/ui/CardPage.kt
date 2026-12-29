@@ -1,5 +1,9 @@
 package app.wandice.ui
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,6 +22,8 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -38,9 +44,11 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.wandice.R
+import app.wandice.core.Band
 import app.wandice.core.Card
 import app.wandice.core.CardPageState
 import app.wandice.core.Page
+import kotlinx.coroutines.launch
 
 private val cardShadow = Shadow(radius = 24.dp, color = Color.Black.copy(alpha = 0.14f), offset = DpOffset(0.dp, 6.dp))
 
@@ -51,33 +59,48 @@ class CardPageActions(
     val restart: () -> Unit,
     val allowLocation: () -> Unit,
     val refuseLocation: () -> Unit,
+    /** In metres. */
+    val setRange: (Double) -> Unit,
 )
 
-/** The home page: one card, with room below it for the distance band and the two corner icons. */
+/** The home page: one card, the distance band below it, and room beside the band for the two corner icons. */
 @Composable
 fun CardPage(
     state: CardPageState,
+    band: Band,
     actions: CardPageActions,
     style: Style = Mediterranean,
 ) {
     // Distances from the 390 x 844 artboards, less their status bar (47) and gesture bar (34).
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(style.ground)
-            .safeDrawingPadding()
-            .padding(start = 28.dp, end = 28.dp, top = 25.dp, bottom = 134.dp),
-    ) {
-        SwipeDeck(state, actions.next, actions.back, actions.restart) { page, restart ->
-            when (page) {
-                Page.Loading -> LoadingCard(style)
-                Page.Offline -> OfflineCard(style)
-                Page.AskLocation -> AskLocationCard(style, actions)
-                is Page.NoneInRange -> NoneInRangeCard(page.range, style)
-                Page.AllSeen -> AllSeenCard(style, restart)
-                is Page.Found -> PlaceCard(page.card, style)
+    val pulse = remember { Animatable(0f) }
+    val scope = rememberCoroutineScope()
+    // Points at the slider, which the user then drags (P-20).
+    val widen: () -> Unit = {
+        scope.launch {
+            pulse.animateTo(1f, tween(durationMillis = 200))
+            pulse.animateTo(0f, tween(durationMillis = 300))
+        }
+    }
+    Box(Modifier.fillMaxSize().background(style.ground).safeDrawingPadding()) {
+        Box(Modifier.padding(start = 28.dp, end = 28.dp, top = 25.dp, bottom = 134.dp)) {
+            SwipeDeck(state, actions.next, actions.back, actions.restart) { page, restart ->
+                when (page) {
+                    Page.Loading -> LoadingCard(style)
+                    Page.Offline -> OfflineCard(style)
+                    Page.AskLocation -> AskLocationCard(style, actions)
+                    is Page.NoneInRange -> NoneInRangeCard(page.range, style, widen)
+                    Page.AllSeen -> AllSeenCard(style, restart, widen)
+                    is Page.Found -> PlaceCard(page.card, style)
+                }
             }
         }
+        DistanceBand(
+            band,
+            pulse::value,
+            actions.setRange,
+            style,
+            Modifier.align(Alignment.BottomStart).padding(start = 18.dp, end = 70.dp, bottom = 66.dp),
+        )
     }
 }
 
@@ -211,24 +234,36 @@ private fun MessageTitle(
     BasicText(text, style = TextStyle(style.ink, fontSize = 18.sp, lineHeight = 26.sp, fontWeight = FontWeight.Medium))
 }
 
-/** Not one place in range (P-20). 扩大范围 joins it when there is a distance slider to point at. */
+/** Not one place in range (P-20). */
 @Composable
 private fun NoneInRangeCard(
     range: String,
     style: Style,
+    onWiden: () -> Unit,
 ) {
-    CardSurface(style, style.message) {
-        Box(Modifier.align(Alignment.Center).padding(32.dp)) {
-            MessageTitle(stringResource(R.string.none_in_range, range), style)
-        }
+    EndCard(stringResource(R.string.none_in_range, range), style) {
+        IconButton(R.drawable.ic_widen, R.string.widen, style, onWiden)
     }
 }
 
-/** Every place in range was shown (P-20). 扩大范围 joins 重来 when there is a distance slider to point at. */
+/** Every place in range was shown (P-20). */
 @Composable
 private fun AllSeenCard(
     style: Style,
     onRestart: () -> Unit,
+    onWiden: () -> Unit,
+) {
+    EndCard(stringResource(R.string.all_seen_title), style) {
+        IconButton(R.drawable.ic_restart, R.string.restart, style, onRestart)
+        IconButton(R.drawable.ic_widen, R.string.widen, style, onWiden)
+    }
+}
+
+@Composable
+private fun EndCard(
+    title: String,
+    style: Style,
+    buttons: @Composable () -> Unit,
 ) {
     CardSurface(style, style.message) {
         Column(
@@ -236,21 +271,26 @@ private fun AllSeenCard(
             verticalArrangement = Arrangement.spacedBy(28.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            MessageTitle(stringResource(R.string.all_seen_title), style)
-            Column(
-                Modifier.clickable(
-                    interactionSource = null,
-                    indication = null,
-                    role = Role.Button,
-                    onClick = onRestart,
-                ),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Image(painterResource(R.drawable.ic_restart), contentDescription = null, Modifier.padding(14.dp))
-                BasicText(stringResource(R.string.restart), style = TextStyle(style.quietInk, fontSize = 13.sp))
-            }
+            MessageTitle(title, style)
+            Row(horizontalArrangement = Arrangement.spacedBy(40.dp)) { buttons() }
         }
+    }
+}
+
+@Composable
+private fun IconButton(
+    @DrawableRes icon: Int,
+    @StringRes label: Int,
+    style: Style,
+    onClick: () -> Unit,
+) {
+    Column(
+        Modifier.clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Image(painterResource(icon), contentDescription = null, Modifier.padding(14.dp))
+        BasicText(stringResource(label), style = TextStyle(style.quietInk, fontSize = 13.sp))
     }
 }
 

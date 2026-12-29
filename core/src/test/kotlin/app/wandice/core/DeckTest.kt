@@ -202,6 +202,53 @@ class DeckTest {
     }
 
     @Test
+    fun `a new distance on an end card counts from the next swipe, and the end card is then gone (P-20)`() {
+        for (end in listOf(deck(0), deck(3).also { it.toTheEnd() })) {
+            val before = end.state
+            assertNull(before.next)
+            end.drawFrom(pool(101..120), keepEndCard = true)
+            end.drawFrom(pool(11..20), keepEndCard = true)
+            assertEquals(before.current, end.state.current)
+            assertEquals(before.previous, end.state.previous)
+            val beneath = end.state.next
+            end.next()
+            assertEquals(beneath, end.state.current)
+            assertEquals(before.previous, end.state.previous)
+            assertEquals((11..20).map { "p$it" }.toSet(), end.toTheEnd().toSet())
+        }
+    }
+
+    @Test
+    fun `a new start point replaces an end card at once, also one kept for a new distance`() {
+        val deck = deck(0)
+        deck.drawFrom(pool(101..120), keepEndCard = true)
+        assertIs<Page.NoneInRange>(deck.state.current)
+        deck.drawFrom(pool(11..20))
+        assertEquals((11..20).map { "p$it" }.toSet(), deck.toTheEnd().toSet())
+        deck.drawFrom(pool(101..120))
+        assertIs<Page.Found>(deck.state.current)
+    }
+
+    @Test
+    fun `back from an end card with a new distance, and forward to the new cards`() {
+        val deck = deck(3)
+        val last = deck.toTheEnd().last()
+        deck.drawFrom(pool(1..5), keepEndCard = true)
+        deck.back()
+        assertEquals(last, deck.state.current.name)
+        assertEquals(setOf(last, "p4", "p5"), deck.toTheEnd().toSet())
+    }
+
+    @Test
+    fun `starting over from an end card with a new distance shuffles that whole range`() {
+        val deck = deck(3)
+        deck.toTheEnd()
+        deck.drawFrom(pool(1..5), keepEndCard = true)
+        deck.restart()
+        assertEquals((1..5).map { "p$it" }.toSet(), deck.toTheEnd().also { assertEquals(5, it.size) }.toSet())
+    }
+
+    @Test
     fun `around the world each card names its city instead of a distance (P-13)`() {
         val pool = WorldPool(Random(46))
         pool.add(City("吉隆坡", "马来西亚", 3.1478, 101.6953), places(1..9))
